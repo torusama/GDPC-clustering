@@ -1,0 +1,964 @@
+{
+  "references": [
+    {
+      "dataset": "zoo",
+      "algorithm": "kmeans",
+      "metric": "ari",
+      "raw_text": "0.42069",
+      "value": 0.42069,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "zoo",
+      "algorithm": "kmeans",
+      "metric": "nmi",
+      "raw_text": "0.64396",
+      "value": 0.64396,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "zoo",
+      "algorithm": "kmeans",
+      "metric": "homogeneity",
+      "raw_text": "0.63305",
+      "value": 0.63305,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "zoo",
+      "algorithm": "fcm",
+      "metric": "ari",
+      "raw_text": "0.36469",
+      "value": 0.36469,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "zoo",
+      "algorithm": "fcm",
+      "metric": "nmi",
+      "raw_text": "0.62433",
+      "value": 0.62433,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "zoo",
+      "algorithm": "fcm",
+      "metric": "homogeneity",
+      "raw_text": "0.66487",
+      "value": 0.66487,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "zoo",
+      "algorithm": "dpc",
+      "metric": "ari",
+      "raw_text": "0.3056",
+      "value": 0.3056,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "zoo",
+      "algorithm": "dpc",
+      "metric": "nmi",
+      "raw_text": "0.42223",
+      "value": 0.42223,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "zoo",
+      "algorithm": "dpc",
+      "metric": "homogeneity",
+      "raw_text": "0.32649",
+      "value": 0.32649,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "zoo",
+      "algorithm": "gdpc",
+      "metric": "ari",
+      "raw_text": "0.80158",
+      "value": 0.80158,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "zoo",
+      "algorithm": "gdpc",
+      "metric": "nmi",
+      "raw_text": "0.84129",
+      "value": 0.84129,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "zoo",
+      "algorithm": "gdpc",
+      "metric": "homogeneity",
+      "raw_text": "0.84208",
+      "value": 0.84208,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "thyroid",
+      "algorithm": "kmeans",
+      "metric": "ari",
+      "raw_text": "0.54707",
+      "value": 0.54707,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "thyroid",
+      "algorithm": "kmeans",
+      "metric": "nmi",
+      "raw_text": "0.39504",
+      "value": 0.39504,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "thyroid",
+      "algorithm": "kmeans",
+      "metric": "homogeneity",
+      "raw_text": "0.40321",
+      "value": 0.40321,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "thyroid",
+      "algorithm": "fcm",
+      "metric": "ari",
+      "raw_text": "0.4413",
+      "value": 0.4413,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "thyroid",
+      "algorithm": "fcm",
+      "metric": "nmi",
+      "raw_text": "0.34344",
+      "value": 0.34344,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "thyroid",
+      "algorithm": "fcm",
+      "metric": "homogeneity",
+      "raw_text": "0.37",
+      "value": 0.37,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "thyroid",
+      "algorithm": "dpc",
+      "metric": "ari",
+      "raw_text": "0.52063",
+      "value": 0.52063,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "thyroid",
+      "algorithm": "dpc",
+      "metric": "nmi",
+      "raw_text": "0.47818",
+      "value": 0.47818,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "thyroid",
+      "algorithm": "dpc",
+      "metric": "homogeneity",
+      "raw_text": "0.40368",
+      "value": 0.40368,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "thyroid",
+      "algorithm": "gdpc",
+      "metric": "ari",
+      "raw_text": "0.68386",
+      "value": 0.68386,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "thyroid",
+      "algorithm": "gdpc",
+      "metric": "nmi",
+      "raw_text": "0.55497",
+      "value": 0.55497,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "thyroid",
+      "algorithm": "gdpc",
+      "metric": "homogeneity",
+      "raw_text": "0.57709",
+      "value": 0.57709,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "ecoli",
+      "algorithm": "kmeans",
+      "metric": "ari",
+      "raw_text": "0.43884",
+      "value": 0.43884,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "ecoli",
+      "algorithm": "kmeans",
+      "metric": "nmi",
+      "raw_text": "0.61493",
+      "value": 0.61493,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "ecoli",
+      "algorithm": "kmeans",
+      "metric": "homogeneity",
+      "raw_text": "0.70525",
+      "value": 0.70525,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "ecoli",
+      "algorithm": "fcm",
+      "metric": "ari",
+      "raw_text": "0.34935",
+      "value": 0.34935,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "ecoli",
+      "algorithm": "fcm",
+      "metric": "nmi",
+      "raw_text": "054486",
+      "value": null,
+      "status": "ambiguous_print",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "ecoli",
+      "algorithm": "fcm",
+      "metric": "homogeneity",
+      "raw_text": "0.6399",
+      "value": 0.6399,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "ecoli",
+      "algorithm": "dpc",
+      "metric": "ari",
+      "raw_text": "0.45087",
+      "value": 0.45087,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "ecoli",
+      "algorithm": "dpc",
+      "metric": "nmi",
+      "raw_text": "0.60743",
+      "value": 0.60743,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "ecoli",
+      "algorithm": "dpc",
+      "metric": "homogeneity",
+      "raw_text": "0.63245",
+      "value": 0.63245,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "ecoli",
+      "algorithm": "gdpc",
+      "metric": "ari",
+      "raw_text": "0.63227",
+      "value": 0.63227,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "ecoli",
+      "algorithm": "gdpc",
+      "metric": "nmi",
+      "raw_text": "0.60598",
+      "value": 0.60598,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "ecoli",
+      "algorithm": "gdpc",
+      "metric": "homogeneity",
+      "raw_text": "0.53881",
+      "value": 0.53881,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "machine",
+      "algorithm": "kmeans",
+      "metric": "ari",
+      "raw_text": "0.06195",
+      "value": 0.06195,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "machine",
+      "algorithm": "kmeans",
+      "metric": "nmi",
+      "raw_text": "0.28402",
+      "value": 0.28402,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "machine",
+      "algorithm": "kmeans",
+      "metric": "homogeneity",
+      "raw_text": "0.32626",
+      "value": 0.32626,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "machine",
+      "algorithm": "fcm",
+      "metric": "ari",
+      "raw_text": "0.40954",
+      "value": 0.40954,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "machine",
+      "algorithm": "fcm",
+      "metric": "nmi",
+      "raw_text": "0.44839",
+      "value": 0.44839,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "machine",
+      "algorithm": "fcm",
+      "metric": "homogeneity",
+      "raw_text": "0.54375",
+      "value": 0.54375,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "machine",
+      "algorithm": "dpc",
+      "metric": "ari",
+      "raw_text": "0.38929",
+      "value": 0.38929,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "machine",
+      "algorithm": "dpc",
+      "metric": "nmi",
+      "raw_text": "0.43189",
+      "value": 0.43189,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "machine",
+      "algorithm": "dpc",
+      "metric": "homogeneity",
+      "raw_text": "0.38985",
+      "value": 0.38985,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "machine",
+      "algorithm": "gdpc",
+      "metric": "ari",
+      "raw_text": "0.50151",
+      "value": 0.50151,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "machine",
+      "algorithm": "gdpc",
+      "metric": "nmi",
+      "raw_text": "0.53098",
+      "value": 0.53098,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "machine",
+      "algorithm": "gdpc",
+      "metric": "homogeneity",
+      "raw_text": "0.42842",
+      "value": 0.42842,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 9
+    },
+    {
+      "dataset": "hayes_roth",
+      "algorithm": "kmeans",
+      "metric": "ari",
+      "raw_text": "0.03731",
+      "value": 0.03731,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "hayes_roth",
+      "algorithm": "kmeans",
+      "metric": "nmi",
+      "raw_text": "0.05575",
+      "value": 0.05575,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "hayes_roth",
+      "algorithm": "kmeans",
+      "metric": "homogeneity",
+      "raw_text": "0.05575",
+      "value": 0.05575,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "hayes_roth",
+      "algorithm": "fcm",
+      "metric": "ari",
+      "raw_text": "-0.01491",
+      "value": -0.01491,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "hayes_roth",
+      "algorithm": "fcm",
+      "metric": "nmi",
+      "raw_text": "0.0",
+      "value": 0.0,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "hayes_roth",
+      "algorithm": "fcm",
+      "metric": "homogeneity",
+      "raw_text": "0.0",
+      "value": 0.0,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "hayes_roth",
+      "algorithm": "dpc",
+      "metric": "ari",
+      "raw_text": "0.00591",
+      "value": 0.00591,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "hayes_roth",
+      "algorithm": "dpc",
+      "metric": "nmi",
+      "raw_text": "0.13145",
+      "value": 0.13145,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "hayes_roth",
+      "algorithm": "dpc",
+      "metric": "homogeneity",
+      "raw_text": "0.08757",
+      "value": 0.08757,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "hayes_roth",
+      "algorithm": "gdpc",
+      "metric": "ari",
+      "raw_text": "0.03223",
+      "value": 0.03223,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "hayes_roth",
+      "algorithm": "gdpc",
+      "metric": "nmi",
+      "raw_text": "0.25694",
+      "value": 0.25694,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "hayes_roth",
+      "algorithm": "gdpc",
+      "metric": "homogeneity",
+      "raw_text": "0.50898",
+      "value": 0.50898,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "sobar_72",
+      "algorithm": "kmeans",
+      "metric": "ari",
+      "raw_text": "0.26671",
+      "value": 0.26671,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "sobar_72",
+      "algorithm": "kmeans",
+      "metric": "nmi",
+      "raw_text": "0.2106",
+      "value": 0.2106,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "sobar_72",
+      "algorithm": "kmeans",
+      "metric": "homogeneity",
+      "raw_text": "0.22378",
+      "value": 0.22378,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "sobar_72",
+      "algorithm": "fcm",
+      "metric": "ari",
+      "raw_text": "0.26671",
+      "value": 0.26671,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "sobar_72",
+      "algorithm": "fcm",
+      "metric": "nmi",
+      "raw_text": "0.2106",
+      "value": 0.2106,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "sobar_72",
+      "algorithm": "fcm",
+      "metric": "homogeneity",
+      "raw_text": "0.22378",
+      "value": 0.22378,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "sobar_72",
+      "algorithm": "dpc",
+      "metric": "ari",
+      "raw_text": "-0.07399",
+      "value": -0.07399,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "sobar_72",
+      "algorithm": "dpc",
+      "metric": "nmi",
+      "raw_text": "0.06523",
+      "value": 0.06523,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "sobar_72",
+      "algorithm": "dpc",
+      "metric": "homogeneity",
+      "raw_text": "0.05014",
+      "value": 0.05014,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "sobar_72",
+      "algorithm": "gdpc",
+      "metric": "ari",
+      "raw_text": "0.18569",
+      "value": 0.18569,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "sobar_72",
+      "algorithm": "gdpc",
+      "metric": "nmi",
+      "raw_text": "0.31803",
+      "value": 0.31803,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "sobar_72",
+      "algorithm": "gdpc",
+      "metric": "homogeneity",
+      "raw_text": "0.50194",
+      "value": 0.50194,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "segment",
+      "algorithm": "kmeans",
+      "metric": "ari",
+      "raw_text": "0.36336",
+      "value": 0.36336,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "segment",
+      "algorithm": "kmeans",
+      "metric": "nmi",
+      "raw_text": "0.46123",
+      "value": 0.46123,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "segment",
+      "algorithm": "kmeans",
+      "metric": "homogeneity",
+      "raw_text": "0.44182",
+      "value": 0.44182,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "segment",
+      "algorithm": "fcm",
+      "metric": "ari",
+      "raw_text": "0.50632",
+      "value": 0.50632,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "segment",
+      "algorithm": "fcm",
+      "metric": "nmi",
+      "raw_text": "0.61017",
+      "value": 0.61017,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "segment",
+      "algorithm": "fcm",
+      "metric": "homogeneity",
+      "raw_text": "0.60989",
+      "value": 0.60989,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "segment",
+      "algorithm": "dpc",
+      "metric": "ari",
+      "raw_text": "0.24025",
+      "value": 0.24025,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "segment",
+      "algorithm": "dpc",
+      "metric": "nmi",
+      "raw_text": "0.52623",
+      "value": 0.52623,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "segment",
+      "algorithm": "dpc",
+      "metric": "homogeneity",
+      "raw_text": "0.40106",
+      "value": 0.40106,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "segment",
+      "algorithm": "gdpc",
+      "metric": "ari",
+      "raw_text": "0.43038",
+      "value": 0.43038,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "segment",
+      "algorithm": "gdpc",
+      "metric": "nmi",
+      "raw_text": "0.58043",
+      "value": 0.58043,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "segment",
+      "algorithm": "gdpc",
+      "metric": "homogeneity",
+      "raw_text": "0.75747",
+      "value": 0.75747,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "pendigits",
+      "algorithm": "kmeans",
+      "metric": "ari",
+      "raw_text": "0.35528",
+      "value": 0.35528,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "pendigits",
+      "algorithm": "kmeans",
+      "metric": "nmi",
+      "raw_text": "0.53178",
+      "value": 0.53178,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "pendigits",
+      "algorithm": "kmeans",
+      "metric": "homogeneity",
+      "raw_text": "0.52341",
+      "value": 0.52341,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "pendigits",
+      "algorithm": "fcm",
+      "metric": "ari",
+      "raw_text": "0.43647",
+      "value": 0.43647,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "pendigits",
+      "algorithm": "fcm",
+      "metric": "nmi",
+      "raw_text": "0.57868",
+      "value": 0.57868,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "pendigits",
+      "algorithm": "fcm",
+      "metric": "homogeneity",
+      "raw_text": "0.53033",
+      "value": 0.53033,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "pendigits",
+      "algorithm": "dpc",
+      "metric": "ari",
+      "raw_text": "0.55422",
+      "value": 0.55422,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "pendigits",
+      "algorithm": "dpc",
+      "metric": "nmi",
+      "raw_text": "0.72433",
+      "value": 0.72433,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "pendigits",
+      "algorithm": "dpc",
+      "metric": "homogeneity",
+      "raw_text": "0.69383",
+      "value": 0.69383,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "pendigits",
+      "algorithm": "gdpc",
+      "metric": "ari",
+      "raw_text": "0.50352",
+      "value": 0.50352,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "pendigits",
+      "algorithm": "gdpc",
+      "metric": "nmi",
+      "raw_text": "0.60201",
+      "value": 0.60201,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    },
+    {
+      "dataset": "pendigits",
+      "algorithm": "gdpc",
+      "metric": "homogeneity",
+      "raw_text": "0.69527",
+      "value": 0.69527,
+      "status": "confirmed",
+      "source": "paper/paper.pdf Table 6",
+      "page": 10
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "n_samples": 10000,
+  "peak_python_traced_bytes": 700107,
+  "runtime_with_tracemalloc": 0.22792520798975602,
+  "note": "Python/NumPy allocation tracing; not a total RSS measurement",
+  "n_groups": 30
+}

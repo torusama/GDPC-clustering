@@ -1,0 +1,240 @@
+{
+  "run_id": "20261130T162035742019",
+  "experiment_id": "02",
+  "config": {
+    "title": "Runtime comparison",
+    "task": "07",
+    "reference": "Figure 9",
+    "datasets": [
+      "two_moons"
+    ],
+    "sample_sizes": [
+      2000,
+      4000,
+      6000,
+      8000,
+      10000
+    ],
+    "algorithms": [
+      "gdpc",
+      "dpc"
+    ],
+    "repeats": 5,
+    "noise": 0.05,
+    "dc": 0.1,
+    "metrics": [
+      "runtime_seconds",
+      "acc",
+      "ari",
+      "nmi"
+    ],
+    "status": "planned",
+    "preprocessing": "minmax",
+    "random_state": 42,
+    "parameter_source": "team protocol; paper GDPC dc for experiment 01",
+    "shuffle": true,
+    "warmup": 1
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "macOS-27.3-arm64-arm-64bit",
+    "processor": "arm",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "pandas": "2.3.3",
+      "marimo": "0.26.0",
+      "wandb": "0.31.2"
+    }
+  },
+  "datasets": {
+    "2000": {
+      "verification_status": "verified",
+      "paper_match_status": "not_applicable",
+      "exploratory": false,
+      "parser_version": 1,
+      "generator": {
+        "n_samples": 2000,
+        "noise": 0.05,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html",
+      "feature_columns": [
+        "x",
+        "y"
+      ],
+      "target_column": "moon",
+      "observed_shape": {
+        "n_samples": 2000,
+        "n_features": 2,
+        "n_classes": 2
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          -1.1053404851562674,
+          -0.6110198142753538
+        ],
+        "max": [
+          2.1235074128887073,
+          1.128089178953376
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "b2b7ef2a1fcb07567aa77a7168c6f6f989d04e0e368d96ffc2b01fb7e03f2afb"
+    },
+    "4000": {
+      "verification_status": "verified",
+      "paper_match_status": "not_applicable",
+      "exploratory": false,
+      "parser_version": 1,
+      "generator": {
+        "n_samples": 4000,
+        "noise": 0.05,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html",
+      "feature_columns": [
+        "x",
+        "y"
+      ],
+      "target_column": "moon",
+      "observed_shape": {
+        "n_samples": 4000,
+        "n_features": 2,
+        "n_classes": 2
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          -1.1111763692853842,
+          -0.7006775855664846
+        ],
+        "max": [
+          2.135181041705705,
+          1.1287005652428337
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "23ce961d365e1cbf10116cc79662d06fff5c17586e614dea702dcca01b87e97d"
+    },
+    "6000": {
+      "verification_status": "verified",
+      "paper_match_status": "not_applicable",
+      "exploratory": false,
+      "parser_version": 1,
+      "generator": {
+        "n_samples": 6000,
+        "noise": 0.05,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html",
+      "feature_columns": [
+        "x",
+        "y"
+      ],
+      "target_column": "moon",
+      "observed_shape": {
+        "n_samples": 6000,
+        "n_features": 2,
+        "n_classes": 2
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          -1.1177064809948747,
+          -0.6316990616235847
+        ],
+        "max": [
+          2.1332546481381174,
+          1.1423262784780694
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "274c03f401c912751df79d492f2f87191ea0d4aee6706e958af12912f27caa48"
+    },
+    "8000": {
+      "verification_status": "verified",
+      "paper_match_status": "not_applicable",
+      "exploratory": false,
+      "parser_version": 1,
+      "generator": {
+        "n_samples": 8000,
+        "noise": 0.05,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html",
+      "feature_columns": [
+        "x",
+        "y"
+      ],
+      "target_column": "moon",
+      "observed_shape": {
+        "n_samples": 8000,
+        "n_features": 2,
+        "n_classes": 2
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          -1.0934906755226372,
+          -0.6206758788319873
+        ],
+        "max": [
+          2.1502500615042894,
+          1.1348700073996967
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "00c76f53c2bb169b858e4c1fc75a666e7e6237ac14478109de36ba75c42e2afe"
+    },
+    "10000": {
+      "verification_status": "verified",
+      "paper_match_status": "not_applicable",
+      "exploratory": false,
+      "parser_version": 1,
+      "generator": {
+        "n_samples": 10000,
+        "noise": 0.05,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html",
+      "feature_columns": [
+        "x",
+        "y"
+      ],
+      "target_column": "moon",
+      "observed_shape": {
+        "n_samples": 10000,
+        "n_features": 2,
+        "n_classes": 2
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          -1.1732946556759851,
+          -0.6338290350705551
+        ],
+        "max": [
+          2.147204667995195,
+          1.151368412051422
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "7f18923be387631de9f09c49344521188593a983af8262d30bed3b8e14524959"
+    }
+  },
+  "tracking_mode": "disabled"
+}

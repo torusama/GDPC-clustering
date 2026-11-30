@@ -11,9 +11,18 @@
         "n_classes": 7
       },
       "paper_gdpc_dc": 0.718,
-      "verification_status": "verify",
+      "verification_status": "verified",
       "notes": "Remove animal identifier; confirm scaling.",
-      "preprocessing": null
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "shape_checked",
+      "observed_shape": {
+        "n_samples": 101,
+        "n_features": 16,
+        "n_classes": 7
+      }
     },
     "thyroid": {
       "name": "New Thyroid",
@@ -25,9 +34,18 @@
         "n_classes": 3
       },
       "paper_gdpc_dc": 0.045,
-      "verification_status": "verify",
+      "verification_status": "verified",
       "notes": "Select new-thyroid.data; verify label column.",
-      "preprocessing": null
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "shape_checked",
+      "observed_shape": {
+        "n_samples": 215,
+        "n_features": 5,
+        "n_classes": 3
+      }
     },
     "ecoli": {
       "name": "Ecoli",
@@ -41,7 +59,16 @@
       "paper_gdpc_dc": 0.093,
       "verification_status": "blocked",
       "notes": "UCI lists 7 features; do not use sequence identifier as a feature without evidence.",
-      "preprocessing": null
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "unresolved",
+      "observed_shape": {
+        "n_samples": 336,
+        "n_features": 7,
+        "n_classes": 8
+      }
     },
     "machine": {
       "name": "Machine",
@@ -55,7 +82,16 @@
       "paper_gdpc_dc": 0.106,
       "verification_status": "blocked",
       "notes": "Regression dataset; original 8-class labeling is unknown.",
-      "preprocessing": null
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "unresolved",
+      "observed_shape": {
+        "n_samples": 209,
+        "n_features": 8,
+        "n_classes": null
+      }
     },
     "hayes_roth": {
       "name": "Hayes-Roth",
@@ -67,9 +103,18 @@
         "n_classes": 3
       },
       "paper_gdpc_dc": 0.166,
-      "verification_status": "verify",
+      "verification_status": "verified",
       "notes": "Verify training partition and identifier exclusion.",
-      "preprocessing": null
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "shape_checked",
+      "observed_shape": {
+        "n_samples": 132,
+        "n_features": 4,
+        "n_classes": 3
+      }
     },
     "sobar_72": {
       "name": "Sobar-72",
@@ -81,9 +126,18 @@
         "n_classes": 2
       },
       "paper_gdpc_dc": 0.629,
-      "verification_status": "verify",
+      "verification_status": "verified",
       "notes": "Verify sobar-72.csv target column and scaling.",
-      "preprocessing": null
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "shape_checked",
+      "observed_shape": {
+        "n_samples": 72,
+        "n_features": 19,
+        "n_classes": 2
+      }
     },
     "segment": {
       "name": "Segment",
@@ -97,7 +151,16 @@
       "paper_gdpc_dc": 0.089,
       "verification_status": "blocked",
       "notes": "Verify combined splits and feature selection.",
-      "preprocessing": null
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "unresolved",
+      "observed_shape": {
+        "n_samples": 210,
+        "n_features": 19,
+        "n_classes": 7
+      }
     },
     "pendigits": {
       "name": "Pendigits",
@@ -111,7 +174,16 @@
       "paper_gdpc_dc": 0.15,
       "verification_status": "blocked",
       "notes": "UCI has 10992 samples and 10 classes. Letter Recognition matches paper counts, but is not a confirmed substitute.",
-      "preprocessing": null
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "unresolved",
+      "observed_shape": {
+        "n_samples": 7494,
+        "n_features": 16,
+        "n_classes": 10
+      }
     },
     "two_moons": {
       "name": "Two Moons",
@@ -124,7 +196,12 @@
       },
       "verification_status": "verify",
       "notes": "Exact generation parameters are not published. Record chosen noise, seed and shuffle.",
-      "preprocessing": null
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "not_applicable",
+      "observed_shape": null
     },
     "iris": {
       "name": "Iris",
@@ -135,9 +212,18 @@
         "n_features": 4,
         "n_classes": 3
       },
-      "verification_status": "verify",
+      "verification_status": "verified",
       "notes": "New dataset selected by the team.",
-      "preprocessing": null
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "not_applicable",
+      "observed_shape": {
+        "n_samples": 150,
+        "n_features": 4,
+        "n_classes": 3
+      }
     }
   }
 }

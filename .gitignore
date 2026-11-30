@@ -24,3 +24,45 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+openspec/
+.codex/
+misc/
+# Local LaTeX sources and upload archive
+/report/
+/report-source.zip
+
+# Temporary files and tool caches
+/tmp/
+/temp/
+*.tmp
+*.temp
+*.bak
+*~
+*.log
+.mypy_cache/
+.tox/
+.nox/
+
+# Test coverage outputs
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# LaTeX build intermediates (keep the final Report.pdf)
+*.aux
+*.bbl
+*.blg
+*.bcf
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+*.nav
+*.snm
+*.vrb

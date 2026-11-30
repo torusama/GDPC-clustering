@@ -33,7 +33,26 @@
         "homogeneity",
         "acc"
       ],
-      "status": "planned"
+      "status": "planned",
+      "preprocessing": "minmax",
+      "random_state": 42,
+      "parameter_source": "team protocol; paper GDPC dc for experiment 01",
+      "baselines": {
+        "kmeans": {
+          "n_init": 10,
+          "max_iter": 300,
+          "tol": 0.0001
+        },
+        "fcm": {
+          "m": 2.0,
+          "max_iter": 300,
+          "tol": 1e-05
+        },
+        "dpc": {
+          "dc_policy": "same_as_gdpc",
+          "center_policy": "density_root_then_gamma_descending"
+        }
+      }
     },
     "02": {
       "title": "Runtime comparison",
@@ -54,15 +73,20 @@
         "dpc"
       ],
       "repeats": 5,
-      "noise": null,
-      "dc": null,
+      "noise": 0.05,
+      "dc": 0.1,
       "metrics": [
         "runtime_seconds",
         "acc",
         "ari",
         "nmi"
       ],
-      "status": "planned"
+      "status": "planned",
+      "preprocessing": "minmax",
+      "random_state": 42,
+      "parameter_source": "team protocol; paper GDPC dc for experiment 01",
+      "shuffle": true,
+      "warmup": 1
     },
     "03": {
       "title": "Core ratio sensitivity",

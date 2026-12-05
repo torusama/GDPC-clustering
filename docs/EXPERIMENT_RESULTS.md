@@ -1,8 +1,8 @@
-# Kết quả chạy cục bộ ngày 30/11/2026
+# Kết quả thực nghiệm cập nhật 05/12/2026
 
 ## Phạm vi đã thực thi
 
-DPC đã được cài và kiểm tra, gỡ lỗi NotImplementedError. Bộ kiểm thử hiện có 45 test đạt. Hai notebook 01/02 chạy qua workflow chung, lưu CSV và manifest; chưa có bằng chứng xuất bản công khai W&B/Molab.
+DPC đã được cài và kiểm tra, gỡ lỗi NotImplementedError. Bộ kiểm thử hiện có 45 test đạt. Hai notebook 01/02 chạy qua workflow chung, lưu CSV và manifest. Đã xác thực đăng nhập W&B cục bộ, chạy online và đọc lại hai run: [Experiment 01](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/0atxv3g3), [Experiment 02](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/sal4eejd). W&B xác nhận cả hai run finished và đã đồng bộ bảng, hình cùng artifact. Chưa kiểm tra quyền xem công khai hoặc Run All hosted trên Molab.
 
 Experiment 01: 16/32 cấu hình có kết quả thật trên Zoo, New Thyroid, Hayes-Roth, Sobar-72. 16 cấu hình Ecoli/Machine/Segment/Pendigits bị chặn với lý do trong CSV. Đây là tái hiện một phần, không phải khôi phục đầy đủ Bảng 6. Bảng so sánh chứa raw reference, giá trị nhóm và absolute/relative error. ACC không có tham chiếu tác giả; FCM/Ecoli/NMI in 054486 nên giữ ambiguous.
 

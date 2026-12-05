@@ -29,11 +29,11 @@ Hướng dẫn Windows, chạy batch và tracking: [docs/getting-started.md](doc
 | Nội dung | Notebook | Trạng thái |
 | --- | --- | --- |
 | Chất lượng phân cụm — Bảng 6 | [01](notebooks/01_clustering_performance.py) | Đã chạy một phần; một số dataset cần xác minh |
-| Tốc độ xử lý — Hình 9 | [02](notebooks/02_runtime_comparison.py) | Đã chạy cục bộ |
+| Tốc độ xử lý — Hình 9 | [02](notebooks/02_runtime_comparison.py) | Đã chạy cục bộ và ghi W&B online |
 | Khảo sát tỷ lệ nhóm lõi | [03](notebooks/03_ablation_study.py) | Chưa hoàn tất |
 | Đánh giá trên Iris | [04](notebooks/04_new_dataset.py) | Chưa hoàn tất |
 
-Liên kết Molab/W&B chưa được công bố. Xem [chỉ mục thực nghiệm](docs/experiments.md) và [kết quả, giới hạn](docs/EXPERIMENT_RESULTS.md) trước khi sử dụng số liệu.
+W&B đã nhận run 01/02; Molab chưa được kiểm tra Run All hosted. Xem [chỉ mục thực nghiệm](docs/experiments.md) và [kết quả, giới hạn](docs/EXPERIMENT_RESULTS.md) trước khi sử dụng số liệu.
 
 ## Tài liệu và đầu ra
 

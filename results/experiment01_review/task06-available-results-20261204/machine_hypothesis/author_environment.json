@@ -1,0 +1,5 @@
+{
+  "perpy_version": "0.1.14",
+  "perpy_init_sha256": "00c87e919614368fa03aae680b7f32a25b28f5729cc94632560203172918d1fd",
+  "source_policy": "unchanged installed perpy package, same interpreter as measured Machine review"
+}

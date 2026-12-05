@@ -1,0 +1,18 @@
+{
+  "status": "interrupted_before_valid_result",
+  "reason": "RAM check did not authorize additional parallel workers; restore serial execution.",
+  "elapsed_wall_seconds": 55.54056406021118,
+  "command": [
+    "D:\\Tienichcoding\\PYTHON\\python.exe",
+    "-X",
+    "utf8",
+    "-m",
+    "benchmarks.author_batch",
+    "--output",
+    "results/author_reference/task06-extended-budget-20261204-segment19",
+    "--datasets",
+    "segment19",
+    "--mirror-results",
+    "results/author_reference/task06-extended-budget-20261204"
+  ]
+}

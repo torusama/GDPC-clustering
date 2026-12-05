@@ -1,0 +1,9 @@
+{
+  "run_id": "20261204T081418108652",
+  "expected_combinations": 32,
+  "successful": 0,
+  "blocked": 32,
+  "errors": 0,
+  "full_reproduction": false,
+  "publication_status": "local_only"
+}

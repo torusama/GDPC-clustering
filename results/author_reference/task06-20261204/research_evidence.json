@@ -1,0 +1,234 @@
+{
+  "author_repository": "https://github.com/yongbiaoLi/GDPC",
+  "pinned_commit": "28b118fdb85e9f72782cf83669fba4602bfd5020",
+  "commits_examined": 8,
+  "fork_count_observed": 0,
+  "historical_files": [
+    {
+      "sha": "28b118fdb85e9f72782cf83669fba4602bfd5020",
+      "date": "2022-01-12T07:16:57Z",
+      "message": "Update README.md",
+      "files": [
+        "Compound.txt",
+        "GDPC.pdf",
+        "GDPC_release.py",
+        "README.md",
+        "Spiral.txt",
+        "lineblobs.txt",
+        "threecircles.txt"
+      ]
+    },
+    {
+      "sha": "f2828cafecc509bac9b860d7356d305e1d73f6f6",
+      "date": "2022-01-12T07:16:06Z",
+      "message": "Add files via upload",
+      "files": [
+        "Compound.txt",
+        "GDPC.pdf",
+        "GDPC_release.py",
+        "README.md",
+        "Spiral.txt",
+        "lineblobs.txt",
+        "threecircles.txt"
+      ]
+    },
+    {
+      "sha": "9a08a9f03583480b91d3c214274740586fefbe58",
+      "date": "2021-11-14T10:26:07Z",
+      "message": "Update README.md",
+      "files": [
+        "Compound.txt",
+        "GDPC_release.py",
+        "README.md",
+        "Spiral.txt",
+        "lineblobs.txt",
+        "threecircles.txt"
+      ]
+    },
+    {
+      "sha": "5b00c72561f40c5dc974467c3ac9e2ae751f6d48",
+      "date": "2021-11-14T10:25:18Z",
+      "message": "Update README.md",
+      "files": [
+        "Compound.txt",
+        "GDPC_release.py",
+        "README.md",
+        "Spiral.txt",
+        "lineblobs.txt",
+        "threecircles.txt"
+      ]
+    },
+    {
+      "sha": "e762900c40835c17c74575726b83fd223becc3d9",
+      "date": "2021-11-14T10:24:48Z",
+      "message": "Update README.md",
+      "files": [
+        "Compound.txt",
+        "GDPC_release.py",
+        "README.md",
+        "Spiral.txt",
+        "lineblobs.txt",
+        "threecircles.txt"
+      ]
+    },
+    {
+      "sha": "cba6b89bb35b4760d2101970bd5b55107e50f43f",
+      "date": "2021-11-14T10:22:26Z",
+      "message": "Add files via upload",
+      "files": [
+        "Compound.txt",
+        "GDPC_release.py",
+        "README.md",
+        "Spiral.txt",
+        "lineblobs.txt",
+        "threecircles.txt"
+      ]
+    },
+    {
+      "sha": "305d35b88ce2cd01042e7b898172a05c13bc0491",
+      "date": "2021-11-14T10:20:53Z",
+      "message": "Add files via upload",
+      "files": [
+        "GDPC_release.py",
+        "README.md"
+      ]
+    },
+    {
+      "sha": "c0886bced374c682b86a3cd7d6ca8806827fcf55",
+      "date": "2021-11-14T03:27:38Z",
+      "message": "Initial commit",
+      "files": [
+        "README.md"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "number": 2,
+      "url": "https://github.com/yongbiaoLi/GDPC/issues/2",
+      "title": "\u60f3\u8bf7\u95ee\u4e00\u4e0b\u60a8\u5bfc\u5165\u7684perpy\u662f\u60a8\u81ea\u5df1\u7684\u5305\u5417\uff0c\u53ef\u4ee5\u63d0\u4f9b\u4e00\u4e0b\u5417"
+    },
+    {
+      "number": 1,
+      "url": "https://github.com/yongbiaoLi/GDPC/issues/1",
+      "title": "\u4f60\u597d\uff0c\u6211\u8fd0\u884c\u540e\u6253\u5370\u51fa\u6765\u7684labels\u90fd\u662f0\uff0c\u800c\u4e14\u751f\u6210\u7684\u56fe\u7247\u4f3c\u4e4e\u4e5f\u6ca1\u6709\u5b9e\u73b0\u805a\u7c7b\u7684\u6837\u5b50\u3002\u8bf7\u95ee\u662f\u8fd8\u6709\u4ec0\u4e48\u5730\u65b9\u7684\u4ee3\u7801\u9700\u8981\u4fee\u6539\u5417\uff1f"
+    }
+  ],
+  "perpy_releases": {
+    "0.1.14": {
+      "upload_time": "2021-06-23T07:11:08",
+      "url": "https://files.pythonhosted.org/packages/74/9b/0e36966e879907f1d6fd50fc3aceed4e0ee39cf18e0e6501680dcc1312a6/perpy-0.1.14.tar.gz",
+      "sha256": "b3217ee9cdea18c08e233c1435ba195ffa2099318add6aaf476d2c8aee047912"
+    },
+    "0.2.7": {
+      "upload_time": "2022-04-27T15:39:09",
+      "url": "https://files.pythonhosted.org/packages/04/5d/170ce4239f0b6bdc9fc0f2a893545b5a70700601858b098d169a6530a297/perpy-0.2.7.tar.gz",
+      "sha256": "0659dfcb6750ba260e186666732b7e5c67d3ea97465079a600e8bf29c4ea3dbb"
+    }
+  },
+  "code_source_sha256": "f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac",
+  "machine_openml": {
+    "data": {
+      "dataset": [
+        {
+          "did": 230,
+          "name": "machine_cpu",
+          "version": 1,
+          "status": "active",
+          "format": "ARFF",
+          "md5_checksum": "",
+          "file_id": 3667,
+          "quality": [
+            {
+              "name": "NumberOfClasses",
+              "value": "0.0"
+            },
+            {
+              "name": "NumberOfFeatures",
+              "value": "7.0"
+            },
+            {
+              "name": "NumberOfInstances",
+              "value": "209.0"
+            },
+            {
+              "name": "NumberOfInstancesWithMissingValues",
+              "value": "0.0"
+            },
+            {
+              "name": "NumberOfMissingValues",
+              "value": "0.0"
+            },
+            {
+              "name": "NumberOfNumericFeatures",
+              "value": "7.0"
+            },
+            {
+              "name": "NumberOfSymbolicFeatures",
+              "value": "0.0"
+            }
+          ]
+        },
+        {
+          "did": 733,
+          "name": "machine_cpu",
+          "version": 2,
+          "status": "active",
+          "format": "ARFF",
+          "md5_checksum": "",
+          "file_id": 53267,
+          "quality": [
+            {
+              "name": "MajorityClassSize",
+              "value": "153.0"
+            },
+            {
+              "name": "MaxNominalAttDistinctValues",
+              "value": "2.0"
+            },
+            {
+              "name": "MinorityClassSize",
+              "value": "56.0"
+            },
+            {
+              "name": "NumberOfClasses",
+              "value": "2.0"
+            },
+            {
+              "name": "NumberOfFeatures",
+              "value": "7.0"
+            },
+            {
+              "name": "NumberOfInstances",
+              "value": "209.0"
+            },
+            {
+              "name": "NumberOfInstancesWithMissingValues",
+              "value": "0.0"
+            },
+            {
+              "name": "NumberOfMissingValues",
+              "value": "0.0"
+            },
+            {
+              "name": "NumberOfNumericFeatures",
+              "value": "6.0"
+            },
+            {
+              "name": "NumberOfSymbolicFeatures",
+              "value": "1.0"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "machine_hf_search": [],
+  "molab_http": {
+    "url": "https://molab.marimo.io/github/torusama/GDPC-clustering/blob/feat/runtime-comparison-experiment-workflow-enhancements/notebooks/01_clustering_performance.py",
+    "status_code": 200,
+    "response_size": 61542,
+    "limitation": "HTTP-only; remote notebook outputs not visually verified"
+  },
+  "author_timeout_seconds": 90
+}

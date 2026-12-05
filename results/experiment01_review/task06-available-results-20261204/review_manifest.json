@@ -1,0 +1,43 @@
+{
+  "created_at": "2026-12-04T14:20:52.523828+00:00",
+  "reused_team_archive": "results\\experiment01_extension\\task06-final-20261204\\runs\\20261204T085555358899",
+  "author_directory": "results\\author_reference\\task06-extended-budget-20261204",
+  "team_fits_rerun": 0,
+  "current_reporting_source_sha256": {
+    "src/gdpc.py": "916f98057fdbec52ff81a81564e56afdef87383aec839aa498da6001b1beb323",
+    "src/dpc.py": "96638363fd1d46f09fe5d1d13a77e31a620bf79cdd255a3a5a931cb3a7cec721",
+    "src/kmeans.py": "68931dd250ae5bcf3f40b8097ed8471e3e1af8638a96d3538a96a0314403c366",
+    "src/fcm.py": "809c79224161c083afa6103d2508ed350a8a235084256ae7bd95b1aee5cf7183",
+    "src/data.py": "53925caab97b50735d8444a68877cfecb91ca7ee89c8ba182c962a6372cf88cb",
+    "src/metrics.py": "62859833708e9427d42fd29152dd6c53b29216cefd5252ac1afddacb7848b560",
+    "src/experiments.py": "8588acdae2bbb47ea9590ce3ce963ef651927857a86cd64f3aeead713ada3129",
+    "src/experiment_workflows.py": "262e660ab89e32ff476adf006a8c51bde4d80fd00b2189598f092bf58aa194f1",
+    "src/performance.py": "915183a2c9b0647a5a2764a4677648a412d96a125efafe19c1c8ada1a247d829",
+    "configs/datasets.json": "35c5a68b7ea076e80f7bbb54019e3b95b54bbcf75210bbc04937deb182fd2136",
+    "configs/experiments.json": "7453aee68df020556d5ae023928e978fcadc2db6d8768ecffd032c70e997ba94",
+    "configs/paper_references.json": "91a220287de1a815ad875a0472c0cffc57590a4d2d2918dcf9090417e7e5ddcf",
+    "notebooks/01_clustering_performance.py": "470b1da3f2bdfc9283f32d5aad4e163a13ba17648f18fe3c207d2ea1d395922f"
+  },
+  "measured_manifest_policy": "manifest.json copied unchanged from original measured run",
+  "original_team_source_sha256": {
+    "src/gdpc.py": "916f98057fdbec52ff81a81564e56afdef87383aec839aa498da6001b1beb323",
+    "src/dpc.py": "96638363fd1d46f09fe5d1d13a77e31a620bf79cdd255a3a5a931cb3a7cec721",
+    "src/kmeans.py": "68931dd250ae5bcf3f40b8097ed8471e3e1af8638a96d3538a96a0314403c366",
+    "src/fcm.py": "809c79224161c083afa6103d2508ed350a8a235084256ae7bd95b1aee5cf7183",
+    "src/data.py": "53925caab97b50735d8444a68877cfecb91ca7ee89c8ba182c962a6372cf88cb",
+    "src/metrics.py": "62859833708e9427d42fd29152dd6c53b29216cefd5252ac1afddacb7848b560",
+    "src/experiments.py": "8588acdae2bbb47ea9590ce3ce963ef651927857a86cd64f3aeead713ada3129",
+    "src/experiment_workflows.py": "262e660ab89e32ff476adf006a8c51bde4d80fd00b2189598f092bf58aa194f1",
+    "src/performance.py": "a25a3c81be4b4f303d1a4297df655033d6ce0723360eddac9ed2beb722f8aebe",
+    "configs/datasets.json": "35c5a68b7ea076e80f7bbb54019e3b95b54bbcf75210bbc04937deb182fd2136",
+    "configs/experiments.json": "a5aa2592801f18bb326bd8b3036037118ad47e10663fd9283723da6b524a42eb",
+    "configs/paper_references.json": "91a220287de1a815ad875a0472c0cffc57590a4d2d2918dcf9090417e7e5ddcf",
+    "notebooks/01_clustering_performance.py": "1a6660e2c4f792ef74422dca4117f24103e02b988abc5afabb3a0729ec1f1c79"
+  },
+  "author_status_counts": {
+    "success": 7,
+    "not_run": 2,
+    "blocked": 1
+  },
+  "wandb_offline_run_id": "evxejlki"
+}

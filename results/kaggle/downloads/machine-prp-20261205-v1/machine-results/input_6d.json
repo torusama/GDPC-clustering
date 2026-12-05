@@ -1,0 +1,37 @@
+{
+  "feature_columns": [
+    "MYCT",
+    "MMIN",
+    "MMAX",
+    "CACH",
+    "CHMIN",
+    "CHMAX"
+  ],
+  "excluded_columns": [
+    "VendorName",
+    "ModelName",
+    "PRP",
+    "ERP"
+  ],
+  "preprocessing": {
+    "method": "minmax",
+    "min": [
+      17.0,
+      64.0,
+      64.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max": [
+      1500.0,
+      32000.0,
+      64000.0,
+      256.0,
+      52.0,
+      176.0
+    ],
+    "decision_source": "team"
+  },
+  "fingerprint": "64409fab9b21ba09d168ddba9cbe5ff094cf7c4a6aaef4c00f074c1587f88e3f"
+}

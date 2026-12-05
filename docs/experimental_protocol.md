@@ -2,11 +2,15 @@
 
 ## Phạm vi và bổ sung gỡ phụ thuộc
 
-Phát phụ trách dữ liệu, GDPC, K-Means/FCM/đánh giá, notebook 01/02 và báo cáo. Theo yêu cầu tiếp tục hoàn tất của người dùng, DPC được cài bổ sung trong phiên này để gỡ phụ thuộc. Không coi đây là kết quả đã được An bàn giao. Notebook 03/04 vẫn là phần bàn giao cần kiểm tra riêng.
+Theo bảng phân công `paper/TASK.xlsx`, An phụ trách DPC, notebook 01/03/04 và tích hợp; Phát phụ trách dữ liệu, GDPC, K-Means/FCM/đánh giá, notebook 02 và báo cáo. Một phần notebook 01 đã có từ phiên tích hợp trước; Task 06 hiện được hoàn thiện theo yêu cầu của An. Xem [EXPERIMENT01.md](EXPERIMENT01.md) để phân biệt kết quả mới, dữ liệu bị chặn và phần xuất bản còn thiếu. Notebook 03/04 vẫn là phần cần hoàn thiện riêng.
 
 ## Dữ liệu và đánh giá
 
+Cập nhật Task 06 theo yêu cầu mở rộng: Ecoli và Pendigits đúng nguồn UCI được chạy với sai khác đã công bố; Segment gộp train/test và bỏ duy nhất cột hằng đã kiểm tra. Bản `segment19` và Letter được chạy riêng dưới `supplemental_datasets`; Letter chỉ kiểm chứng giả thuyết, không thay thế Pendigits. Machine giữ blocked vì chưa có nhãn tám lớp đã xác minh. Xem [điều tra](TASK06_INVESTIGATION.md). Các ghi chú blocked trước đó cho Ecoli/Segment/Pendigits mô tả giai đoạn cũ và đã được quyết định này thay thế.
+
 Loader giữ thứ tự, ID và target không nằm trong X. Min–max theo cột, cột hằng thành 0 là lựa chọn nhóm, chưa có bằng chứng đó là preprocessing tác giả. Mọi thuật toán dùng cùng X. Dataset blocked cần opt-in exploratory và không được báo là tái hiện chính xác. Không chia biến hồi quy Machine thành lớp; không thay Pendigits bằng Letter Recognition.
+
+**Bổ sung điều tra Machine:** nhánh chính không tự chia PRP để lấp ô thiếu. Một nhánh độc lập đã kiểm chứng tám khoảng PRP có sẵn trong `machine.names` UCI, có số mẫu khớp bảng nguồn; không chọn quantile hoặc điều chỉnh ngưỡng theo điểm. Nhãn này được ghi là partition nguồn suy ra, chưa xác nhận là nhãn paper. Kết quả 7d/6d và metric nội tại nằm ngoài bảng chính; xem [MACHINE_RECONSTRUCTION.md](MACHINE_RECONSTRUCTION.md).
 
 ACC dùng Hungarian một đối một trên cụm không nhiễu, mọi điểm nhiễu tính sai và mẫu số là toàn bộ n. ARI/NMI/Homogeneity dùng mọi mẫu, -1 là nhóm dự đoán riêng. NMI arithmetic. Tham chiếu 0 cho relative error null, vẫn báo absolute error.
 

@@ -1,0 +1,21 @@
+{
+  "command": [
+    "tmp/task06-author-env/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "-m",
+    "benchmarks.author_reference",
+    "--dataset",
+    "letter",
+    "--output",
+    "results\\author_reference\\task06-extended-budget-20261204-letter\\letter.json",
+    "--progress",
+    "results\\author_reference\\task06-extended-budget-20261204-letter\\letter.progress.json"
+  ],
+  "elapsed_wall_seconds": 30.06300000000192,
+  "returncode": 1,
+  "maximum_sampled_rss_bytes": 6246400,
+  "memory_scope": "sampled sum of worker process-tree RSS; not exact peak",
+  "timeout_seconds": 28800,
+  "result": "results\\author_reference\\task06-extended-budget-20261204-letter\\letter.json"
+}

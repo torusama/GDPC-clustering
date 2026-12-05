@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\HCMUS\Năm 3\HK1\Data mining\TH\Project-03\GDPC-clustering\benchmarks\author_reference.py", line 104, in <module>
+    main()
+  File "D:\HCMUS\Năm 3\HK1\Data mining\TH\Project-03\GDPC-clustering\benchmarks\author_reference.py", line 77, in main
+    labels, centers = module.clustering(dataset.X, groups, core, boundary, config['paper_gdpc_dc'])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\HCMUS\Năm 3\HK1\Data mining\TH\Project-03\GDPC-clustering\tmp\task06-research\GDPC_release.py", line 107, in clustering
+    if py.dist(x[g[core[j]][0]], x[c[k]][i]) <= 2 * dc:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\HCMUS\Năm 3\HK1\Data mining\TH\Project-03\GDPC-clustering\tmp\task06-author-env\Lib\site-packages\perpy\__init__.py", line 140, in dist
+    dist = np.sqrt(np.sum(np.power(A - B, 2)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

@@ -1,0 +1,28 @@
+{
+  "created_at": "2026-12-04T09:41:30.219189+00:00",
+  "limits_seconds": {
+    "segment": 3600,
+    "segment19": 3600,
+    "pendigits": 14400,
+    "letter": 28800
+  },
+  "paper_table7_seconds": {
+    "segment": 1046.281,
+    "pendigits": 3595.974
+  },
+  "timeout_reason": "dataset-specific conservative limits; 90 seconds was insufficient",
+  "datasets": [
+    "segment19"
+  ],
+  "previous_directory": "results\\author_reference\\task06-20261204",
+  "initial_ram": {
+    "total": 7879598080,
+    "available": 379490304,
+    "percent": 95.2,
+    "used": 7500107776,
+    "free": 379490304
+  },
+  "interpreter": "tmp/task06-author-env/Scripts/python.exe",
+  "heartbeat_seconds": 30,
+  "worker_sha256": "49abfcf0ab4f72b4857567c9a9d9367f76e4d89a3d3f0ea4f1b30e1c6783d9c1"
+}

@@ -1,0 +1,215 @@
+{
+  "experiment_id": "03",
+  "created_at": "2026-12-04T15:10:55.776741+00:00",
+  "status": "complete",
+  "config": {
+    "title": "Core ratio sensitivity",
+    "task": "08",
+    "datasets": [
+      "zoo",
+      "two_moons"
+    ],
+    "algorithms": [
+      "gdpc"
+    ],
+    "core_ratios": [
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      1.0
+    ],
+    "reference_ratio": 0.7,
+    "two_moons_n_samples": 2000,
+    "two_moons_noise": 0.05,
+    "two_moons_dc": 0.1,
+    "metrics": [
+      "acc",
+      "ari",
+      "nmi",
+      "homogeneity",
+      "runtime_seconds",
+      "n_clusters",
+      "n_core_groups",
+      "n_boundary_groups",
+      "n_noise"
+    ],
+    "status": "implemented_execution_deferred",
+    "preprocessing": "minmax",
+    "random_state": 42,
+    "parameter_source": "team protocol; Two Moons fixed to experiment 02 settings"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "packages": {
+      "numpy": "2.2.1",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "marimo": "0.26.1",
+      "wandb": "0.31.3"
+    }
+  },
+  "tracking_mode": "offline",
+  "datasets": {
+    "zoo": {
+      "verification_status": "verified",
+      "paper_match_status": "shape_matched",
+      "exploratory": false,
+      "parser_version": 2,
+      "row_order": "original_source_order",
+      "rows_removed": 0,
+      "dropped_columns": [],
+      "label_policy": "original_source_class",
+      "random_seed": null,
+      "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/zoo/zoo.data",
+      "sha256": "cddc71c26ab9bc82795b8f4ff114cade41885d92720c6af29ffb69bcf73f0315",
+      "downloaded_at": "2026-12-04T08:15:18.071286+00:00",
+      "sources": [
+        {
+          "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/zoo/zoo.data",
+          "sha256": "cddc71c26ab9bc82795b8f4ff114cade41885d92720c6af29ffb69bcf73f0315",
+          "downloaded_at": "2026-12-04T08:15:18.071286+00:00"
+        }
+      ],
+      "partitions": [
+        "zoo.data"
+      ],
+      "library_versions": {
+        "numpy": "2.2.1",
+        "scikit-learn": "1.8.0"
+      },
+      "feature_columns": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "target_column": "source_label",
+      "observed_shape": {
+        "n_samples": 101,
+        "n_features": 16,
+        "n_classes": 7
+      },
+      "duplicate_rows": 42,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          8.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "30c50e88a616c2c9fcd70fab9cfd147fb84c92cccf795c946b2cf96ce17348b4"
+    },
+    "two_moons": {
+      "verification_status": "verified",
+      "paper_match_status": "not_applicable",
+      "exploratory": false,
+      "parser_version": 2,
+      "row_order": "original_source_order",
+      "rows_removed": 0,
+      "dropped_columns": [],
+      "label_policy": "original_source_class",
+      "random_seed": null,
+      "generator": {
+        "n_samples": 2000,
+        "noise": 0.05,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html",
+      "library_versions": {
+        "numpy": "2.2.1",
+        "scikit-learn": "1.8.0"
+      },
+      "feature_columns": [
+        "x",
+        "y"
+      ],
+      "target_column": "moon",
+      "observed_shape": {
+        "n_samples": 2000,
+        "n_features": 2,
+        "n_classes": 2
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          -1.1053404851562674,
+          -0.6110198142753538
+        ],
+        "max": [
+          2.1235074128887073,
+          1.128089178953376
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "1a2bbacc30f58bad3a958b56cbe65b109dba39f275cf3482b0c87e086daa0e23"
+    }
+  },
+  "source_sha256": {
+    "src/supplemental_experiments.py": "b4903235e63667e3ae8d625ec9e35a84d9106a620857f2c520f9153c54dbf25a",
+    "src/experiment_workflows.py": "262e660ab89e32ff476adf006a8c51bde4d80fd00b2189598f092bf58aa194f1",
+    "src/experiments.py": "8588acdae2bbb47ea9590ce3ce963ef651927857a86cd64f3aeead713ada3129",
+    "src/gdpc.py": "916f98057fdbec52ff81a81564e56afdef87383aec839aa498da6001b1beb323",
+    "src/dpc.py": "96638363fd1d46f09fe5d1d13a77e31a620bf79cdd255a3a5a931cb3a7cec721",
+    "src/kmeans.py": "68931dd250ae5bcf3f40b8097ed8471e3e1af8638a96d3538a96a0314403c366",
+    "src/fcm.py": "809c79224161c083afa6103d2508ed350a8a235084256ae7bd95b1aee5cf7183",
+    "src/data.py": "53925caab97b50735d8444a68877cfecb91ca7ee89c8ba182c962a6372cf88cb",
+    "src/metrics.py": "62859833708e9427d42fd29152dd6c53b29216cefd5252ac1afddacb7848b560",
+    "configs/experiments.json": "e5074d5e115abccf89e3d713cbadcaee73e691a861bdccd4b65358eb998cc434",
+    "configs/datasets.json": "35c5a68b7ea076e80f7bbb54019e3b95b54bbcf75210bbc04937deb182fd2136",
+    "src/contracts.py": "fb0dee8afc7555791c5792cc34eea5574cec1599da9020e08e5b7c59f8146efb",
+    "src/config.py": "f43e3874761943d701f5f61ae3ae64018046027414aef8853e747723982dd0ae"
+  },
+  "tracking_run_id": "5ub62p5j"
+}

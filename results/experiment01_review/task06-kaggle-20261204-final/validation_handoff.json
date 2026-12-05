@@ -1,0 +1,18 @@
+{
+  "team_predictions_verified": 36,
+  "team_metrics_recomputed": [
+    "acc",
+    "ari",
+    "nmi",
+    "homogeneity"
+  ],
+  "fingerprints_checked": true,
+  "author_status_counts": {
+    "success": 7,
+    "timeout": 2,
+    "blocked": 1
+  },
+  "machine_paper_labels_verified": false,
+  "team_fits_rerun": 0,
+  "note": "Checks saved outputs and labels; publication remains offline."
+}

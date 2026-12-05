@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/tmp/gdpc-env/bin/python",
+    "-X",
+    "utf8",
+    "-m",
+    "benchmarks.author_reference",
+    "--dataset",
+    "pendigits",
+    "--output",
+    "/kaggle/working/results/authors/pendigits.json",
+    "--progress",
+    "/kaggle/working/results/authors/pendigits.progress.json"
+  ],
+  "elapsed_wall_seconds": 14400.815343223,
+  "returncode": -15,
+  "maximum_sampled_rss_bytes": 188358656,
+  "memory_scope": "sampled sum of worker process-tree RSS; not exact peak",
+  "timeout_seconds": 14400,
+  "result": "/kaggle/working/results/authors/pendigits.json"
+}

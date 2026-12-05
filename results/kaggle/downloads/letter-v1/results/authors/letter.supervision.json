@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/tmp/gdpc-env/bin/python",
+    "-X",
+    "utf8",
+    "-m",
+    "benchmarks.author_reference",
+    "--dataset",
+    "letter",
+    "--output",
+    "/kaggle/working/results/authors/letter.json",
+    "--progress",
+    "/kaggle/working/results/authors/letter.progress.json"
+  ],
+  "elapsed_wall_seconds": 28801.514580795003,
+  "returncode": -15,
+  "maximum_sampled_rss_bytes": 191696896,
+  "memory_scope": "sampled sum of worker process-tree RSS; not exact peak",
+  "timeout_seconds": 28800,
+  "result": "/kaggle/working/results/authors/letter.json"
+}

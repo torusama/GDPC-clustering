@@ -1,0 +1,10 @@
+{
+  "kernel": "vtan2405/gdpc-machine-prp-20261205-run/1",
+  "status": "complete",
+  "successful_runs": 10,
+  "labels_match_local": true,
+  "metrics_recomputed": true,
+  "scores_match_local": true,
+  "paper_labels_verified": false,
+  "bundle_sha256": "19c61b780c3e5217ac902baf6402b8dcb323bf928cbbae5f666e09da13de8aee"
+}

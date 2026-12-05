@@ -1,0 +1,16 @@
+{
+  "dataset": "letter",
+  "status": "timeout",
+  "timeout_seconds": 28800,
+  "elapsed_wall_seconds": 28801.495553082,
+  "reason": "Configured full-dataset time budget exhausted",
+  "last_progress": {
+    "stage": "clustering",
+    "updated_at": "2026-12-04T15:20:10.912074+00:00",
+    "grouping_seconds": 536.669374883,
+    "density_seconds": 0.006570978000013383,
+    "n_groups": 9723,
+    "n_core_groups": 3451,
+    "n_boundary_groups": 6272
+  }
+}

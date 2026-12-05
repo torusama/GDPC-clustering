@@ -1,0 +1,9 @@
+{
+  "status": "waiting_for_author_runs",
+  "pending_datasets": [
+    "pendigits",
+    "letter"
+  ],
+  "output": "results\\experiment01_review\\task06-extended-budget-20261204-final",
+  "team_fits_rerun": 0
+}

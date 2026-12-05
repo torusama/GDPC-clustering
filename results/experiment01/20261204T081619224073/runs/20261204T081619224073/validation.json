@@ -1,0 +1,21 @@
+{
+  "notebook_command": "tmp/task04-env/Scripts/python.exe -X utf8 -m marimo export html notebooks/01_clustering_performance.py -o tmp/experiment01-final.html",
+  "notebook_exit_code": 0,
+  "tracking_mode": "offline",
+  "tracking_run_id": "0mzus0fc",
+  "tracking_local_directory": "tmp\\task06-tracking\\wandb\\offline-run-20261204_151624-0mzus0fc",
+  "successful_combinations": 16,
+  "blocked_combinations": 16,
+  "error_combinations": 0,
+  "test_command": "python -m pytest -q",
+  "test_exit_code": 0,
+  "test_summary": "99 passed in 15.37s",
+  "prediction_metrics_recomputed": "all 16 predictions; acc, ari, nmi, homogeneity match within 1e-12",
+  "repeated_notebook_quality": "identical to run 20261204T081516972606",
+  "figures_visually_checked": [
+    "figures/quality_comparison.png",
+    "figures/paper_comparison.png"
+  ],
+  "source_hashes_rechecked": true,
+  "publication": "not published; user requested local work"
+}

@@ -1,0 +1,468 @@
+{
+  "run_id": "20261204T071137571962Z",
+  "purpose": "one-pass DPC scalability smoke; not experiment 02",
+  "configuration": {
+    "title": "Runtime comparison",
+    "task": "07",
+    "reference": "Figure 9",
+    "datasets": [
+      "two_moons"
+    ],
+    "sample_sizes": [
+      2000,
+      4000,
+      6000,
+      8000,
+      10000
+    ],
+    "algorithms": [
+      "gdpc",
+      "dpc"
+    ],
+    "repeats": 5,
+    "noise": 0.05,
+    "dc": 0.1,
+    "metrics": [
+      "runtime_seconds",
+      "acc",
+      "ari",
+      "nmi"
+    ],
+    "status": "planned",
+    "preprocessing": "minmax",
+    "random_state": 42,
+    "parameter_source": "team protocol; paper GDPC dc for experiment 01",
+    "shuffle": true,
+    "warmup": 1
+  },
+  "sample_sizes": [
+    2000,
+    4000,
+    6000,
+    8000,
+    10000
+  ],
+  "distance_mode": "rowwise",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+    "packages": {
+      "numpy": "2.2.1",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "marimo": null,
+      "wandb": null
+    }
+  },
+  "dpc_source_sha256": "93bcbfb5e6c6368e9216778c6542194f1222a04040ddc22626e86e1ef76bc5be",
+  "peak_memory": "not measured",
+  "warmup_runs": 0,
+  "measured_repetitions": 1,
+  "datasets": {
+    "2000": {
+      "verification_status": "verified",
+      "paper_match_status": "not_applicable",
+      "exploratory": false,
+      "parser_version": 1,
+      "generator": {
+        "n_samples": 2000,
+        "noise": 0.05,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html",
+      "library_versions": {
+        "numpy": "2.2.1",
+        "scikit-learn": "1.8.0"
+      },
+      "feature_columns": [
+        "x",
+        "y"
+      ],
+      "target_column": "moon",
+      "observed_shape": {
+        "n_samples": 2000,
+        "n_features": 2,
+        "n_classes": 2
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          -1.1053404851562674,
+          -0.6110198142753538
+        ],
+        "max": [
+          2.1235074128887073,
+          1.128089178953376
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "2c4fe0083dd5914d2fbc1156fc0a076e92cab9f0ea454a653d05a4ebe6fc6828"
+    },
+    "4000": {
+      "verification_status": "verified",
+      "paper_match_status": "not_applicable",
+      "exploratory": false,
+      "parser_version": 1,
+      "generator": {
+        "n_samples": 4000,
+        "noise": 0.05,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html",
+      "library_versions": {
+        "numpy": "2.2.1",
+        "scikit-learn": "1.8.0"
+      },
+      "feature_columns": [
+        "x",
+        "y"
+      ],
+      "target_column": "moon",
+      "observed_shape": {
+        "n_samples": 4000,
+        "n_features": 2,
+        "n_classes": 2
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          -1.1111763692853842,
+          -0.7006775855664846
+        ],
+        "max": [
+          2.135181041705705,
+          1.1287005652428337
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "c592e663f5b090e9c31f75c7a629b52fc454542979d79b9107a2ba1eb9ec2373"
+    },
+    "6000": {
+      "verification_status": "verified",
+      "paper_match_status": "not_applicable",
+      "exploratory": false,
+      "parser_version": 1,
+      "generator": {
+        "n_samples": 6000,
+        "noise": 0.05,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html",
+      "library_versions": {
+        "numpy": "2.2.1",
+        "scikit-learn": "1.8.0"
+      },
+      "feature_columns": [
+        "x",
+        "y"
+      ],
+      "target_column": "moon",
+      "observed_shape": {
+        "n_samples": 6000,
+        "n_features": 2,
+        "n_classes": 2
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          -1.1177064809948747,
+          -0.6316990616235847
+        ],
+        "max": [
+          2.1332546481381174,
+          1.1423262784780694
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "2a4220678d80a3cac3bb1b324760546d8d8bb8407155e5fb32199698ee3cb3fb"
+    },
+    "8000": {
+      "verification_status": "verified",
+      "paper_match_status": "not_applicable",
+      "exploratory": false,
+      "parser_version": 1,
+      "generator": {
+        "n_samples": 8000,
+        "noise": 0.05,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html",
+      "library_versions": {
+        "numpy": "2.2.1",
+        "scikit-learn": "1.8.0"
+      },
+      "feature_columns": [
+        "x",
+        "y"
+      ],
+      "target_column": "moon",
+      "observed_shape": {
+        "n_samples": 8000,
+        "n_features": 2,
+        "n_classes": 2
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          -1.0934906755226372,
+          -0.6206758788319873
+        ],
+        "max": [
+          2.1502500615042894,
+          1.1348700073996967
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "68b71a247bb7867778773dcc417e6b5e95589f9a4036c36dccde43dd5b3e9ac9"
+    },
+    "10000": {
+      "verification_status": "verified",
+      "paper_match_status": "not_applicable",
+      "exploratory": false,
+      "parser_version": 1,
+      "generator": {
+        "n_samples": 10000,
+        "noise": 0.05,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html",
+      "library_versions": {
+        "numpy": "2.2.1",
+        "scikit-learn": "1.8.0"
+      },
+      "feature_columns": [
+        "x",
+        "y"
+      ],
+      "target_column": "moon",
+      "observed_shape": {
+        "n_samples": 10000,
+        "n_features": 2,
+        "n_classes": 2
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          -1.1732946556759851,
+          -0.6338290350705551
+        ],
+        "max": [
+          2.147204667995195,
+          1.151368412051422
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "d35695acc67672e153228e5ef426e85e73df358808d782f353ebf85b803a56ca"
+    }
+  },
+  "diagnostics": {
+    "2000": {
+      "center_indices": [
+        360,
+        1588
+      ],
+      "dc": 0.1,
+      "n_clusters": 2,
+      "requested_n_clusters": 2,
+      "actual_n_clusters": 2,
+      "root_index": 360,
+      "density": "cutoff_excludes_self",
+      "distance_metric": "euclidean",
+      "distance_mode": "rowwise",
+      "cutoff_policy": "explicit",
+      "tie_policy": "density_descending_then_input_index",
+      "parent_policy": "nearest_predecessor_in_density_order",
+      "parent_distance_tie_policy": "earliest_density_rank",
+      "root_parent_sentinel": -1,
+      "center_policy": "density_root_then_gamma_descending",
+      "center_tie_policy": "density_descending_then_input_index",
+      "noise_policy": "assign_all_no_halo",
+      "implementation_version": "task04-v1"
+    },
+    "4000": {
+      "center_indices": [
+        3535,
+        2629
+      ],
+      "dc": 0.1,
+      "n_clusters": 2,
+      "requested_n_clusters": 2,
+      "actual_n_clusters": 2,
+      "root_index": 3535,
+      "density": "cutoff_excludes_self",
+      "distance_metric": "euclidean",
+      "distance_mode": "rowwise",
+      "cutoff_policy": "explicit",
+      "tie_policy": "density_descending_then_input_index",
+      "parent_policy": "nearest_predecessor_in_density_order",
+      "parent_distance_tie_policy": "earliest_density_rank",
+      "root_parent_sentinel": -1,
+      "center_policy": "density_root_then_gamma_descending",
+      "center_tie_policy": "density_descending_then_input_index",
+      "noise_policy": "assign_all_no_halo",
+      "implementation_version": "task04-v1"
+    },
+    "6000": {
+      "center_indices": [
+        1189,
+        5394
+      ],
+      "dc": 0.1,
+      "n_clusters": 2,
+      "requested_n_clusters": 2,
+      "actual_n_clusters": 2,
+      "root_index": 1189,
+      "density": "cutoff_excludes_self",
+      "distance_metric": "euclidean",
+      "distance_mode": "rowwise",
+      "cutoff_policy": "explicit",
+      "tie_policy": "density_descending_then_input_index",
+      "parent_policy": "nearest_predecessor_in_density_order",
+      "parent_distance_tie_policy": "earliest_density_rank",
+      "root_parent_sentinel": -1,
+      "center_policy": "density_root_then_gamma_descending",
+      "center_tie_policy": "density_descending_then_input_index",
+      "noise_policy": "assign_all_no_halo",
+      "implementation_version": "task04-v1"
+    },
+    "8000": {
+      "center_indices": [
+        1255,
+        386
+      ],
+      "dc": 0.1,
+      "n_clusters": 2,
+      "requested_n_clusters": 2,
+      "actual_n_clusters": 2,
+      "root_index": 1255,
+      "density": "cutoff_excludes_self",
+      "distance_metric": "euclidean",
+      "distance_mode": "rowwise",
+      "cutoff_policy": "explicit",
+      "tie_policy": "density_descending_then_input_index",
+      "parent_policy": "nearest_predecessor_in_density_order",
+      "parent_distance_tie_policy": "earliest_density_rank",
+      "root_parent_sentinel": -1,
+      "center_policy": "density_root_then_gamma_descending",
+      "center_tie_policy": "density_descending_then_input_index",
+      "noise_policy": "assign_all_no_halo",
+      "implementation_version": "task04-v1"
+    },
+    "10000": {
+      "center_indices": [
+        3761,
+        1084
+      ],
+      "dc": 0.1,
+      "n_clusters": 2,
+      "requested_n_clusters": 2,
+      "actual_n_clusters": 2,
+      "root_index": 3761,
+      "density": "cutoff_excludes_self",
+      "distance_metric": "euclidean",
+      "distance_mode": "rowwise",
+      "cutoff_policy": "explicit",
+      "tie_policy": "density_descending_then_input_index",
+      "parent_policy": "nearest_predecessor_in_density_order",
+      "parent_distance_tie_policy": "earliest_density_rank",
+      "root_parent_sentinel": -1,
+      "center_policy": "density_root_then_gamma_descending",
+      "center_tie_policy": "density_descending_then_input_index",
+      "noise_policy": "assign_all_no_halo",
+      "implementation_version": "task04-v1"
+    }
+  },
+  "decision_graph_example": {
+    "center_indices": [
+      2,
+      7
+    ],
+    "rho": [
+      2,
+      3,
+      4,
+      3,
+      2,
+      2,
+      2,
+      3,
+      1
+    ],
+    "delta": [
+      0.1,
+      0.1,
+      5.2,
+      0.09999999999999998,
+      0.10000000000000003,
+      0.20000000000000018,
+      0.09999999999999964,
+      4.9,
+      0.20000000000000018
+    ],
+    "gamma": [
+      0.2,
+      0.30000000000000004,
+      20.8,
+      0.29999999999999993,
+      0.20000000000000007,
+      0.40000000000000036,
+      0.1999999999999993,
+      14.700000000000001,
+      0.20000000000000018
+    ],
+    "parent_indices": [
+      1,
+      2,
+      -1,
+      2,
+      3,
+      7,
+      5,
+      3,
+      7
+    ],
+    "density_order": [
+      2,
+      1,
+      3,
+      7,
+      0,
+      4,
+      5,
+      6,
+      8
+    ],
+    "dc": 0.25,
+    "n_clusters": 2,
+    "requested_n_clusters": 2,
+    "actual_n_clusters": 2,
+    "root_index": 2,
+    "density": "cutoff_excludes_self",
+    "distance_metric": "euclidean",
+    "distance_mode": "rowwise",
+    "cutoff_policy": "explicit",
+    "tie_policy": "density_descending_then_input_index",
+    "parent_policy": "nearest_predecessor_in_density_order",
+    "parent_distance_tie_policy": "earliest_density_rank",
+    "root_parent_sentinel": -1,
+    "center_policy": "density_root_then_gamma_descending",
+    "center_tie_policy": "density_descending_then_input_index",
+    "noise_policy": "assign_all_no_halo",
+    "implementation_version": "task04-v1"
+  },
+  "final_source_sha256": "96638363fd1d46f09fe5d1d13a77e31a620bf79cdd255a3a5a931cb3a7cec721",
+  "post_measurement_change": "UTF-8 BOM / final line-ending normalization only; source text verified identical"
+}

@@ -17,7 +17,7 @@
         "method": "minmax",
         "decision_source": "team"
       },
-      "paper_match_status": "shape_checked",
+      "paper_match_status": "shape_matched",
       "observed_shape": {
         "n_samples": 101,
         "n_features": 16,
@@ -40,7 +40,7 @@
         "method": "minmax",
         "decision_source": "team"
       },
-      "paper_match_status": "shape_checked",
+      "paper_match_status": "shape_matched",
       "observed_shape": {
         "n_samples": 215,
         "n_features": 5,
@@ -57,14 +57,19 @@
         "n_classes": 8
       },
       "paper_gdpc_dc": 0.093,
-      "verification_status": "blocked",
-      "notes": "UCI lists 7 features; do not use sequence identifier as a feature without evidence.",
+      "verification_status": "verified",
+      "notes": "Official UCI: 7 numeric features. Sequence Name excluded; paper lists 8 dimensions. Reference comparison only.",
       "preprocessing": {
         "method": "minmax",
         "decision_source": "team"
       },
-      "paper_match_status": "unresolved",
+      "paper_match_status": "reproduction_with_deviation",
       "observed_shape": {
+        "n_samples": 336,
+        "n_features": 7,
+        "n_classes": 8
+      },
+      "expected_shape": {
         "n_samples": 336,
         "n_features": 7,
         "n_classes": 8
@@ -109,7 +114,7 @@
         "method": "minmax",
         "decision_source": "team"
       },
-      "paper_match_status": "shape_checked",
+      "paper_match_status": "shape_matched",
       "observed_shape": {
         "n_samples": 132,
         "n_features": 4,
@@ -132,7 +137,7 @@
         "method": "minmax",
         "decision_source": "team"
       },
-      "paper_match_status": "shape_checked",
+      "paper_match_status": "shape_matched",
       "observed_shape": {
         "n_samples": 72,
         "n_features": 19,
@@ -149,16 +154,17 @@
         "n_classes": 7
       },
       "paper_gdpc_dc": 0.089,
-      "verification_status": "blocked",
-      "notes": "Verify combined splits and feature selection.",
+      "verification_status": "verified",
+      "notes": "Concatenate 210 train then 2100 test. Drop only verified constant region-pixel-count; author preprocessing not confirmed.",
       "preprocessing": {
         "method": "minmax",
         "decision_source": "team"
       },
-      "paper_match_status": "unresolved",
-      "observed_shape": {
-        "n_samples": 210,
-        "n_features": 19,
+      "paper_match_status": "shape_matched",
+      "observed_shape": null,
+      "expected_shape": {
+        "n_samples": 2310,
+        "n_features": 18,
         "n_classes": 7
       }
     },
@@ -172,15 +178,16 @@
         "n_classes": 26
       },
       "paper_gdpc_dc": 0.15,
-      "verification_status": "blocked",
-      "notes": "UCI has 10992 samples and 10 classes. Letter Recognition matches paper counts, but is not a confirmed substitute.",
+      "verification_status": "verified",
+      "notes": "Official train+test, 10992 rows and 10 classes. Paper 20000/26 remains unexplained; no substitution.",
       "preprocessing": {
         "method": "minmax",
         "decision_source": "team"
       },
-      "paper_match_status": "unresolved",
-      "observed_shape": {
-        "n_samples": 7494,
+      "paper_match_status": "reproduction_with_deviation",
+      "observed_shape": null,
+      "expected_shape": {
+        "n_samples": 10992,
         "n_features": 16,
         "n_classes": 10
       }
@@ -223,6 +230,50 @@
         "n_samples": 150,
         "n_features": 4,
         "n_classes": 3
+      }
+    },
+    "segment19": {
+      "name": "Segment (19-feature sensitivity)",
+      "kind": "sensitivity",
+      "source_url": "https://archive.ics.uci.edu/dataset/50/image+segmentation",
+      "paper_shape": {
+        "n_samples": 2310,
+        "n_features": 18,
+        "n_classes": 7
+      },
+      "paper_gdpc_dc": 0.089,
+      "verification_status": "verified",
+      "notes": "Same train+test as Segment, retain constant feature for sensitivity analysis.",
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "reproduction_with_deviation",
+      "observed_shape": null,
+      "expected_shape": {
+        "n_samples": 2310,
+        "n_features": 19,
+        "n_classes": 7
+      },
+      "reference_dataset": "segment"
+    },
+    "letter": {
+      "name": "Letter Recognition (hypothesis)",
+      "kind": "hypothesis",
+      "source_url": "https://archive.ics.uci.edu/dataset/59/letter+recognition",
+      "paper_gdpc_dc": 0.15,
+      "verification_status": "verified",
+      "paper_match_status": "hypothesis_validation",
+      "expected_shape": {
+        "n_samples": 20000,
+        "n_features": 16,
+        "n_classes": 26
+      },
+      "reference_dataset": "pendigits",
+      "notes": "Independent Letter Recognition hypothesis, never renamed to Pendigits. No proof authors used this dataset.",
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
       }
     }
   }

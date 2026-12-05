@@ -1,0 +1,82 @@
+{
+  "source_directory": "D:\\HCMUS\\Năm 3\\HK1\\Data mining\\TH\\Project-03\\GDPC-clustering\\results\\kaggle\\downloads\\letter-v1",
+  "payload_sha256": "c9f764674770ac8c59ee54ebb43d7cef92a5c6076612ad0934dd892204900768",
+  "result_sha256": "d3fdc5bbb5de111032c95cb137c2a972e7429fcaf55f5092e398f6f6f11deae8",
+  "job": {
+    "job": "letter",
+    "status": "complete",
+    "created_at": "2026-12-04T15:11:09.959046+00:00",
+    "host": "Kaggle CPU",
+    "environment": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "packages": {
+        "numpy": "2.2.1",
+        "scipy": "1.17.1",
+        "scikit-learn": "1.8.0",
+        "matplotlib": "3.10.8",
+        "pandas": "2.3.3",
+        "marimo": "0.26.1",
+        "wandb": "0.31.3"
+      }
+    },
+    "machine": {
+      "cpu_count": 4,
+      "ram_bytes": 33658155008,
+      "processor": "x86_64"
+    },
+    "thread_settings": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "runtime_policy": "Kaggle measurements kept separate from local Windows measurements",
+    "bundle_manifest_sha256": "3765707c289f15a01ffcfc92245377e860640c47fa26fe14e32cdc048e5c35b2",
+    "verified_datasets": {
+      "zoo": {
+        "fingerprint": "30c50e88a616c2c9fcd70fab9cfd147fb84c92cccf795c946b2cf96ce17348b4",
+        "shape": [
+          101,
+          16
+        ]
+      },
+      "pendigits": {
+        "fingerprint": "68096bfa8a1cdaddecfda6ee028f2a1ee09adbda015bee33fb2bc6ab6598e16f",
+        "shape": [
+          10992,
+          16
+        ]
+      },
+      "letter": {
+        "fingerprint": "04ab3aae7ec81adf00f46231d95192c08dfa54246a9021d5eb0278ba8fff5e17",
+        "shape": [
+          20000,
+          16
+        ]
+      },
+      "iris": {
+        "fingerprint": "7fe081eae54a41ffd8c73acd113bd843edbec18af72acc97e8ed8030dd3be890",
+        "shape": [
+          150,
+          4
+        ]
+      },
+      "two_moons": {
+        "fingerprint": "1a2bbacc30f58bad3a958b56cbe65b109dba39f275cf3482b0c87e086daa0e23",
+        "shape": [
+          2000,
+          2
+        ],
+        "reference_fingerprint": "e22be9e3e14c4b7aa7b660597829abfc5869fc578d6f93e15b1c9bcd6b8f6954",
+        "max_abs_feature_difference": 2.220446049250313e-16,
+        "comparison_atol": 1e-14,
+        "comparison_policy": "same generator settings and labels; feature roundoff checked explicitly"
+      }
+    },
+    "author_status": "timeout",
+    "wandb_offline_run_id": "wf6bgiqd",
+    "finished_at": "2026-12-04T23:11:13.622449+00:00"
+  },
+  "runtime_host": "Kaggle CPU; separate from Windows measurements"
+}

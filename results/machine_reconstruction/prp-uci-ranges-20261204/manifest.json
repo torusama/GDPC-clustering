@@ -1,0 +1,84 @@
+{
+  "status": "complete",
+  "created_at": "2026-12-04T15:35:27.669134+00:00",
+  "scope": "supplemental source-based hypothesis; not confirmed paper reproduction",
+  "paper_label_rule_verified": false,
+  "main_machine_status": "blocked",
+  "label_rule": {
+    "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/cpu-performance/machine.names",
+    "upper_bounds": [
+      20,
+      100,
+      200,
+      300,
+      400,
+      500,
+      600
+    ],
+    "intervals": [
+      "0..20",
+      "21..100",
+      "101..200",
+      "201..300",
+      "301..400",
+      "401..500",
+      "501..600",
+      ">600"
+    ],
+    "counts": [
+      31,
+      121,
+      27,
+      13,
+      7,
+      4,
+      2,
+      4
+    ],
+    "meaning": "UCI descriptive PRP histogram ranges, not an explicit classification target"
+  },
+  "sources": {
+    "machine.data": {
+      "sha256": "c95f0e52fb8381a14a24aa7e9f4b50f72a08639ecfd8cc619ab779919dbd448b"
+    },
+    "machine.names": {
+      "sha256": "2f374e30eb5d8cc144746f9c534e17f7c2b7b195ce89deba9d4ebd1ab1364c54"
+    },
+    "GDPC_release.py": {
+      "sha256": "f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac"
+    }
+  },
+  "raw_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/cpu-performance/machine.data",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+    "packages": {
+      "numpy": "2.2.1",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "marimo": null,
+      "wandb": null
+    }
+  },
+  "seed": 42,
+  "dc": 0.106,
+  "baseline_k": 8,
+  "design": "7 numeric predictors excluding PRP (six hardware + ERP); six hardware-only control. No parameter search.",
+  "feature_warning": "ERP is an estimated performance field correlated with PRP; seven-feature branch is a schema hypothesis, not a verified leakage-free paper protocol.",
+  "intrinsic_policy": "Exclude noise and report coverage; do not compare scores without considering coverage.",
+  "source_sha256": {
+    "benchmarks/machine_prp_review.py": "3daf5640e5855606ba5e64babf9efc4873591a65edae1f43013cdbe16ff3776d",
+    "src/data.py": "53925caab97b50735d8444a68877cfecb91ca7ee89c8ba182c962a6372cf88cb",
+    "src/gdpc.py": "916f98057fdbec52ff81a81564e56afdef87383aec839aa498da6001b1beb323",
+    "src/dpc.py": "96638363fd1d46f09fe5d1d13a77e31a620bf79cdd255a3a5a931cb3a7cec721",
+    "src/kmeans.py": "68931dd250ae5bcf3f40b8097ed8471e3e1af8638a96d3538a96a0314403c366",
+    "src/fcm.py": "809c79224161c083afa6103d2508ed350a8a235084256ae7bd95b1aee5cf7183",
+    "src/metrics.py": "62859833708e9427d42fd29152dd6c53b29216cefd5252ac1afddacb7848b560",
+    "src/experiment_workflows.py": "262e660ab89e32ff476adf006a8c51bde4d80fd00b2189598f092bf58aa194f1",
+    "src/contracts.py": "fb0dee8afc7555791c5792cc34eea5574cec1599da9020e08e5b7c59f8146efb",
+    "configs/paper_references.json": "91a220287de1a815ad875a0472c0cffc57590a4d2d2918dcf9090417e7e5ddcf"
+  }
+}

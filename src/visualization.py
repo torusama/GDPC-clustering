@@ -33,3 +33,54 @@ def plot_clusters(X, labels, output):
     fig.savefig(output,dpi=160,bbox_inches='tight')
     plt.close(fig)
     return output
+
+
+# draw the decision graph from an existing DPC result without refitting.
+def plot_dpc_decision_graph(result, output=None, annotate=False, color_by_cluster=False):
+    """Return (figure, axes) showing rho versus delta from a DPC result.
+
+    Args:
+        result: Fitted DPC ClusteringResult with rho/delta (n,) and center indices.
+        output: Optional image path; parent directories are created as needed.
+        annotate: Label sample indices for at most 100 samples.
+        color_by_cluster: Color sample markers using the existing labels.
+    Returns:
+        Matplotlib figure and axes, suitable for Marimo display. The caller
+        closes the figure after use, including when output is supplied.
+    """
+    if result is None:
+        raise ValueError('A fitted DPC result is required.')
+    metadata = result.metadata
+    if not all(key in metadata for key in ('rho', 'delta', 'center_indices')):
+        raise ValueError('The result must contain DPC decision diagnostics.')
+    density = np.asarray(metadata['rho'], dtype=float)
+    separation = np.asarray(metadata['delta'], dtype=float)
+    centers = np.asarray(metadata['center_indices'], dtype=int)
+    sample_count = len(result.labels)
+    if density.shape != (sample_count,) or separation.shape != (sample_count,):
+        raise ValueError('DPC diagnostics must align with the result labels.')
+    if not np.isfinite(density).all() or not np.isfinite(separation).all():
+        raise ValueError('DPC diagnostics must be finite.')
+    if centers.ndim != 1 or np.any(centers < 0) or np.any(centers >= sample_count):
+        raise ValueError('Center indices must refer to input samples.')
+    figure, axes = plt.subplots()
+    colors = 'steelblue'
+    if color_by_cluster:
+        colors = result.labels
+    axes.scatter(density, separation, c=colors, s=20, label='Samples')
+    axes.scatter(
+        density[centers], separation[centers],
+        color='crimson', marker='*', s=160, label='Selected centers', zorder=3,
+    )
+    if annotate and sample_count <= 100:
+        for index in range(sample_count):
+            axes.annotate(str(index), (density[index], separation[index]),
+                          xytext=(4, 4), textcoords='offset points')
+    axes.set(title='DPC decision graph', xlabel='Local density (rho)',
+             ylabel='Separation distance (delta)')
+    axes.legend()
+    if output is not None:
+        output = Path(output)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        figure.savefig(output, dpi=160, bbox_inches='tight')
+    return figure, axes

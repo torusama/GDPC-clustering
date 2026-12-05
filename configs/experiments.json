@@ -33,7 +33,7 @@
         "homogeneity",
         "acc"
       ],
-      "status": "planned",
+      "status": "implemented_with_documented_deviations",
       "preprocessing": "minmax",
       "random_state": 42,
       "parameter_source": "team protocol; paper GDPC dc for experiment 01",
@@ -52,7 +52,12 @@
           "dc_policy": "same_as_gdpc",
           "center_policy": "density_root_then_gamma_descending"
         }
-      }
+      },
+      "supplemental_datasets": [
+        "segment19",
+        "letter"
+      ],
+      "author_reference_directory": "results/author_reference/task06-extended-budget-20261204"
     },
     "02": {
       "title": "Runtime comparison",
@@ -106,9 +111,9 @@
         1.0
       ],
       "reference_ratio": 0.7,
-      "two_moons_n_samples": null,
-      "two_moons_noise": null,
-      "two_moons_dc": null,
+      "two_moons_n_samples": 2000,
+      "two_moons_noise": 0.05,
+      "two_moons_dc": 0.1,
       "metrics": [
         "acc",
         "ari",
@@ -120,7 +125,10 @@
         "n_boundary_groups",
         "n_noise"
       ],
-      "status": "planned"
+      "status": "measured_on_kaggle",
+      "preprocessing": "minmax",
+      "random_state": 42,
+      "parameter_source": "team protocol; Two Moons fixed to experiment 02 settings"
     },
     "04": {
       "title": "New dataset",
@@ -134,7 +142,7 @@
         "kmeans",
         "fcm"
       ],
-      "gdpc_dc_policy": null,
+      "gdpc_dc_policy": "quantile_of_positive_pairwise_distances_on_minmax_X",
       "metrics": [
         "acc",
         "ari",
@@ -142,7 +150,11 @@
         "homogeneity",
         "runtime_seconds"
       ],
-      "status": "planned"
+      "status": "measured_on_kaggle",
+      "gdpc_dc_quantile": 0.02,
+      "preprocessing": "minmax",
+      "random_state": 42,
+      "parameter_source": "team protocol; fixed 2% quantile before evaluation, no label search"
     }
   }
 }

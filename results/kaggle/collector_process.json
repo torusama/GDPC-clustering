@@ -1,0 +1,5 @@
+﻿{
+    "purpose":  "Poll Kaggle, download evidence, verify author results and finalize review",
+    "local_computation":  "Polling only; all remaining fits run on Kaggle",
+    "process_id":  3496
+}

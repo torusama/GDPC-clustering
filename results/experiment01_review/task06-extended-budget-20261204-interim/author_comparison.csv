@@ -1,0 +1,41 @@
+dataset,metric,paper_reported,author_code,team_implementation,author_status,author_reason,team_author_absolute_error,team_author_relative_error_percent,author_paper_absolute_error,author_paper_relative_error_percent,author_source_sha256,author_runtime_seconds,paper_match_status,author_execution,reference_dataset
+zoo,ari,0.80158,0.7598318518377606,0.852475606773185,success,,0.09264375493542443,12.192665352387166,0.041748148162239374,5.208232261563334,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.06081919999996899,shape_matched,unchanged_functions_with_io_adapter,zoo
+zoo,nmi,0.84129,0.8252701702170495,0.8623545386425837,success,,0.0370843684255342,4.493603399694048,0.016019829782950468,1.9041982886936097,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.06081919999996899,shape_matched,unchanged_functions_with_io_adapter,zoo
+zoo,homogeneity,0.84208,0.8111424701452907,0.9023228491647683,success,,0.09118037901947762,11.240981994586662,0.030937529854709322,3.673941888503387,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.06081919999996899,shape_matched,unchanged_functions_with_io_adapter,zoo
+zoo,acc,,0.8712871287128713,0.8613861386138614,success,,0.00990099009900991,1.1363636363636374,,,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.06081919999996899,shape_matched,unchanged_functions_with_io_adapter,zoo
+thyroid,ari,0.68386,0.12398284341450928,0.6139570504279714,success,,0.48997420701346217,395.1951685567829,0.5598771565854908,81.87014251242809,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.20484729999952833,shape_matched,unchanged_functions_with_io_adapter,thyroid
+thyroid,nmi,0.55497,0.16637477248852844,0.5088427490809311,success,,0.34246797659240263,205.8412891990676,0.3885952275114715,70.0209430260143,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.20484729999952833,shape_matched,unchanged_functions_with_io_adapter,thyroid
+thyroid,homogeneity,0.57709,0.13812586004111171,0.5450875268433552,success,,0.40696166680224344,294.63104641022005,0.4389641399588883,76.06510942121476,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.20484729999952833,shape_matched,unchanged_functions_with_io_adapter,thyroid
+thyroid,acc,,0.6837209302325581,0.6232558139534884,success,,0.0604651162790697,8.843537414965978,,,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.20484729999952833,shape_matched,unchanged_functions_with_io_adapter,thyroid
+ecoli,ari,0.63227,0.4671482748775508,0.581706670169121,success,,0.11455839529157025,24.52291947810326,0.16512172512244921,26.115698217921018,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.8483856999991986,reproduction_with_deviation,unchanged_functions_with_io_adapter,ecoli
+ecoli,nmi,0.60598,0.4693286923772144,0.54813004469157,success,,0.07880135231435559,16.7902268909271,0.13665130762278554,22.550464969600572,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.8483856999991986,reproduction_with_deviation,unchanged_functions_with_io_adapter,ecoli
+ecoli,homogeneity,0.53881,0.3985742291042656,0.5342929546533323,success,,0.13571872554906667,34.05105389128486,0.1402357708957344,26.026942873319797,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.8483856999991986,reproduction_with_deviation,unchanged_functions_with_io_adapter,ecoli
+ecoli,acc,,0.6875,0.6279761904761905,success,,0.059523809523809534,8.65800865800866,,,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.8483856999991986,reproduction_with_deviation,unchanged_functions_with_io_adapter,ecoli
+machine,ari,0.50151,,,blocked,No verified eight-class target.,,,,,,,,unchanged_functions_with_io_adapter,machine
+machine,nmi,0.53098,,,blocked,No verified eight-class target.,,,,,,,,unchanged_functions_with_io_adapter,machine
+machine,homogeneity,0.42842,,,blocked,No verified eight-class target.,,,,,,,,unchanged_functions_with_io_adapter,machine
+machine,acc,,,,blocked,No verified eight-class target.,,,,,,,,unchanged_functions_with_io_adapter,machine
+hayes_roth,ari,0.03223,0.02485831417181917,0.1305704650559969,success,,0.10571215088417774,425.2587289447777,0.007371685828180832,22.872124815950457,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.22565539999777684,shape_matched,unchanged_functions_with_io_adapter,hayes_roth
+hayes_roth,nmi,0.25694,0.2566631231640172,0.3394911685416992,success,,0.08282804537768201,32.27111256054959,0.00027687683598282,0.10775933524668016,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.22565539999777684,shape_matched,unchanged_functions_with_io_adapter,hayes_roth
+hayes_roth,homogeneity,0.50898,0.5131863839077325,0.6237471278188881,success,,0.11056074391115556,21.54397454376608,0.004206383907732536,0.8264340264317922,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.22565539999777684,shape_matched,unchanged_functions_with_io_adapter,hayes_roth
+hayes_roth,acc,,0.10606060606060606,0.0606060606060606,success,,0.04545454545454546,42.85714285714287,,,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.22565539999777684,shape_matched,unchanged_functions_with_io_adapter,hayes_roth
+sobar_72,ari,0.18569,0.20630859726182219,0.0766553042041111,success,,0.1296532930577111,62.84434811660836,0.02061859726182219,11.103773634456456,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.024021799999900395,shape_matched,unchanged_functions_with_io_adapter,sobar_72
+sobar_72,nmi,0.31803,0.3348836589212825,0.2410942586174362,success,,0.09378940030384633,28.00656222102865,0.016853658921282544,5.299392799824716,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.024021799999900395,shape_matched,unchanged_functions_with_io_adapter,sobar_72
+sobar_72,homogeneity,0.50194,0.5288056717618095,0.3768377939963157,success,,0.1519678777654938,28.737943989743147,0.02686567176180943,5.352367167751011,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.024021799999900395,shape_matched,unchanged_functions_with_io_adapter,sobar_72
+sobar_72,acc,,0.5416666666666666,0.2361111111111111,success,,0.3055555555555555,56.41025641025641,,,f330e19d89b9840e4fb36c16a98d406c15235e575732e24772fd6511399f88ac,0.024021799999900395,shape_matched,unchanged_functions_with_io_adapter,sobar_72
+segment,ari,0.43038,,0.4198022727434572,not_run,,,,,,,,shape_matched,unchanged_functions_with_io_adapter,segment
+segment,nmi,0.58043,,0.6171910713137003,not_run,,,,,,,,shape_matched,unchanged_functions_with_io_adapter,segment
+segment,homogeneity,0.75747,,0.7921622602602666,not_run,,,,,,,,shape_matched,unchanged_functions_with_io_adapter,segment
+segment,acc,,,0.4909090909090909,not_run,,,,,,,,shape_matched,unchanged_functions_with_io_adapter,segment
+pendigits,ari,0.50352,,0.4250032505898298,not_run,,,,,,,,reproduction_with_deviation,unchanged_functions_with_io_adapter,pendigits
+pendigits,nmi,0.60201,,0.665643189498799,not_run,,,,,,,,reproduction_with_deviation,unchanged_functions_with_io_adapter,pendigits
+pendigits,homogeneity,0.69527,,0.7190192680310635,not_run,,,,,,,,reproduction_with_deviation,unchanged_functions_with_io_adapter,pendigits
+pendigits,acc,,,0.5651382823871907,not_run,,,,,,,,reproduction_with_deviation,unchanged_functions_with_io_adapter,pendigits
+segment19,ari,0.43038,,0.4198022727434572,not_run,,,,,,,,reproduction_with_deviation,unchanged_functions_with_io_adapter,segment
+segment19,nmi,0.58043,,0.6171910713137003,not_run,,,,,,,,reproduction_with_deviation,unchanged_functions_with_io_adapter,segment
+segment19,homogeneity,0.75747,,0.7921622602602666,not_run,,,,,,,,reproduction_with_deviation,unchanged_functions_with_io_adapter,segment
+segment19,acc,,,0.4909090909090909,not_run,,,,,,,,reproduction_with_deviation,unchanged_functions_with_io_adapter,segment
+letter,ari,0.50352,,0.0009244733622949,not_run,,,,,,,,hypothesis_validation,unchanged_functions_with_io_adapter,pendigits
+letter,nmi,0.60201,,0.0898077698399798,not_run,,,,,,,,hypothesis_validation,unchanged_functions_with_io_adapter,pendigits
+letter,homogeneity,0.69527,,0.0513236598940897,not_run,,,,,,,,hypothesis_validation,unchanged_functions_with_io_adapter,pendigits
+letter,acc,,,0.07135,not_run,,,,,,,,hypothesis_validation,unchanged_functions_with_io_adapter,pendigits

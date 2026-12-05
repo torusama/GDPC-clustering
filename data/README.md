@@ -1,5 +1,11 @@
 # data
 
+## Cập nhật điều tra Task 06 ngày 04/12/2026
+
+Theo yêu cầu mở rộng, loader đã chạy Ecoli chính thức 336×7×8 (`reproduction_with_deviation`); Segment gộp train/test thành 2310×18×7 và kiểm tra cột region-pixel-count hằng bằng 9 (`shape_matched`); Pendigits gộp đủ 10992×16×10 (`reproduction_with_deviation`). Nhánh `segment19` giữ cột hằng để kiểm tra độ nhạy; `letter` là Letter Recognition 20000×16×26 (`hypothesis_validation`), không đổi tên thành Pendigits. Machine vẫn blocked cho đối chiếu có nhãn.
+
+Mỗi partition có file gốc, URL, SHA-256, số dòng và thứ tự train rồi test. Giữ mọi mẫu trùng: Segment có 224 hàng trùng đặc trưng; Letter có 1332. Không chọn preprocessing theo độ gần metric paper. Xem [TASK06_INVESTIGATION.md](../docs/TASK06_INVESTIGATION.md) để biết nguồn và quyết định; bảng bên dưới là snapshot lịch sử 30/11/2026, không phải registry hiện tại.
+
 Dữ liệu thô đặt trong `raw/`, dữ liệu sau xử lý trong `processed/`. TASK 02 chịu trách nhiệm tải và xác minh; registry tại `configs/datasets.json`. Không đưa dữ liệu chưa kiểm tra hoặc nhãn giả vào thực nghiệm. Ghi nguồn, tệp gốc, mã băm, tiền xử lý, nhãn, kích thước, trạng thái xác minh. Dữ liệu lớn có thể lưu ngoài Git theo đề bài.
 
 ## Kết quả xác minh nguồn ngày 30/11/2026

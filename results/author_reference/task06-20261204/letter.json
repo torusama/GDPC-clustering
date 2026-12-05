@@ -1,0 +1,6 @@
+{
+  "dataset": "letter",
+  "status": "timeout",
+  "reason": "Original scalar author functions exceeded 90 seconds; process terminated; no result fabricated.",
+  "timeout_seconds": 90
+}

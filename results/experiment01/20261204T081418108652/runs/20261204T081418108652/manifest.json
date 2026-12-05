@@ -1,0 +1,137 @@
+{
+  "run_id": "20261204T081418108652",
+  "experiment_id": "01",
+  "config": {
+    "title": "Clustering performance",
+    "task": "06",
+    "reference": "Table 6",
+    "datasets": [
+      "zoo",
+      "thyroid",
+      "ecoli",
+      "machine",
+      "hayes_roth",
+      "sobar_72",
+      "segment",
+      "pendigits"
+    ],
+    "algorithms": [
+      "gdpc",
+      "dpc",
+      "kmeans",
+      "fcm"
+    ],
+    "metrics": [
+      "ari",
+      "nmi",
+      "homogeneity",
+      "acc"
+    ],
+    "status": "planned",
+    "preprocessing": "minmax",
+    "random_state": 42,
+    "parameter_source": "team protocol; paper GDPC dc for experiment 01",
+    "baselines": {
+      "kmeans": {
+        "n_init": 10,
+        "max_iter": 300,
+        "tol": 0.0001
+      },
+      "fcm": {
+        "m": 2.0,
+        "max_iter": 300,
+        "tol": 1e-05
+      },
+      "dpc": {
+        "dc_policy": "same_as_gdpc",
+        "center_policy": "density_root_then_gamma_descending"
+      }
+    }
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+    "packages": {
+      "numpy": "2.2.1",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "marimo": "0.26.1",
+      "wandb": "0.31.3"
+    },
+    "cpu_count": 12,
+    "ram_bytes": 7879598080,
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 12,
+        "prefix": "libscipy_openblas",
+        "filepath": "D:\\Tienichcoding\\PYTHON\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-43e11ff0749b8cbe0a615c9cf6737e0e.dll",
+        "version": "0.3.28",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 12,
+        "prefix": "vcomp",
+        "filepath": "D:\\Tienichcoding\\PYTHON\\Lib\\site-packages\\sklearn\\.libs\\vcomp140.dll",
+        "version": null
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 12,
+        "prefix": "libscipy_openblas",
+        "filepath": "D:\\Tienichcoding\\PYTHON\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      }
+    ]
+  },
+  "datasets": {},
+  "tracking_mode": "disabled",
+  "dataset_errors": {
+    "zoo": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>",
+    "thyroid": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>",
+    "ecoli": "ecoli is blocked for paper reproduction: UCI lists 7 features; do not use sequence identifier as a feature without evidence.",
+    "machine": "machine is blocked for paper reproduction: Regression dataset; original 8-class labeling is unknown.",
+    "hayes_roth": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>",
+    "sobar_72": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>",
+    "segment": "segment is blocked for paper reproduction: Verify combined splits and feature selection.",
+    "pendigits": "pendigits is blocked for paper reproduction: UCI has 10992 samples and 10 classes. Letter Recognition matches paper counts, but is not a confirmed substitute."
+  },
+  "models": {},
+  "output_directory": "D:\\HCMUS\\Năm 3\\HK1\\Data mining\\TH\\Project-03\\GDPC-clustering\\results\\experiment01\\20261204T081418108652",
+  "source_sha256": {
+    "src/gdpc.py": "6a9a2baf63126a736f0c49ea9463e0bd74fa0b326272decbc83b7a94e3692e4c",
+    "src/dpc.py": "96638363fd1d46f09fe5d1d13a77e31a620bf79cdd255a3a5a931cb3a7cec721",
+    "src/kmeans.py": "68931dd250ae5bcf3f40b8097ed8471e3e1af8638a96d3538a96a0314403c366",
+    "src/fcm.py": "809c79224161c083afa6103d2508ed350a8a235084256ae7bd95b1aee5cf7183",
+    "src/data.py": "b37d22d445243b7873032873872f5dacb69c336442cdd22dc7afcbd15e3dad6b",
+    "src/metrics.py": "62859833708e9427d42fd29152dd6c53b29216cefd5252ac1afddacb7848b560",
+    "src/experiments.py": "8588acdae2bbb47ea9590ce3ce963ef651927857a86cd64f3aeead713ada3129",
+    "src/experiment_workflows.py": "af898729acae56f445d4210b735ff1388eacfc7b8d3fa87d21e741ad3eb14c6a",
+    "src/performance.py": "5cfbf04a17dcc5c037a020b94db2d8f406aba301406763b274c6b56a346a601b",
+    "configs/datasets.json": "4cbfc8f3e029bc1427b3323f9c73398e98136f57b1a75a1c53223ff068bc4812",
+    "configs/experiments.json": "459c65f0bd02bdac00ddbe4f117ee904c11b94d9b1c4c9684c3e056002e769d0",
+    "configs/paper_references.json": "91a220287de1a815ad875a0472c0cffc57590a4d2d2918dcf9090417e7e5ddcf",
+    "notebooks/01_clustering_performance.py": "cff42c0b537dd26b10773d25cab251b2c42b64f54fb3d3dbe1addc00d64fc170"
+  },
+  "artifacts": [
+    "clustering_performance.csv",
+    "clustering_comparison.csv",
+    "table6_comparison.csv",
+    "dataset_audit.csv",
+    "analysis.md",
+    "summary.json",
+    "figures/quality_comparison.png",
+    "figures/paper_comparison.png"
+  ],
+  "warmup_records": []
+}

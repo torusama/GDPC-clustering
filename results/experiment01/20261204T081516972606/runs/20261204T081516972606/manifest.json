@@ -1,0 +1,456 @@
+{
+  "run_id": "20261204T081516972606",
+  "experiment_id": "01",
+  "config": {
+    "title": "Clustering performance",
+    "task": "06",
+    "reference": "Table 6",
+    "datasets": [
+      "zoo",
+      "thyroid",
+      "ecoli",
+      "machine",
+      "hayes_roth",
+      "sobar_72",
+      "segment",
+      "pendigits"
+    ],
+    "algorithms": [
+      "gdpc",
+      "dpc",
+      "kmeans",
+      "fcm"
+    ],
+    "metrics": [
+      "ari",
+      "nmi",
+      "homogeneity",
+      "acc"
+    ],
+    "status": "planned",
+    "preprocessing": "minmax",
+    "random_state": 42,
+    "parameter_source": "team protocol; paper GDPC dc for experiment 01",
+    "baselines": {
+      "kmeans": {
+        "n_init": 10,
+        "max_iter": 300,
+        "tol": 0.0001
+      },
+      "fcm": {
+        "m": 2.0,
+        "max_iter": 300,
+        "tol": 1e-05
+      },
+      "dpc": {
+        "dc_policy": "same_as_gdpc",
+        "center_policy": "density_root_then_gamma_descending"
+      }
+    }
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+    "packages": {
+      "numpy": "2.2.1",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "marimo": "0.26.1",
+      "wandb": "0.31.3"
+    },
+    "cpu_count": 12,
+    "ram_bytes": 7879598080,
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 12,
+        "prefix": "libscipy_openblas",
+        "filepath": "D:\\Tienichcoding\\PYTHON\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-43e11ff0749b8cbe0a615c9cf6737e0e.dll",
+        "version": "0.3.28",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 12,
+        "prefix": "vcomp",
+        "filepath": "D:\\Tienichcoding\\PYTHON\\Lib\\site-packages\\sklearn\\.libs\\vcomp140.dll",
+        "version": null
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 12,
+        "prefix": "libscipy_openblas",
+        "filepath": "D:\\Tienichcoding\\PYTHON\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      }
+    ]
+  },
+  "datasets": {
+    "zoo": {
+      "verification_status": "verified",
+      "paper_match_status": "shape_checked",
+      "exploratory": false,
+      "parser_version": 1,
+      "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/zoo/zoo.data",
+      "sha256": "cddc71c26ab9bc82795b8f4ff114cade41885d92720c6af29ffb69bcf73f0315",
+      "downloaded_at": "2026-12-04T08:15:18.071286+00:00",
+      "library_versions": {
+        "numpy": "2.2.1",
+        "scikit-learn": "1.8.0"
+      },
+      "feature_columns": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "target_column": "source_label",
+      "observed_shape": {
+        "n_samples": 101,
+        "n_features": 16,
+        "n_classes": 7
+      },
+      "duplicate_rows": 42,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          8.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "de2cf43c310ba52741706ebe272ab678f6578ae77e6721266cd8c451da1bb823"
+    },
+    "thyroid": {
+      "verification_status": "verified",
+      "paper_match_status": "shape_checked",
+      "exploratory": false,
+      "parser_version": 1,
+      "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/thyroid-disease/new-thyroid.data",
+      "sha256": "0760039b928ecba5170f377b8fd96caaf55ed26f9861511c52f81395a9d8227a",
+      "downloaded_at": "2026-12-04T08:15:19.063731+00:00",
+      "library_versions": {
+        "numpy": "2.2.1",
+        "scikit-learn": "1.8.0"
+      },
+      "feature_columns": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "target_column": "source_label",
+      "observed_shape": {
+        "n_samples": 215,
+        "n_features": 5,
+        "n_classes": 3
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          65.0,
+          0.5,
+          0.2,
+          0.1,
+          -0.7
+        ],
+        "max": [
+          144.0,
+          25.3,
+          10.0,
+          56.4,
+          56.3
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "46c2ee4a7b4d75d92dfcfe6035908d6f4ceb61aa6086611250c20769a4f4cc3e"
+    },
+    "hayes_roth": {
+      "verification_status": "verified",
+      "paper_match_status": "shape_checked",
+      "exploratory": false,
+      "parser_version": 1,
+      "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/hayes-roth/hayes-roth.data",
+      "sha256": "7d7ca47e6d9076863fef2810c80a44a28fe7beffbc17473d4a4948100cffb2dc",
+      "downloaded_at": "2026-12-04T08:15:20.136742+00:00",
+      "library_versions": {
+        "numpy": "2.2.1",
+        "scikit-learn": "1.8.0"
+      },
+      "feature_columns": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "target_column": "source_label",
+      "observed_shape": {
+        "n_samples": 132,
+        "n_features": 4,
+        "n_classes": 3
+      },
+      "duplicate_rows": 63,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "max": [
+          3.0,
+          4.0,
+          4.0,
+          4.0
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "551091af71ec7c304d2761abf56eff323ff70fb76256111b05cda254e0be7e49"
+    },
+    "sobar_72": {
+      "verification_status": "verified",
+      "paper_match_status": "shape_checked",
+      "exploratory": false,
+      "parser_version": 1,
+      "source_url": "https://archive.ics.uci.edu/static/public/537/cervical+cancer+behavior+risk.zip",
+      "sha256": "36e539ab07c59835763761017c75d2e9516a2e21ba8f91d42787b569c8ac97c9",
+      "downloaded_at": "2026-12-04T08:15:21.098161+00:00",
+      "library_versions": {
+        "numpy": "2.2.1",
+        "scikit-learn": "1.8.0"
+      },
+      "feature_columns": [
+        "behavior_sexualRisk",
+        "behavior_eating",
+        "behavior_personalHygine",
+        "intention_aggregation",
+        "intention_commitment",
+        "attitude_consistency",
+        "attitude_spontaneity",
+        "norm_significantPerson",
+        "norm_fulfillment",
+        "perception_vulnerability",
+        "perception_severity",
+        "motivation_strength",
+        "motivation_willingness",
+        "socialSupport_emotionality",
+        "socialSupport_appreciation",
+        "socialSupport_instrumental",
+        "empowerment_knowledge",
+        "empowerment_abilities",
+        "empowerment_desires"
+      ],
+      "target_column": "ca_cervix",
+      "observed_shape": {
+        "n_samples": 72,
+        "n_features": 19,
+        "n_classes": 2
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          2.0,
+          3.0,
+          3.0,
+          2.0,
+          6.0,
+          2.0,
+          4.0,
+          1.0,
+          3.0,
+          3.0,
+          2.0,
+          3.0,
+          3.0,
+          3.0,
+          2.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "max": [
+          10.0,
+          15.0,
+          15.0,
+          10.0,
+          15.0,
+          10.0,
+          10.0,
+          5.0,
+          15.0,
+          15.0,
+          10.0,
+          15.0,
+          15.0,
+          15.0,
+          10.0,
+          15.0,
+          15.0,
+          15.0,
+          15.0
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "6811b99579b8ded99a3ed26146a68e7ee822ea868a689205bfd3ab9013a9fc22"
+    }
+  },
+  "tracking_mode": "offline",
+  "dataset_errors": {
+    "ecoli": "ecoli is blocked for paper reproduction: UCI lists 7 features; do not use sequence identifier as a feature without evidence.",
+    "machine": "machine is blocked for paper reproduction: Regression dataset; original 8-class labeling is unknown.",
+    "segment": "segment is blocked for paper reproduction: Verify combined splits and feature selection.",
+    "pendigits": "pendigits is blocked for paper reproduction: UCI has 10992 samples and 10 classes. Letter Recognition matches paper counts, but is not a confirmed substitute."
+  },
+  "models": {
+    "zoo/gdpc": {
+      "prediction_ref": "runs\\20261204T081516972606\\predictions\\zoo_gdpc.json",
+      "known_k": null
+    },
+    "zoo/dpc": {
+      "prediction_ref": "runs\\20261204T081516972606\\predictions\\zoo_dpc.json",
+      "known_k": 7
+    },
+    "zoo/kmeans": {
+      "prediction_ref": "runs\\20261204T081516972606\\predictions\\zoo_kmeans.json",
+      "known_k": 7
+    },
+    "zoo/fcm": {
+      "prediction_ref": "runs\\20261204T081516972606\\predictions\\zoo_fcm.json",
+      "known_k": 7
+    },
+    "thyroid/gdpc": {
+      "prediction_ref": "runs\\20261204T081516972606\\predictions\\thyroid_gdpc.json",
+      "known_k": null
+    },
+    "thyroid/dpc": {
+      "prediction_ref": "runs\\20261204T081516972606\\predictions\\thyroid_dpc.json",
+      "known_k": 3
+    },
+    "thyroid/kmeans": {
+      "prediction_ref": "runs\\20261204T081516972606\\predictions\\thyroid_kmeans.json",
+      "known_k": 3
+    },
+    "thyroid/fcm": {
+      "prediction_ref": "runs\\20261204T081516972606\\predictions\\thyroid_fcm.json",
+      "known_k": 3
+    },
+    "hayes_roth/gdpc": {
+      "prediction_ref": "runs\\20261204T081516972606\\predictions\\hayes_roth_gdpc.json",
+      "known_k": null
+    },
+    "hayes_roth/dpc": {
+      "prediction_ref": "runs\\20261204T081516972606\\predictions\\hayes_roth_dpc.json",
+      "known_k": 3
+    },
+    "hayes_roth/kmeans": {
+      "prediction_ref": "runs\\20261204T081516972606\\predictions\\hayes_roth_kmeans.json",
+      "known_k": 3
+    },
+    "hayes_roth/fcm": {
+      "prediction_ref": "runs\\20261204T081516972606\\predictions\\hayes_roth_fcm.json",
+      "known_k": 3
+    },
+    "sobar_72/gdpc": {
+      "prediction_ref": "runs\\20261204T081516972606\\predictions\\sobar_72_gdpc.json",
+      "known_k": null
+    },
+    "sobar_72/dpc": {
+      "prediction_ref": "runs\\20261204T081516972606\\predictions\\sobar_72_dpc.json",
+      "known_k": 2
+    },
+    "sobar_72/kmeans": {
+      "prediction_ref": "runs\\20261204T081516972606\\predictions\\sobar_72_kmeans.json",
+      "known_k": 2
+    },
+    "sobar_72/fcm": {
+      "prediction_ref": "runs\\20261204T081516972606\\predictions\\sobar_72_fcm.json",
+      "known_k": 2
+    }
+  },
+  "output_directory": "D:\\HCMUS\\Năm 3\\HK1\\Data mining\\TH\\Project-03\\GDPC-clustering\\results\\experiment01\\20261204T081516972606",
+  "source_sha256": {
+    "src/gdpc.py": "6a9a2baf63126a736f0c49ea9463e0bd74fa0b326272decbc83b7a94e3692e4c",
+    "src/dpc.py": "96638363fd1d46f09fe5d1d13a77e31a620bf79cdd255a3a5a931cb3a7cec721",
+    "src/kmeans.py": "68931dd250ae5bcf3f40b8097ed8471e3e1af8638a96d3538a96a0314403c366",
+    "src/fcm.py": "809c79224161c083afa6103d2508ed350a8a235084256ae7bd95b1aee5cf7183",
+    "src/data.py": "b37d22d445243b7873032873872f5dacb69c336442cdd22dc7afcbd15e3dad6b",
+    "src/metrics.py": "62859833708e9427d42fd29152dd6c53b29216cefd5252ac1afddacb7848b560",
+    "src/experiments.py": "8588acdae2bbb47ea9590ce3ce963ef651927857a86cd64f3aeead713ada3129",
+    "src/experiment_workflows.py": "af898729acae56f445d4210b735ff1388eacfc7b8d3fa87d21e741ad3eb14c6a",
+    "src/performance.py": "5cfbf04a17dcc5c037a020b94db2d8f406aba301406763b274c6b56a346a601b",
+    "configs/datasets.json": "4cbfc8f3e029bc1427b3323f9c73398e98136f57b1a75a1c53223ff068bc4812",
+    "configs/experiments.json": "459c65f0bd02bdac00ddbe4f117ee904c11b94d9b1c4c9684c3e056002e769d0",
+    "configs/paper_references.json": "91a220287de1a815ad875a0472c0cffc57590a4d2d2918dcf9090417e7e5ddcf",
+    "notebooks/01_clustering_performance.py": "cff42c0b537dd26b10773d25cab251b2c42b64f54fb3d3dbe1addc00d64fc170"
+  },
+  "artifacts": [
+    "clustering_performance.csv",
+    "clustering_comparison.csv",
+    "table6_comparison.csv",
+    "dataset_audit.csv",
+    "analysis.md",
+    "summary.json",
+    "figures/quality_comparison.png",
+    "figures/paper_comparison.png"
+  ],
+  "tracking_run_id": "frh7f6tc",
+  "warmup_records": []
+}

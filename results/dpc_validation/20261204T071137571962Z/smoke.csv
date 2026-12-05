@@ -1,0 +1,6 @@
+dataset,algorithm,runtime_seconds,n_clusters,n_noise,acc,ari,nmi,homogeneity,n_samples,n_features,distance_mode,status
+two_moons,DPC,0.15210280000246712,2,0,1.0,1.0,1.0,1.0,2000,2,rowwise,success
+two_moons,DPC,0.3652557999994315,2,0,1.0,1.0,1.0,1.0,4000,2,rowwise,success
+two_moons,DPC,0.6300682000000961,2,0,1.0,1.0,1.0,1.0,6000,2,rowwise,success
+two_moons,DPC,1.0190566000019317,2,0,1.0,1.0,1.0,1.0,8000,2,rowwise,success
+two_moons,DPC,1.8812988000026962,2,0,1.0,1.0,1.0,1.0,10000,2,rowwise,success

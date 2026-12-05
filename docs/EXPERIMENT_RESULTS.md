@@ -1,5 +1,11 @@
 # Kết quả thực nghiệm cập nhật 05/12/2026
 
+**Cập nhật Kaggle 04/12/2026:** đã hoàn thành Experiment 03 (10 cấu hình) và 04 (4 thuật toán), đã kiểm tra lại metric từ nhãn. [Kết quả và giới hạn](EXPERIMENT03_04.md). Hai job tác giả Pendigits/Letter đang chạy riêng; trạng thái tại [Kaggle](KAGGLE_RUNS.md). Các ghi chú thiếu evidence 03/04 bên dưới là lịch sử.
+
+**Lượt mới nhất 04/12/2026 sau mở rộng Task 06:** 36 lượt thành công (28 chính + 8 bổ sung), 4 lượt Machine blocked, 0 lỗi, 114 test đạt; có đối chiếu code tác giả, Segment18/19 và Pendigits/Letter riêng. Xem [EXPERIMENT01.md](EXPERIMENT01.md) để lấy kết quả và giới hạn hiện hành; các snapshot 16/16 và số liệu tháng 11 bên dưới giữ để tra lịch sử.
+
+**Cập nhật 04/12/2026:** Experiment 01 đã hoàn thiện notebook và chạy lại headless với W&B offline; 16 success/16 blocked, bảng đối chiếu, hình, phân tích và nhãn dự đoán lưu riêng. Xem [EXPERIMENT01.md](EXPERIMENT01.md). Toàn repo hiện có 99 test đạt. Nội dung bên dưới mô tả batch cũ ngày 30/11, không trộn runtime với batch mới.
+
 ## Phạm vi đã thực thi
 
 DPC đã được cài và kiểm tra, gỡ lỗi NotImplementedError. Bộ kiểm thử hiện có 45 test đạt. Hai notebook 01/02 chạy qua workflow chung, lưu CSV và manifest. Đã xác thực đăng nhập W&B cục bộ, chạy online và đọc lại hai run: [Experiment 01](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/0atxv3g3), [Experiment 02](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/sal4eejd). W&B xác nhận cả hai run finished và đã đồng bộ bảng, hình cùng artifact. Chưa kiểm tra quyền xem công khai hoặc Run All hosted trên Molab.

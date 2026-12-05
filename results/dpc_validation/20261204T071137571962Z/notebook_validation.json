@@ -1,0 +1,18 @@
+{
+  "interpreter": "tmp/task04-env/Scripts/python.exe",
+  "marimo_version": "0.26.1",
+  "imports_checked": [
+    "01_clustering_performance.py",
+    "02_runtime_comparison.py",
+    "04_new_dataset.py"
+  ],
+  "executed_notebook": "02_runtime_comparison.py",
+  "command": "python -X utf8 -m marimo export html notebooks/02_runtime_comparison.py -o tmp/task04-notebook02.html",
+  "tracking_mode": "disabled",
+  "output_directory": "tmp/task04-notebook02",
+  "measured_records": 50,
+  "successful_records": 50,
+  "warmup_records": 10,
+  "run_id": "20261204T071654791313",
+  "scope": "headless notebook execution; no publication"
+}

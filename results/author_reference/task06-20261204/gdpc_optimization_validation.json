@@ -1,0 +1,7 @@
+{
+  "small_cases": 54,
+  "full_dataset_cases": 8,
+  "comparison": "exact equality of labels, centers and metadata",
+  "old_source_sha256": "6a9a2baf63126a736f0c49ea9463e0bd74fa0b326272decbc83b7a94e3692e4c",
+  "new_source_sha256": "916f98057fdbec52ff81a81564e56afdef87383aec839aa498da6001b1beb323"
+}

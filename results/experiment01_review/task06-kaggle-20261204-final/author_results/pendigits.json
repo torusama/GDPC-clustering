@@ -1,0 +1,16 @@
+{
+  "dataset": "pendigits",
+  "status": "timeout",
+  "timeout_seconds": 14400,
+  "elapsed_wall_seconds": 14400.797194269,
+  "reason": "Configured full-dataset time budget exhausted",
+  "last_progress": {
+    "stage": "clustering",
+    "updated_at": "2026-12-04T15:17:33.616797+00:00",
+    "grouping_seconds": 374.166614643,
+    "density_seconds": 0.006069122999974752,
+    "n_groups": 9018,
+    "n_core_groups": 1288,
+    "n_boundary_groups": 7730
+  }
+}

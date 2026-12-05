@@ -1,0 +1,10 @@
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+wandb: Tracking run with wandb version 0.31.3
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /kaggle/working/tracking/wandb/offline-run-20261204_151056-5ub62p5j
+wandb: View this run in the terminal with `wandb leet`
+wandb: Adding directory to artifact (/kaggle/working/results/experiment)... Done. 0.0s
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /kaggle/working/tracking/wandb/offline-run-20261204_151056-5ub62p5j
+wandb: Find logs at: /kaggle/working/tracking/wandb/offline-run-20261204_151056-5ub62p5j/logs

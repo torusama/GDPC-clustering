@@ -13,6 +13,13 @@ dist/
 wandb/
 .marimo/
 __marimo__/
+!notebooks/__marimo__/
+notebooks/__marimo__/*
+!notebooks/__marimo__/session/
+notebooks/__marimo__/session/*
+!notebooks/__marimo__/session/01_clustering_performance.py.json
+!notebooks/__marimo__/session/03_ablation_study.py.json
+!notebooks/__marimo__/session/04_new_dataset.py.json
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db

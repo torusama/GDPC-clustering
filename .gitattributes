@@ -1,0 +1,6 @@
+# preserve the exact bytes referenced by experiment provenance hashes
+src/** -text
+benchmarks/** -text
+configs/** -text
+notebooks/** -text
+results/** -text

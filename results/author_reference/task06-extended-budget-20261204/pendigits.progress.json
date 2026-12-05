@@ -1,0 +1,9 @@
+{
+  "stage": "clustering",
+  "updated_at": "2026-12-04T11:37:21.200563+00:00",
+  "grouping_seconds": 301.228090800003,
+  "density_seconds": 0.01712740000220947,
+  "n_groups": 9018,
+  "n_core_groups": 1288,
+  "n_boundary_groups": 7730
+}

@@ -1,0 +1,5 @@
+{
+  "dataset": "pendigits",
+  "status": "error",
+  "reason": "Worker exited with code 1; see stdout log"
+}

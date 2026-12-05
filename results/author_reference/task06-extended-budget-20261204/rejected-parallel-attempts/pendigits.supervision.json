@@ -1,0 +1,21 @@
+{
+  "command": [
+    "tmp/task06-author-env/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "-m",
+    "benchmarks.author_reference",
+    "--dataset",
+    "pendigits",
+    "--output",
+    "results\\author_reference\\task06-extended-budget-20261204-pendigits\\pendigits.json",
+    "--progress",
+    "results\\author_reference\\task06-extended-budget-20261204-pendigits\\pendigits.progress.json"
+  ],
+  "elapsed_wall_seconds": 30.04699999999866,
+  "returncode": 1,
+  "maximum_sampled_rss_bytes": 4255744,
+  "memory_scope": "sampled sum of worker process-tree RSS; not exact peak",
+  "timeout_seconds": 14400,
+  "result": "results\\author_reference\\task06-extended-budget-20261204-pendigits\\pendigits.json"
+}

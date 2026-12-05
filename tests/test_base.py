@@ -18,7 +18,10 @@ def test_configs():
     config = get_experiment_config("01")
     assert len(config["datasets"]) == 8
     assert get_dataset_config("zoo")["paper_gdpc_dc"] == 0.718
-    assert get_dataset_config("pendigits")["verification_status"] == "blocked"
+    assert get_dataset_config("pendigits")["verification_status"] == "verified"
+    assert get_dataset_config("pendigits")["paper_match_status"] == "reproduction_with_deviation"
+    assert get_dataset_config("pendigits")["expected_shape"]["n_samples"] == 10992
+    assert get_dataset_config("machine")["verification_status"] == "blocked"
     assert get_experiment_config("02")["sample_sizes"] == [2000, 4000, 6000, 8000, 10000]
     assert (PROJECT_ROOT / "paper/paper.pdf").is_file()
 

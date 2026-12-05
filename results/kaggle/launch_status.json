@@ -1,0 +1,89 @@
+{
+  "payload_sha256": "c9f764674770ac8c59ee54ebb43d7cef92a5c6076612ad0934dd892204900768",
+  "payload_bytes": 543963,
+  "dataset": "vtan2405/gdpc-cpu-20261204",
+  "kernels": {
+    "smoke": "vtan2405/gdpc-cpu-20261204-smoke",
+    "pendigits": "vtan2405/gdpc-cpu-20261204-pendigits",
+    "letter": "vtan2405/gdpc-cpu-20261204-letter",
+    "03": "vtan2405/gdpc-cpu-20261204-03",
+    "04": "vtan2405/gdpc-cpu-20261204-04"
+  },
+  "uploaded": true,
+  "included_files": 56,
+  "dataset_version": 4,
+  "checked_at": "2026-12-05T12:21:35.797851+00:00",
+  "smoke_version": 4,
+  "status": "collected",
+  "jobs": {
+    "smoke": {
+      "kernel": "vtan2405/gdpc-cpu-20261204-smoke",
+      "state": "complete",
+      "version": 4,
+      "download_directory": "D:\\HCMUS\\Năm 3\\HK1\\Data mining\\TH\\Project-03\\GDPC-clustering\\results\\kaggle\\downloads\\smoke-v4",
+      "bootstrap_status": {
+        "job": "smoke",
+        "status": "complete",
+        "payload_sha256": "c9f764674770ac8c59ee54ebb43d7cef92a5c6076612ad0934dd892204900768"
+      },
+      "downloaded": true
+    },
+    "pendigits": {
+      "kernel": "vtan2405/gdpc-cpu-20261204-pendigits",
+      "state": "complete",
+      "version": 1,
+      "download_directory": "D:\\HCMUS\\Năm 3\\HK1\\Data mining\\TH\\Project-03\\GDPC-clustering\\results\\kaggle\\downloads\\pendigits-v1",
+      "bootstrap_status": {
+        "job": "pendigits",
+        "status": "complete",
+        "payload_sha256": "c9f764674770ac8c59ee54ebb43d7cef92a5c6076612ad0934dd892204900768"
+      },
+      "author_status": "timeout",
+      "downloaded": true
+    },
+    "letter": {
+      "kernel": "vtan2405/gdpc-cpu-20261204-letter",
+      "state": "complete",
+      "version": 1,
+      "download_directory": "D:\\HCMUS\\Năm 3\\HK1\\Data mining\\TH\\Project-03\\GDPC-clustering\\results\\kaggle\\downloads\\letter-v1",
+      "bootstrap_status": {
+        "job": "letter",
+        "status": "complete",
+        "payload_sha256": "c9f764674770ac8c59ee54ebb43d7cef92a5c6076612ad0934dd892204900768"
+      },
+      "author_status": "timeout",
+      "downloaded": true
+    },
+    "03": {
+      "kernel": "vtan2405/gdpc-cpu-20261204-03",
+      "state": "complete",
+      "version": 1,
+      "download_directory": "D:\\HCMUS\\Năm 3\\HK1\\Data mining\\TH\\Project-03\\GDPC-clustering\\results\\kaggle\\downloads\\03-v1",
+      "bootstrap_status": {
+        "job": "03",
+        "status": "complete",
+        "payload_sha256": "c9f764674770ac8c59ee54ebb43d7cef92a5c6076612ad0934dd892204900768"
+      },
+      "downloaded": true
+    },
+    "04": {
+      "kernel": "vtan2405/gdpc-cpu-20261204-04",
+      "state": "complete",
+      "version": 1,
+      "download_directory": "D:\\HCMUS\\Năm 3\\HK1\\Data mining\\TH\\Project-03\\GDPC-clustering\\results\\kaggle\\downloads\\04-v1",
+      "bootstrap_status": {
+        "job": "04",
+        "status": "complete",
+        "payload_sha256": "c9f764674770ac8c59ee54ebb43d7cef92a5c6076612ad0934dd892204900768"
+      },
+      "downloaded": true
+    }
+  },
+  "local_bundle": "tmp/kaggle-gdpc-cpu-20261204-v5",
+  "notes": [
+    "Initial smoke v1: Kaggle expands zip inputs; replaced by binary archive.",
+    "Smoke v2: Debian ensurepip disabled; bootstrap now uses host pip to seed an isolated venv.",
+    "Smoke v3 installed the environment and verified real datasets, then rejected cross-platform synthetic fingerprint; v4 checks synthetic matrices/labels explicitly (max error 2.22e-16) and passed."
+  ],
+  "final_review": "D:\\HCMUS\\Năm 3\\HK1\\Data mining\\TH\\Project-03\\GDPC-clustering\\results\\experiment01_review\\task06-kaggle-20261204-final"
+}

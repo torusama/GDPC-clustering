@@ -13,6 +13,7 @@ class GDPC(BaseClusterer):
             raise ValueError('dc must be finite positive; core_ratio must be in (0,1].')
         self.dc, self.core_ratio = float(dc), float(core_ratio)
 
+    # group samples and propagate labels using the documented core and boundary rules.
     def fit(self, X):
         """Group samples, expand core clusters, then label boundary groups."""
         self.result_ = None
@@ -37,22 +38,20 @@ class GDPC(BaseClusterer):
         remaining = core.copy()
         clusters, centers = [], []
         group_labels = np.full(len(groups), -1, dtype=int)
-        def reaches(key, members, inclusive):
-            for start in range(0, len(members), 2048):
-                distances = cdist(X[[key]], X[members[start:start+2048]])[0]
-                if np.any(distances <= 2*self.dc if inclusive else distances < 2*self.dc):
-                    return True
-            return False
         while remaining:
             added = False
+            assigned_samples = np.asarray([sample for members in clusters for sample in members], dtype=int)
+            assigned_features = X[assigned_samples]
+            assigned_labels = group_labels[group_ids[assigned_samples]]
             for g in remaining:
-                for label, members in enumerate(clusters):
-                    if reaches(keys[g], members, True):
-                        members.extend(groups[g])
-                        group_labels[g] = label
-                        remaining.remove(g)
-                        added = True
-                        break
+                distances = cdist(X[keys[g]:keys[g]+1], assigned_features)[0]
+                eligible_labels = assigned_labels[distances <= 2*self.dc]
+                if len(eligible_labels):
+                    label = int(eligible_labels.min())
+                    clusters[label].extend(groups[g])
+                    group_labels[g] = label
+                    remaining.remove(g)
+                    added = True
                 if added:
                     break
             if not added:
@@ -60,11 +59,15 @@ class GDPC(BaseClusterer):
                 group_labels[g] = len(clusters)
                 centers.append(keys[g])
                 clusters.append(groups[g].copy())
+        # batch the same core distances while preserving the first eligible cluster.
+        core_samples = np.asarray([sample for members in clusters for sample in members], dtype=int)
+        core_features = X[core_samples]
+        core_labels = group_labels[group_ids[core_samples]]
         for g in boundary:
-            for label, members in enumerate(clusters):
-                if reaches(keys[g], members, False):
-                    group_labels[g] = label
-                    break
+            distances = cdist(X[keys[g]:keys[g]+1], core_features)[0]
+            eligible_labels = core_labels[distances < 2*self.dc]
+            if len(eligible_labels):
+                group_labels[g] = int(eligible_labels.min())
             if group_labels[g] == -1 and density[g] > 0 and centers:
                 group_labels[g] = int(np.argmin(np.linalg.norm(X[centers]-X[keys[g]], axis=1)))
         self.result_ = ClusteringResult(group_labels[group_ids], X[centers].copy(), {

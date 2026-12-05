@@ -1,0 +1,21 @@
+{
+  "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/cpu-performance/machine.data",
+  "sha256": "c95f0e52fb8381a14a24aa7e9f4b50f72a08639ecfd8cc619ab779919dbd448b",
+  "shape": [
+    209,
+    10
+  ],
+  "unique_values_by_column": {
+    "Vendor": 30,
+    "Model": 209,
+    "MYCT": 60,
+    "MMIN": 25,
+    "MMAX": 23,
+    "CACH": 22,
+    "CHMIN": 15,
+    "CHMAX": 31,
+    "PRP": 116,
+    "ERP": 104
+  },
+  "conclusion": "Source contains no explicit eight-class target; unique counts do not establish labels. No labels constructed."
+}

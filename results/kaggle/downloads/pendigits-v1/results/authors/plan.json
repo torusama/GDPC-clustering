@@ -1,0 +1,34 @@
+{
+  "created_at": "2026-12-04T15:11:16.910775+00:00",
+  "limits_seconds": {
+    "segment": 3600,
+    "segment19": 3600,
+    "pendigits": 14400,
+    "letter": 28800
+  },
+  "paper_table7_seconds": {
+    "segment": 1046.281,
+    "pendigits": 3595.974
+  },
+  "timeout_reason": "dataset-specific conservative limits; 90 seconds was insufficient",
+  "datasets": [
+    "pendigits"
+  ],
+  "previous_directory": "/tmp/gdpc-project/absent-previous-results",
+  "initial_ram": {
+    "total": 33658155008,
+    "available": 32473714688,
+    "percent": 3.5,
+    "used": 1184440320,
+    "free": 26251354112,
+    "active": 1370583040,
+    "inactive": 5256830976,
+    "buffers": 968077312,
+    "cached": 5732855808,
+    "shared": 1306624,
+    "slab": 453472256
+  },
+  "interpreter": "/tmp/gdpc-env/bin/python",
+  "heartbeat_seconds": 30,
+  "worker_sha256": "49abfcf0ab4f72b4857567c9a9d9367f76e4d89a3d3f0ea4f1b30e1c6783d9c1"
+}

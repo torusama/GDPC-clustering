@@ -1,0 +1,8 @@
+Refreshed author comparison; zero team fits rerun: D:\HCMUS\Năm 3\HK1\Data mining\TH\Project-03\GDPC-clustering\results\experiment01_review\task06-kaggle-20261204-final
+wandb: Tracking run with wandb version 0.31.3
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in D:\HCMUS\Năm 3\HK1\Data mining\TH\Project-03\GDPC-clustering\results\author_reference\task06-extended-budget-20261204\tracking\wandb\offline-run-20261205_192144-a9rqkvre
+wandb: View this run in the terminal with `wandb leet`
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync D:\HCMUS\Năm 3\HK1\Data mining\TH\Project-03\GDPC-clustering\results\author_reference\task06-extended-budget-20261204\tracking\wandb\offline-run-20261205_192144-a9rqkvre
+wandb: Find logs at: .\results\author_reference\task06-extended-budget-20261204\tracking\wandb\offline-run-20261205_192144-a9rqkvre\logs

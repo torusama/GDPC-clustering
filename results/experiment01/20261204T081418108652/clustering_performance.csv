@@ -1,0 +1,33 @@
+run_id,experiment_id,dataset,algorithm,status,reason
+20261204T081418108652,01,zoo,gdpc,blocked,<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>
+20261204T081418108652,01,zoo,dpc,blocked,<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>
+20261204T081418108652,01,zoo,kmeans,blocked,<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>
+20261204T081418108652,01,zoo,fcm,blocked,<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>
+20261204T081418108652,01,thyroid,gdpc,blocked,<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>
+20261204T081418108652,01,thyroid,dpc,blocked,<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>
+20261204T081418108652,01,thyroid,kmeans,blocked,<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>
+20261204T081418108652,01,thyroid,fcm,blocked,<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>
+20261204T081418108652,01,ecoli,gdpc,blocked,ecoli is blocked for paper reproduction: UCI lists 7 features; do not use sequence identifier as a feature without evidence.
+20261204T081418108652,01,ecoli,dpc,blocked,ecoli is blocked for paper reproduction: UCI lists 7 features; do not use sequence identifier as a feature without evidence.
+20261204T081418108652,01,ecoli,kmeans,blocked,ecoli is blocked for paper reproduction: UCI lists 7 features; do not use sequence identifier as a feature without evidence.
+20261204T081418108652,01,ecoli,fcm,blocked,ecoli is blocked for paper reproduction: UCI lists 7 features; do not use sequence identifier as a feature without evidence.
+20261204T081418108652,01,machine,gdpc,blocked,machine is blocked for paper reproduction: Regression dataset; original 8-class labeling is unknown.
+20261204T081418108652,01,machine,dpc,blocked,machine is blocked for paper reproduction: Regression dataset; original 8-class labeling is unknown.
+20261204T081418108652,01,machine,kmeans,blocked,machine is blocked for paper reproduction: Regression dataset; original 8-class labeling is unknown.
+20261204T081418108652,01,machine,fcm,blocked,machine is blocked for paper reproduction: Regression dataset; original 8-class labeling is unknown.
+20261204T081418108652,01,hayes_roth,gdpc,blocked,<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>
+20261204T081418108652,01,hayes_roth,dpc,blocked,<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>
+20261204T081418108652,01,hayes_roth,kmeans,blocked,<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>
+20261204T081418108652,01,hayes_roth,fcm,blocked,<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>
+20261204T081418108652,01,sobar_72,gdpc,blocked,<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>
+20261204T081418108652,01,sobar_72,dpc,blocked,<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>
+20261204T081418108652,01,sobar_72,kmeans,blocked,<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>
+20261204T081418108652,01,sobar_72,fcm,blocked,<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>
+20261204T081418108652,01,segment,gdpc,blocked,segment is blocked for paper reproduction: Verify combined splits and feature selection.
+20261204T081418108652,01,segment,dpc,blocked,segment is blocked for paper reproduction: Verify combined splits and feature selection.
+20261204T081418108652,01,segment,kmeans,blocked,segment is blocked for paper reproduction: Verify combined splits and feature selection.
+20261204T081418108652,01,segment,fcm,blocked,segment is blocked for paper reproduction: Verify combined splits and feature selection.
+20261204T081418108652,01,pendigits,gdpc,blocked,"pendigits is blocked for paper reproduction: UCI has 10992 samples and 10 classes. Letter Recognition matches paper counts, but is not a confirmed substitute."
+20261204T081418108652,01,pendigits,dpc,blocked,"pendigits is blocked for paper reproduction: UCI has 10992 samples and 10 classes. Letter Recognition matches paper counts, but is not a confirmed substitute."
+20261204T081418108652,01,pendigits,kmeans,blocked,"pendigits is blocked for paper reproduction: UCI has 10992 samples and 10 classes. Letter Recognition matches paper counts, but is not a confirmed substitute."
+20261204T081418108652,01,pendigits,fcm,blocked,"pendigits is blocked for paper reproduction: UCI has 10992 samples and 10 classes. Letter Recognition matches paper counts, but is not a confirmed substitute."

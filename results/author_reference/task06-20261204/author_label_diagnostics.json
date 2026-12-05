@@ -1,0 +1,37 @@
+[
+  {
+    "dataset": "zoo",
+    "center_count": 7,
+    "distinct_output_labels": 7,
+    "unassigned_sentinel_value": 7,
+    "samples_still_at_sentinel": 0
+  },
+  {
+    "dataset": "thyroid",
+    "center_count": 5,
+    "distinct_output_labels": 6,
+    "unassigned_sentinel_value": 5,
+    "samples_still_at_sentinel": 11
+  },
+  {
+    "dataset": "ecoli",
+    "center_count": 3,
+    "distinct_output_labels": 4,
+    "unassigned_sentinel_value": 3,
+    "samples_still_at_sentinel": 13
+  },
+  {
+    "dataset": "hayes_roth",
+    "center_count": 27,
+    "distinct_output_labels": 28,
+    "unassigned_sentinel_value": 27,
+    "samples_still_at_sentinel": 4
+  },
+  {
+    "dataset": "sobar_72",
+    "center_count": 3,
+    "distinct_output_labels": 4,
+    "unassigned_sentinel_value": 3,
+    "samples_still_at_sentinel": 25
+  }
+]

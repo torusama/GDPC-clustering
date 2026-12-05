@@ -1,0 +1,13 @@
+{
+  "team_prediction_files_reused": 36,
+  "team_fits_rerun": 0,
+  "original_team_tables_byte_identical": true,
+  "algorithm_and_preprocessing_hashes_unchanged": true,
+  "test_command": "python -m pytest -q",
+  "test_result": "119 passed in 14.10s",
+  "notebook_reuse_session_export_exit_code": 0,
+  "notebook_reuse_html_export_exit_code": 0,
+  "local_html": "tmp/task06-author-review-interim.html",
+  "author_results_pending": true,
+  "status_note": "Interim review only; supervised large author runs are still running."
+}

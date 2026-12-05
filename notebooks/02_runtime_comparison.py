@@ -1,48 +1,62 @@
 import marimo
 
+__generated_with = "0.26.0"
 app = marimo.App(width="medium")
 
 
 @app.cell
 def _():
     import marimo as mo
+    import os
+    tracking_mode = os.environ.get("WANDB_MODE", "disabled")
+    output_dir = os.environ.get("GDPC_RESULTS_DIR")
+    from src.experiment_workflows import run_experiment
     from src.config import get_experiment_config
-    return get_experiment_config, mo
+
+    return get_experiment_config, mo, run_experiment, tracking_mode, output_dir
 
 
 @app.cell
 def _(mo):
-    mo.md("""# Thực nghiệm 2 – Tốc độ xử lý
+    mo.md("""
+    # Runtime comparison
 
-    **Trạng thái:** Khung notebook, chưa chạy thực nghiệm (TASK 07).
+    Giao thức trong `docs/experimental_protocol.md`. Seed 42; các lựa chọn nhóm được phân biệt với tham số tác giả. Nhãn thật chỉ dùng sau fit. Các dòng blocked không có số liệu giả.
 
-    Tái hiện Hình 9 trên Two Moons. Chạy GDPC và DPC cùng dữ liệu, đo thời gian và kiểm tra chất lượng.
+    ## Chuẩn bị và chạy
+
+    Notebook chạy batch cục bộ với tracking disabled. Xem bảng trạng thái trước khi kết luận đã tái hiện đầy đủ.
     """)
-    return
 
 
 @app.cell
-def _(get_experiment_config, mo):
-    experiment_config = get_experiment_config("02")
-    mo.md(f"**Cấu hình dự kiến:** `{experiment_config}`")
-    return (experiment_config,)
+def _(get_experiment_config):
+    config = get_experiment_config("02")
+    return (config,)
+
+
+@app.cell
+def _(run_experiment, config, tracking_mode, output_dir):
+    results = run_experiment("02", allow_partial=True, mode=tracking_mode, output_dir=output_dir, configuration=config)
+    return (results,)
+
+
+@app.cell
+def _(mo, results):
+    mo.ui.table(results)
 
 
 @app.cell
 def _(mo):
-    mo.md("""## 1. Chuẩn bị dữ liệu
-    TODO: kiểm tra phiên bản, tải và tiền xử lý qua `src.data`.
+    mo.md("""
+    ## Diễn giải
 
-    ## 2. Cài đặt và chạy thực nghiệm
-    TODO: sử dụng các thuật toán trong `src`, ghi tham số và đo kết quả thực tế.
+    Đối chiếu metric cùng số cụm và nhiễu. Preprocessing và quy tắc tâm DPC là lựa chọn nhóm, có thể gây sai lệch. Dataset chưa khớp nguồn được ghi blocked. Runtime được đo riêng fit; Figure 9 chỉ được đối chiếu định tính khi thiếu số liệu chính xác.
 
-    ## 3. Đánh giá và trực quan hóa
-    TODO: xuất số liệu, biểu đồ, đối chiếu và phân tích theo kế hoạch.
+    ## Theo dõi
 
-    ## 4. Theo dõi kết quả
-    TODO: tích hợp W&B, điền liên kết công khai vào README sau khi hoàn thành.
+    Kết quả CSV và manifest lưu trong results/. Chọn offline/online qua workflow khi cần; chỉ công bố link Molab/W&B sau khi đã kiểm tra thực tế.
     """)
-    return
 
 
 if __name__ == "__main__":

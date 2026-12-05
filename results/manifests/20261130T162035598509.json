@@ -1,0 +1,308 @@
+{
+  "run_id": "20261130T162035598509",
+  "experiment_id": "01",
+  "config": {
+    "title": "Clustering performance",
+    "task": "06",
+    "reference": "Table 6",
+    "datasets": [
+      "zoo",
+      "thyroid",
+      "ecoli",
+      "machine",
+      "hayes_roth",
+      "sobar_72",
+      "segment",
+      "pendigits"
+    ],
+    "algorithms": [
+      "gdpc",
+      "dpc",
+      "kmeans",
+      "fcm"
+    ],
+    "metrics": [
+      "ari",
+      "nmi",
+      "homogeneity",
+      "acc"
+    ],
+    "status": "planned",
+    "preprocessing": "minmax",
+    "random_state": 42,
+    "parameter_source": "team protocol; paper GDPC dc for experiment 01",
+    "baselines": {
+      "kmeans": {
+        "n_init": 10,
+        "max_iter": 300,
+        "tol": 0.0001
+      },
+      "fcm": {
+        "m": 2.0,
+        "max_iter": 300,
+        "tol": 1e-05
+      },
+      "dpc": {
+        "dc_policy": "same_as_gdpc",
+        "center_policy": "density_root_then_gamma_descending"
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "macOS-27.3-arm64-arm-64bit",
+    "processor": "arm",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "pandas": "2.3.3",
+      "marimo": "0.26.0",
+      "wandb": "0.31.2"
+    }
+  },
+  "datasets": {
+    "zoo": {
+      "verification_status": "verified",
+      "paper_match_status": "shape_checked",
+      "exploratory": false,
+      "parser_version": 1,
+      "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/zoo/zoo.data",
+      "sha256": "cddc71c26ab9bc82795b8f4ff114cade41885d92720c6af29ffb69bcf73f0315",
+      "downloaded_at": "2026-11-30T16:18:58.489518+00:00",
+      "feature_columns": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "target_column": "source_label",
+      "observed_shape": {
+        "n_samples": 101,
+        "n_features": 16,
+        "n_classes": 7
+      },
+      "duplicate_rows": 42,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          8.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "7893b500e0972d1aa77bcb3e211dfcf9896f3860f69797fe77941c5abd1b42f2"
+    },
+    "thyroid": {
+      "verification_status": "verified",
+      "paper_match_status": "shape_checked",
+      "exploratory": false,
+      "parser_version": 1,
+      "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/thyroid-disease/new-thyroid.data",
+      "sha256": "0760039b928ecba5170f377b8fd96caaf55ed26f9861511c52f81395a9d8227a",
+      "downloaded_at": "2026-11-30T16:18:59.316008+00:00",
+      "feature_columns": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "target_column": "source_label",
+      "observed_shape": {
+        "n_samples": 215,
+        "n_features": 5,
+        "n_classes": 3
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          65.0,
+          0.5,
+          0.2,
+          0.1,
+          -0.7
+        ],
+        "max": [
+          144.0,
+          25.3,
+          10.0,
+          56.4,
+          56.3
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "af654725637b54301297ff4e56d5c04c14c9e7649b4482a9327ec530a7a89f78"
+    },
+    "hayes_roth": {
+      "verification_status": "verified",
+      "paper_match_status": "shape_checked",
+      "exploratory": false,
+      "parser_version": 1,
+      "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/hayes-roth/hayes-roth.data",
+      "sha256": "7d7ca47e6d9076863fef2810c80a44a28fe7beffbc17473d4a4948100cffb2dc",
+      "downloaded_at": "2026-11-30T16:19:00.139877+00:00",
+      "feature_columns": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "target_column": "source_label",
+      "observed_shape": {
+        "n_samples": 132,
+        "n_features": 4,
+        "n_classes": 3
+      },
+      "duplicate_rows": 63,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "max": [
+          3.0,
+          4.0,
+          4.0,
+          4.0
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "4103d1e0d79e0201a0fb8f4b09f9ca3f746ac457db0ab118e7dc8653ff3cec88"
+    },
+    "sobar_72": {
+      "verification_status": "verified",
+      "paper_match_status": "shape_checked",
+      "exploratory": false,
+      "parser_version": 1,
+      "source_url": "https://archive.ics.uci.edu/static/public/537/cervical+cancer+behavior+risk.zip",
+      "sha256": "36e539ab07c59835763761017c75d2e9516a2e21ba8f91d42787b569c8ac97c9",
+      "downloaded_at": "2026-11-30T16:19:00.868845+00:00",
+      "feature_columns": [
+        "behavior_sexualRisk",
+        "behavior_eating",
+        "behavior_personalHygine",
+        "intention_aggregation",
+        "intention_commitment",
+        "attitude_consistency",
+        "attitude_spontaneity",
+        "norm_significantPerson",
+        "norm_fulfillment",
+        "perception_vulnerability",
+        "perception_severity",
+        "motivation_strength",
+        "motivation_willingness",
+        "socialSupport_emotionality",
+        "socialSupport_appreciation",
+        "socialSupport_instrumental",
+        "empowerment_knowledge",
+        "empowerment_abilities",
+        "empowerment_desires"
+      ],
+      "target_column": "ca_cervix",
+      "observed_shape": {
+        "n_samples": 72,
+        "n_features": 19,
+        "n_classes": 2
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          2.0,
+          3.0,
+          3.0,
+          2.0,
+          6.0,
+          2.0,
+          4.0,
+          1.0,
+          3.0,
+          3.0,
+          2.0,
+          3.0,
+          3.0,
+          3.0,
+          2.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "max": [
+          10.0,
+          15.0,
+          15.0,
+          10.0,
+          15.0,
+          10.0,
+          10.0,
+          5.0,
+          15.0,
+          15.0,
+          10.0,
+          15.0,
+          15.0,
+          15.0,
+          10.0,
+          15.0,
+          15.0,
+          15.0,
+          15.0
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "3ca19e97598c8d8bb110f2681fd7621fad285240eff8d1fff9d79200cafb1fd4"
+    }
+  },
+  "tracking_mode": "disabled"
+}

@@ -1,0 +1,20 @@
+# Kết quả chạy cục bộ ngày 30/11/2026
+
+## Phạm vi đã thực thi
+
+DPC đã được cài và kiểm tra, gỡ lỗi NotImplementedError. Bộ kiểm thử hiện có 45 test đạt. Hai notebook 01/02 chạy qua workflow chung, lưu CSV và manifest; chưa có bằng chứng xuất bản công khai W&B/Molab.
+
+Experiment 01: 16/32 cấu hình có kết quả thật trên Zoo, New Thyroid, Hayes-Roth, Sobar-72. 16 cấu hình Ecoli/Machine/Segment/Pendigits bị chặn với lý do trong CSV. Đây là tái hiện một phần, không phải khôi phục đầy đủ Bảng 6. Bảng so sánh chứa raw reference, giá trị nhóm và absolute/relative error. ACC không có tham chiếu tác giả; FCM/Ecoli/NMI in 054486 nên giữ ambiguous.
+
+## Chất lượng và tốc độ Two Moons
+
+Đã hoàn thành 5 repeats cho mỗi thuật toán và mỗi kích thước, tổng 50 lần đo, không tính warm-up. DPC cho ACC/ARI/NMI=1 ở cả năm kích thước với giao thức nhóm. GDPC có hai cụm ở 2k/6k/8k và một cụm ở 4k/10k; ARI của hai trường hợp một cụm bằng 0. Vì vậy không thể kết luận GDPC nhanh hơn với chất lượng tương đương ở mọi kích thước. Không điều chỉnh dc theo nhãn để che kết quả này.
+
+Ở batch đầu, trung bình 10k mẫu là khoảng 0.406 giây với DPC và 0.045 giây với GDPC; các số chính xác phải đọc từ CSV và run manifest tương ứng vì lần chạy lại thay đổi thời gian. Không so tỷ lệ thời gian này như đo trên máy tác giả. Figure 9 không có bảng số chính xác nên chỉ so xu hướng định tính. Dữ liệu, seed, noise, min–max và quy tắc chọn tâm là điều kiện của nhóm.
+
+## Phân tích sai lệch
+
+- Zoo GDPC: ARI khoảng .8525, khác .80158 của bài báo; preprocessing, thứ tự mẫu, điều kiện biên và chính sách noise chưa được xác nhận tương đương tác giả.
+- New Thyroid GDPC: tạo 5 cụm và 67 điểm noise, thay vì ép số cụm bằng 3 lớp. Kết quả cho thấy dc gốc không bảo đảm khôi phục cùng phân cụm khi chưa biết toàn bộ tiền xử lý gốc.
+- DPC dùng tie theo input index và chọn tâm tự động đã công bố; không tính thời gian tương tác thủ công. Baseline có biết trước số lớp.
+- Bản sklearn Iris là đầu vào sẵn sàng cho An; chưa thay thế kết quả notebook 04. Chưa nhận evidence 03/04 nên báo cáo cuối còn thiếu phụ thuộc này.

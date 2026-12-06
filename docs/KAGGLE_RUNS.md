@@ -1,6 +1,6 @@
 # Chạy CPU trên Kaggle — 04/12/2026
 
-Kaggle là nơi tính toán; notebook bàn giao vẫn là Marimo, link xem công khai dùng Molab và tracking dùng W&B theo đề bài. Các job dưới đây private. W&B được ghi offline vào output để đồng bộ với project chung sau; không đưa credential vào source hoặc dataset.
+Kaggle là môi trường tính toán cho các lượt 03/04 đã lưu. TA sau đó xác nhận Google Colab thay cho Molab; các notebook công khai sẽ dùng Colab, còn W&B offline trong job được giữ để đồng bộ sau. Các job Kaggle dưới đây private; không đưa credential vào source hoặc dataset.
 
 ## Các job
 

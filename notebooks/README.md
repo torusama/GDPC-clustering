@@ -1,8 +1,10 @@
-# notebooks
+# Experiment notebooks
 
-Bốn notebook Marimo đã tạo ở dạng khung. TASK 06–09 hoàn thiện nội dung, kiểm tra Run All và công khai Molab. Chạy từ môi trường đã cài dự án editable.
+| Notebook | Colab | Scope | Selected evidence |
+| --- | --- | --- | --- |
+| 01 — Clustering performance | [Open in Colab](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.ipynb) | Table 6 quality comparison | 28 main successes, four Machine rows blocked, eight supplemental records. |
+| 02 — Runtime comparison | [Open in Colab](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/02_runtime_comparison.ipynb) | Figure 9 runtime comparison | Colab run `20261206T075218409055`; 50/50 measurements succeeded. |
+| 03 — Core-ratio ablation | [Source](03_ablation_study.py) | Zoo and Two Moons | Ten validated single-seed configurations; Colab conversion is in the follow-up change. |
+| 04 — Iris | [Source](04_new_dataset.py) | Four-method new-data comparison | Four validated single-seed fits; Colab conversion is in the follow-up change. |
 
-
-## Trạng thái triển khai 30/11/2026
-
-Notebook 01/02 đã có workflow thực thi và kiểm tra headless. Kết quả thật lưu trong results/clustering_performance.csv, clustering_comparison.csv, runtime_runs.csv, runtime_comparison.csv; manifest trong results/manifests/. Experiment 01 còn 16 dòng blocked vì dữ liệu, Experiment 02 đủ 50 lần đo. Đọc docs/experimental_protocol.md và docs/EXPERIMENT_RESULTS.md trước khi diễn giải. W&B có run offline; chưa xác nhận link online/Molab. Notebook 03/04 chưa được bàn giao.
+The 01/02 Colab notebooks read saved archives by default. Experiment 02 uses a separate, immutable Colab archive so it does not replace earlier timing evidence. Fresh fits require the explicit `GDPC_RUN_EXPERIMENT=1` setting and a new output directory. See the [run protocol](../docs/experimental_protocol.md), [Colab run record](../docs/EXPERIMENT02.md), and [current results](../docs/EXPERIMENT_RESULTS.md).

@@ -2,7 +2,7 @@
 
 ## Phạm vi và bổ sung gỡ phụ thuộc
 
-Theo bảng phân công `paper/TASK.xlsx`, An phụ trách DPC, notebook 01/03/04 và tích hợp; Phát phụ trách dữ liệu, GDPC, K-Means/FCM/đánh giá, notebook 02 và báo cáo. Một phần notebook 01 đã có từ phiên tích hợp trước; Task 06 hiện được hoàn thiện theo yêu cầu của An. Xem [EXPERIMENT01.md](EXPERIMENT01.md) để phân biệt kết quả mới, dữ liệu bị chặn và phần xuất bản còn thiếu. Notebook 03/04 vẫn là phần cần hoàn thiện riêng.
+Theo bảng phân công `paper/TASK.xlsx`, An phụ trách DPC, notebook 01/03/04 và tích hợp; Phát phụ trách dữ liệu, GDPC, K-Means/FCM/đánh giá, notebook 02 và báo cáo. Task 06 có kết quả mới được ghi riêng với các batch cũ. An đã bàn giao và xác minh bằng chứng 03/04; hai archive này không thay thế các notebook source. Xem [EXPERIMENT01.md](EXPERIMENT01.md), [EXPERIMENT03_04.md](EXPERIMENT03_04.md), và [remaining work](REMAINING_WORK.md) để xem giới hạn và bước xuất bản còn thiếu.
 
 ## Dữ liệu và đánh giá
 
@@ -30,4 +30,4 @@ Experiment 02 dùng Two Moons noise=.05, shuffle=true, seed=42, min–max, dc=.1
 
 ## Bằng chứng và xuất bản
 
-CSV lưu kết quả thật; JSON manifest lưu cấu hình/môi trường/fingerprint. Dòng bị chặn hoặc lỗi không có runtime giả. Figure 9 mặc định so sánh định tính; không tạo thời gian nguồn từ chiều cao cột như số chính xác. Tracking disabled mặc định, offline được phép không có tài khoản. Online/Molab cần liên kết thực và kiểm tra truy cập công khai trước khi đánh dấu hoàn thành.
+CSV lưu kết quả thật; JSON manifest lưu cấu hình/môi trường/fingerprint và source revision. Dòng bị chặn hoặc lỗi không có runtime giả. Figure 9 mặc định so sánh định tính; không tạo thời gian nguồn từ chiều cao cột như số chính xác. Tracking disabled mặc định, offline được phép không có tài khoản. Colab/W&B cần liên kết thực và kiểm tra truy cập công khai trước khi đánh dấu hoàn thành.

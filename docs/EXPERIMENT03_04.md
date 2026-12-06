@@ -2,6 +2,8 @@
 
 Đã hoàn tất 10 cấu hình ablation và 4 thuật toán trên Iris. Chạy bằng snapshot working tree, seed 42, min–max; giữ nguyên thuật toán nhóm. Đã tải đủ CSV, nhãn, hình, manifest, source snapshot, session/HTML Marimo và W&B offline. Kiểm tra lại toàn bộ metric từ nhãn đã lưu, số cụm/noise và hash nguồn/dữ liệu đều đạt; xem [validation](../results/kaggle/validation_supplemental.json).
 
+TA đã xác nhận chuyển từ Molab sang Google Colab. Kết quả 03/04 vẫn được giữ nguyên; việc chuyển hai notebook này sang Colab và xác minh Run All nằm trong change bàn giao tiếp theo.
+
 Môi trường đo: Kaggle CPU, 4 CPU logic, RAM 33.658.155.008 bytes (khoảng 31,35 GiB), Python 3.13.18; NumPy 2.2.1, SciPy 1.17.1, sklearn 1.8.0. BLAS/OpenMP một thread. Runtime là một phép đo fit cho mỗi cấu hình; không diễn giải chênh lệch nhỏ như benchmark tốc độ hoặc gộp với runtime Windows.
 
 ## Experiment 03 — Độ nhạy core_ratio
@@ -52,12 +54,4 @@ GDPC có điểm thấp hơn các baseline trong lượt này, tạo bốn cụm
 
 ## Chạy lại và mở notebook
 
-Giữ archive cũ; lượt fit mới phải dùng thư mục mới. Để chỉ đọc kết quả đã đo:
-
-```powershell
-$env:GDPC_REUSE_ARCHIVE = 'results/kaggle/downloads/03-v1/results/experiment'
-& tmp/task04-env/Scripts/python.exe -X utf8 -m marimo edit notebooks/03_ablation_study.py
-# Với Iris, dùng archive 04-v1 và notebook 04_new_dataset.py.
-```
-
-Session/HTML từ Kaggle giữ nguyên. Bản trình bày cập nhật local chỉ sửa câu mô tả chế độ chạy và đọc cùng CSV đã lưu; không fit lại. Molab và W&B công khai vẫn là bước xuất bản còn lại.
+Giữ archive cũ; lượt fit mới phải dùng thư mục mới. Các kết quả đã đo có thể xem tại CSV/HTML ở trên. Notebook 03/04 sẽ được chuyển sang Colab và xác minh chế độ chỉ đọc trong change bàn giao tiếp theo. Colab conversion và W&B public sync vẫn là bước xuất bản còn lại.

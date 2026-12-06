@@ -2,7 +2,7 @@
 
 **Trạng thái 05/12/2026:** 36 lượt thuật toán nhóm thành công, bốn lượt Machine trong bảng chính bị chặn vì chưa xác minh được nhãn paper. Hàm tác giả đã thành công trên bảy dataset; hai lượt Pendigits và Letter trên Kaggle hết giới hạn lần lượt 4 và 8 giờ trong bước clustering. Hết giờ không chứng minh chúng không thể hoàn thành nếu được chạy lâu hơn. Kết quả của nhóm trên hai dataset vẫn có đủ. Xem [báo cáo hiện hành](../results/experiment01_review/task06-kaggle-20261204-final/report.html), [bảng ba nguồn](../results/experiment01_review/task06-kaggle-20261204-final/author_comparison.csv) và [bằng chứng Kaggle](KAGGLE_RUNS.md).
 
-Đã hoàn thiện phần cài đặt/chạy cục bộ theo yêu cầu mở rộng Task 06. **36 lượt thành công, 0 lỗi, 4 lượt Machine bị chặn**. Không commit/push hoặc đồng bộ lên mạng. Kết quả trước đó giữ nguyên trong `results/experiment01/` và các thư mục run riêng.
+Đã hoàn thiện phần cài đặt/chạy theo yêu cầu mở rộng Task 06. **36 lượt thành công, 0 lỗi, 4 lượt Machine bị chặn**. Branch `feat/implement-phat-assigned-work` có notebook Colab 01/02 và archive đo Colab mới; các run trước vẫn được giữ nguyên.
 
 Run cuối: **20261204T085555358899**, ngày 04/12/2026, W&B offline **8xdyq1qu**.
 
@@ -11,7 +11,7 @@ Run cuối: **20261204T085555358899**, ngày 04/12/2026, W&B offline **8xdyq1qu*
 - [Báo cáo HTML hiện hành, có timeout Kaggle và phụ lục Machine PRP](../results/experiment01_review/task06-kaggle-20261204-final/report.html)
 - [Machine: nguồn tám khoảng PRP, kết quả hai schema và giới hạn](MACHINE_RECONSTRUCTION.md)
 - [Báo cáo snapshot gốc của 36 lượt nhóm](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/report.html)
-- [Notebook Marimo](../notebooks/01_clustering_performance.py)
+- [Notebook Experiment 01 trên Colab](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.ipynb)
 - [28 lượt chính và 4 lượt bị chặn](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/main_results.csv)
 - [8 lượt bổ sung: Segment19 và Letter](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/supplemental_results.csv)
 - [Bảng điểm paper/chạy lại/sai lệch](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/table6_comparison.csv)
@@ -78,63 +78,29 @@ Lượt đầu implementation GDPC cũ đang xử lý Letter sau 852,91 giây đ
 
 Đã so với bản GDPC trước tối ưu trên **54 trường hợp nhỏ và tám bộ đầy đủ**: nhãn, tâm và metadata giống hệt. Bằng chứng hash hai bản và kết quả ở `gdpc_optimization_validation.json`; tests thêm bảo vệ chọn cụm đầu tiên và dấu biên. Lượt cuối ghi runtime thật: GDPC Pendigits 13,274 giây, GDPC Letter 83,147 giây; DPC Pendigits 1,666 giây và Letter 5,693 giây. Đây là thông tin của lần chạy chất lượng trên máy hiện tại, không thay benchmark năm repeats hoặc runtime máy tác giả.
 
-## Tái lập cục bộ
+## Google Colab
 
-Chạy từ root repository, dùng môi trường có `requirements.txt`:
+Open the [Experiment 01 notebook in Colab](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.ipynb) and choose **Run all**. The default path reads the selected archive without refitting or W&B login. Colab CLI ran the notebook's full read-only path successfully; saved results are under `results/experiment01_review/task06-kaggle-20261204-final/`.
 
-```powershell
-$env:PYTHONPATH = (Get-Location).Path
-$env:WANDB_MODE = 'offline'
-python -m marimo edit notebooks/01_clustering_performance.py
-```
-
-Chọn Run All. Mặc định notebook đọc archive kết quả cuối và không fit lại. Có thể chạy không cần mở editor và lưu outputs cho preview:
-
-```powershell
-python -m marimo export session notebooks/01_clustering_performance.py --force-overwrite --no-continue-on-error
-```
-
-Để fit lại, xóa `GDPC_REUSE_ARCHIVE` nếu đang đặt rồi đặt `$env:GDPC_RUN_EXPERIMENT = '1'` trước Run All. Lượt mới tạo thư mục riêng dưới `results/experiment01/` hoặc dùng `GDPC_RESULTS_DIR` nếu chỉ định. Để xem archive khác, đặt `GDPC_REUSE_ARCHIVE` bằng đường dẫn archive; lựa chọn này được ưu tiên và không fit lại.
-
-Tạo HTML từ artifacts đã đo, không chạy lại thuật toán:
-
-```powershell
-python -m benchmarks.export_performance_report results/experiment01_review/task06-kaggle-20261204-final
-python -m pytest -q
-```
-
-Môi trường kiểm tra: `tmp/task04-env/Scripts/python.exe` cho Marimo .26.1/W&B .31.3; code gốc dùng interpreter riêng `tmp/task06-author-env/Scripts/python.exe`. Raw cache có SHA-256. Lượt tải đầu cần bộ CA cập nhật qua SSL_CERT_FILE; không tắt xác minh TLS. Dependency perpy chỉ nằm trong môi trường đối chiếu, không thêm vào requirements thuật toán chính.
+To collect a new batch, explicitly set `GDPC_RUN_EXPERIMENT=1` and provide a new `GDPC_RESULTS_DIR`. Keep `WANDB_MODE=disabled` for a credential-free run. The existing result archive remains immutable.
 
 ## Xác minh và phần chưa hoàn tất
 
-### Chuẩn bị W&B để điền sau
+### W&B and Colab status — updated 6 December 2026
 
-Ba run Experiment 01 đã có offline: lượt nhóm `8xdyq1qu`, review ba nguồn `a9rqkvre`, và giả thuyết Machine `qou6ftai`. Chưa có tài khoản đăng nhập hoặc tên project chung trên máy. Khi nhóm đã có link dạng `https://wandb.ai/<entity>/<project>`, mở PowerShell tại root repo:
+The shared Forge project is [`datamining-gdpc/gdpc-reproduction`](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction). The historical online Experiment 01 run is [0atxv3g3](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/0atxv3g3); the selected final archive is offline run `8xdyq1qu`. The 03/04 runs are also offline. Online access was verified through the authenticated API; direct anonymous access returned HTTP 403. Keep `.env` local and do not add its API key to GitHub secrets unless a workflow needs it.
 
-```powershell
-# đăng nhập bằng hướng dẫn trên màn hình; không ghi API key vào code hay chat
-& 'tmp/task04-env/Scripts/python.exe' -m wandb login
-
-# thay ten-nhom và ten-project bằng hai phần tương ứng của link W&B
-# lần đầu chỉ xem ba run và đích, chưa tải lên
-& 'benchmarks/sync_experiment01.ps1' -Entity 'ten-nhom' -Project 'ten-project'
-
-# sau khi kiểm tra đúng đích, đồng bộ ba run đã có
-& 'benchmarks/sync_experiment01.ps1' -Entity 'ten-nhom' -Project 'ten-project' -Execute
-```
-
-Script kiểm tra project đã tồn tại và tài khoản có quyền đọc trước khi sync, không tự tạo project. Giữ các thư mục offline ở `tmp/` và `results/` cho đến khi sync thành công; script chỉ gửi các run Experiment 01. Sau sync, kiểm tra quyền công khai, nội dung các run rồi điền link project và từng run vào README. Preview Molab cần đẩy notebook, source, archive và session liên quan lên đúng branch rồi mở lại link để kiểm tra bảng/hình. Bản local hiện chưa được xuất bản.
+The public [01](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.ipynb) and [02](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/02_runtime_comparison.ipynb) Colab notebooks were run through Colab CLI. The selected Experiment 02 measurement is recorded separately at `results/experiment02_colab/20261206T075218409055/`. The user will upload the report source to Overleaf. See [current experiment status](experiments.md).
 
 - Bộ test và session Run All được kiểm tra lại cho phiên bản hiện tại; kết quả kiểm tra mới nhất xem [bằng chứng bàn giao](../results/experiment01_review/task06-kaggle-20261204-final/validation_handoff.json).
 - Tính lại bốn metric từ đủ **36 file nhãn**: khớp CSV trong 1e-12; fingerprints và source hashes khớp.
-- Session Marimo đã thực thi xong, chứa run cuối, bảng/hình và không có lỗi runtime. Session file chỉ notebook 01 được ngoại lệ trong .gitignore để chuẩn bị push sau.
+- Colab notebook 01 displays the selected archive; the Experiment 02 notebook displays the new Colab archive by default.
 - Báo cáo HTML và hai hình đã mở/render và kiểm tra trực tiếp. Ảnh/biểu đồ do nhóm sinh từ số đo thật; không sao chép paper.
-- Experiment 02 smoke vẫn đạt bốn lượt đo; Iris loader/DPC interface vẫn chạy. Không sửa notebook 02/03/04 hoặc ghi đè kết quả trước.
-- W&B offline run **8xdyq1qu**, ở `tmp/task06-extension-tracking/wandb/offline-run-20261204_155559-8xdyq1qu`. Chưa biết entity/project chung chính xác; không tạo project online mới và không sync. Không có API key trong source/chat.
-- Khi đã có entity/project chung, lệnh chuẩn bị để người dùng tự chạy là `wandb sync --entity <entity_chung> --project <project_chung> tmp/task06-extension-tracking/wandb/offline-run-20261204_155559-8xdyq1qu`. Hai cờ override đã được kiểm tra trong `wandb sync --help`; chưa thực thi lệnh sync.
-- Molab link người dùng cung cấp trả HTTP 200, nhưng outputs mới chưa push nên chưa xác nhận trên preview. [Hướng dẫn Marimo](https://docs.marimo.io/guides/publishing/github/) yêu cầu session JSON cạnh notebook để hiển thị outputs tĩnh; đã chuẩn bị `notebooks/__marimo__/session/01_clustering_performance.py.json`. Người dùng tự push khi sẵn sàng, sau đó cần kiểm tra lại link thực tế.
+- Notebook 02 now reads the immutable runtime archive by default; it does not refit or overwrite evidence unless a fresh output directory is explicitly supplied.
+- The Colab notebooks clone the public branch and install only the experiment runtime dependencies.
+- W&B anonymous visibility and the final Overleaf PDF remain open external checks.
 
-Đã có code, dữ liệu đủ điều kiện, bảng ba nguồn, nhãn, hình, offline tracking, provenance, session, HTML và test. Machine chưa xác nhận nhãn paper; code tác giả trên Pendigits/Letter hết budget Kaggle. W&B chưa online và Molab chưa xác minh preview mới sau push. Không đánh dấu các mục này đã hoàn thành.
+Đã có code, dữ liệu đủ điều kiện, bảng ba nguồn, nhãn, hình, tracking và provenance. Machine chưa xác nhận nhãn paper; code tác giả trên Pendigits/Letter hết budget Kaggle. Không coi các kiểm tra public-access còn thiếu là hoàn tất.
 
 ## File thay đổi trong lượt mở rộng này
 
@@ -149,6 +115,6 @@ Script kiểm tra project đã tồn tại và tài khoản có quyền đọc t
 | `benchmarks/export_performance_report.py` | HTML độc lập từ artifacts đã đo, không fit lại |
 | `tests/test_data_partitions.py`, `tests/test_performance.py`, `tests/test_gdpc_batching.py`, `tests/test_base.py` | Gộp/schema/count/cache/ID/nhãn, trạng thái, fingerprint code gốc, nhãn giả thuyết và quy tắc batching |
 | `.gitignore`, `.env.example` | Ngoại lệ đúng session notebook 01; cấu hình sync project chung |
-| `notebooks/__marimo__/session/01_clustering_performance.py.json` | Snapshot thực thi chứa bảng và hình, chuẩn bị preview sau khi người dùng push |
+| `notebooks/01_clustering_performance.ipynb` | Notebook Colab đọc archive đã lưu theo mặc định |
 | `README.md`, `data/README.md`, `docs/README.md`, `docs/experiments.md`, `docs/EXPERIMENT_RESULTS.md`, `docs/experimental_protocol.md`, `docs/EXPERIMENT01.md`, `docs/TASK06_INVESTIGATION.md` | Trạng thái mới, bằng chứng, đường dẫn và giới hạn, giữ snapshot cũ rõ ràng |
 | `results/author_reference/`, `results/experiment01_extension/` | Nhãn/kết quả/bằng chứng mới, run dở dang được lưu riêng, không xóa hoặc ghi đè các run cũ |

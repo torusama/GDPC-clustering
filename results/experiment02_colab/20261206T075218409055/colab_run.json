@@ -1,0 +1,59 @@
+{
+  "runtime": "Google Colab CPU / Standard",
+  "cli_version": "0.8.1",
+  "cli_session": "gdpc-phat-20261206",
+  "source_branch": "feat/implement-phat-assigned-work",
+  "source_commit": "3444812ea7e487d319cd560dc858fa6ef9a0833c",
+  "run_id": "20261206T075218409055",
+  "experiment_id": "02",
+  "tracking_mode": "disabled",
+  "rows": 50,
+  "successful_rows": 50,
+  "output_directory": "/content/GDPC-clustering/results/colab/experiment02-20261206",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.6.1",
+      "matplotlib": "3.10.0",
+      "pandas": "2.2.3",
+      "marimo": null,
+      "wandb": "0.28.1"
+    },
+    "cpu_count": 2,
+    "ram_bytes": 13605818368,
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libscipy_openblas",
+        "filepath": "/usr/local/lib/python3.13/dist-packages/scipy.libs/libscipy_openblas-b75cc656.so",
+        "version": "0.3.29.dev",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 2,
+        "prefix": "libgomp",
+        "filepath": "/usr/local/lib/python3.13/dist-packages/scikit_learn.libs/libgomp-a34b3233.so.1.0.0",
+        "version": null
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libscipy_openblas",
+        "filepath": "/usr/local/lib/python3.13/dist-packages/numpy.libs/libscipy_openblas64_-32a4b2a6.so",
+        "version": "0.3.31.188.0",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      }
+    ]
+  }
+}

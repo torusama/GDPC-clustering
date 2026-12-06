@@ -14,7 +14,7 @@ flowchart TD
     Y --> F
     F --> G[Bảng kết quả / Biểu đồ]
     F --> H[Weights & Biases]
-    G --> I[Marimo / Molab / Báo cáo]
+    G --> I[Google Colab / Báo cáo]
 ```
 
 Nhãn thật không được truyền vào GDPC để phân cụm hoặc lựa chọn tham số dựa trên kết quả đánh giá. Nếu thuật toán đối chứng cần biết trước số cụm, phải ghi rõ điều kiện này khi so sánh.

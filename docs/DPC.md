@@ -74,7 +74,7 @@ Thứ tự mật độ là `[1, 0, 2, 3]`. Root là 1. Hai ứng viên 0 và 2 c
 
 Một ví dụ phân biệt truyền nhãn và gán tâm gần nhất: `X = [0,10,9,8,7,6,5,4]`, `dc=.1`, `k=2`. Mọi rho và gamma bằng 0; tâm là chỉ số 0 và 1. Chuỗi điểm từ 9 về 4 nối qua các điểm đứng trước nên điểm 4 nhận nhãn 1. Tâm gần nhất của điểm 4 là tọa độ 0 (nhãn 0). Vì vậy thay truyền nhãn bằng gán tâm gần nhất sẽ đổi thuật toán.
 
-## Dùng trong code và Marimo
+## Dùng trong code và notebook
 
 ```python
 from src.dpc import DPC, compute_distance_matrix
@@ -88,7 +88,7 @@ full_model = DPC(dc=1.5, n_clusters=2, distance_mode='full').fit(X)
 figure, axes = plot_dpc_decision_graph(model.result_, annotate=True)
 ```
 
-Hàm vẽ dùng `ClusteringResult` đã fit, không tính lại DPC. Trục ngang là rho, trục dọc là delta; tâm có dấu sao màu đỏ. Có thể truyền `output='tmp/decision.png'` và `color_by_cluster=True`. Backend Agg hỗ trợ headless. Trong Marimo, hiển thị `figure` ở cuối cell hoặc dùng `mo.mpl.interactive(figure)` nếu môi trường hỗ trợ; khi dùng script, gọi `plt.close(figure)` sau khi dùng. `annotate=True` chỉ ghi index khi n <= 100 để tránh chữ phủ kín biểu đồ; điểm trùng tọa độ trên decision graph có thể chồng nhau.
+Hàm vẽ dùng `ClusteringResult` đã fit, không tính lại DPC. Trục ngang là rho, trục dọc là delta; tâm có dấu sao màu đỏ. Có thể truyền `output='tmp/decision.png'` và `color_by_cluster=True`. Backend Agg hỗ trợ headless. Trong Colab, dùng `IPython.display.display(figure)`; khi dùng script, gọi `plt.close(figure)` sau khi dùng. `annotate=True` chỉ ghi index khi n <= 100 để tránh chữ phủ kín biểu đồ; điểm trùng tọa độ trên decision graph có thể chồng nhau.
 
 `fit(X)` trả model; `fit_predict(X)` trả bản sao nhãn nguyên. Kết quả có tâm thật lấy từ X và metadata JSON chứa rho/delta/gamma, parent, thứ tự mật độ, root, dc, k yêu cầu/thực tế, chế độ khoảng cách và các chính sách hòa. Không lưu D trong metadata.
 

@@ -11,11 +11,7 @@ Course project implementing and evaluating [Group Density Peak Clustering](https
 
 ## Getting started
 
-Use Python 3.11 or 3.12. See [setup instructions](docs/getting-started.md), then open a notebook from the repository root:
-
-```bash
-marimo edit notebooks/01_clustering_performance.py
-```
+Open the [Google Colab notebooks](notebooks/README.md). For local setup and experiment details, see the [project guide](docs/README.md).
 
 ## Project guide
 

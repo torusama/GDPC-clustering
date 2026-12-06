@@ -73,10 +73,8 @@ Các lượt gốc giới hạn 90 giây mỗi subprocess. Lượt timeout bị 
 
 Kết quả và bằng chứng: `results/author_reference/task06-20261204/`. `research_evidence.json` ghi lịch sử, package hash, OpenML và kiểm tra HTTP Molab. `perpy_probe.json` ghi phép kiểm tra min–max thật. Các file `<dataset>.json` lưu nhãn gốc, metric chung, metric perpy, trạng thái và môi trường. Bảng `author_comparison.csv` trong run chính chỉ ghép khi dataset fingerprint khớp; khác fingerprint sẽ để trống điểm code gốc.
 
-## Molab và W&B — cập nhật 06/12/2026
+## Colab và W&B — cập nhật 06/12/2026
 
-Notebook 01/02 và session outputs đã export cục bộ, không có lỗi runtime trong export và không chứa đường dẫn `/Users/Mac/`. [Tài liệu Marimo](https://docs.marimo.io/guides/publishing/github/) cho biết session JSON cạnh notebook được dùng để hiển thị static preview; ngoại lệ `.gitignore` chỉ cho phép session 01–04.
+TA đã xác nhận chuyển notebook 01/02 sang Google Colab. Hai notebook Jupyter public được chạy bằng Colab CLI; Experiment 02 có archive mới gồm 50/50 phép đo thành công tại `results/experiment02_colab/20261206T075218409055/`. Các notebook 03/04 được chuyển trong change bàn giao tiếp theo.
 
-Nhánh `feat/implement-phat-assigned-work` đã được push. [Preview 01](https://molab.marimo.io/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.py) và [preview 02](https://molab.marimo.io/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/02_runtime_comparison.py) public, hiển thị session outputs. Molab đăng ký tài khoản mới hiện qua waitlist; hosted Run All chưa xác nhận. Không thay đổi trạng thái/link 03/04.
-
-W&B project đã xác nhận là [`datamining-gdpc/gdpc-reproduction`](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction). Online 01/02 có run link trong [experiment index](experiments.md); run cuối 01 và 03/04 đang offline. API authenticated đọc được project; anonymous access trả HTTP 403. Không commit `.env` hay gửi API key vào chat.
+W&B project đã xác nhận là [`datamining-gdpc/gdpc-reproduction`](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction). Online 01/02 có run link trong [experiment index](experiments.md); run cuối 01 và 03/04 đang offline. Phép đo Colab 02 dùng tracking disabled. API authenticated đọc được project; anonymous access trả HTTP 403. Không commit `.env` hay gửi API key vào chat.

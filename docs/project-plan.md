@@ -125,7 +125,7 @@ Tự cài đặt thuật toán dựa trên Mục 3, công thức (4)–(6) và b
 - Tính ARI, NMI, Homogeneity như tác giả; bổ sung ACC theo yêu cầu đồ án.
 - Tái tạo Bảng 6, so sánh từng kết quả với số liệu gốc, tính sai lệch tương đối và phân tích nguyên nhân.
 - Nếu không thể xác minh đúng một bộ dữ liệu hoặc một cấu hình, ghi trạng thái chưa tái hiện chính xác; không điền kết quả giả hoặc coi số liệu thay thế là số liệu tương đương.
-- Lưu cấu hình và kết quả trên W&B; xây dựng notebook Marimo và công khai trên Molab.
+- Lưu cấu hình và kết quả trên W&B; xây dựng notebook Colab và xác minh truy cập công khai.
 
 **Đầu ra:** `notebooks/01_clustering_performance.py`, `results/clustering_performance.csv`, `results/clustering_comparison.csv`.
 
@@ -139,7 +139,7 @@ Tự cài đặt thuật toán dựa trên Mục 3, công thức (4)–(6) và b
 - Đề xuất chạy mỗi cấu hình 5 lần, tính trung bình và độ lệch chuẩn; số lần lặp là lựa chọn của nhóm.
 - Kiểm tra thêm ACC, ARI, NMI và số cụm để tránh kết luận thuật toán nhanh hơn chỉ vì kết quả phân cụm kém.
 - Tái tạo biểu đồ Hình 9; đối chiếu xu hướng và sai lệch với bài báo. Nếu chỉ đọc được thời gian xấp xỉ từ hình, đánh dấu là số liệu ước lượng.
-- Lưu kết quả trên W&B; xây dựng notebook Marimo và công khai trên Molab.
+- Lưu kết quả trên W&B; xây dựng notebook Colab và xác minh truy cập công khai.
 
 **Đầu ra:** `notebooks/02_runtime_comparison.py`, `results/runtime_comparison.csv`, `figures/runtime_comparison.png`.
 
@@ -155,7 +155,7 @@ Khảo sát tỷ lệ 70% dùng để xác định ngưỡng mật độ nhóm l
 - Đo ACC, ARI, NMI, Homogeneity, thời gian chạy, số nhóm lõi/biên, số cụm và số điểm nhiễu.
 - Vẽ biểu đồ và nhận xét tác động của tỷ lệ xác định nhóm lõi.
 - Không thay bằng khảo sát riêng `dc`, vì tác giả đã thực hiện nội dung này trong Bảng 8.
-- Lưu kết quả trên W&B; xây dựng notebook Marimo và công khai trên Molab.
+- Lưu kết quả trên W&B; xây dựng notebook Colab và xác minh truy cập công khai.
 
 **Đầu ra:** `notebooks/03_ablation_study.py`, `results/ablation_study.csv`, `figures/ablation_study.png`.
 
@@ -168,18 +168,18 @@ Khảo sát tỷ lệ 70% dùng để xác định ngưỡng mật độ nhóm l
 - Chạy GDPC, DPC, K-Means và FCM; tính ACC, ARI, NMI, Homogeneity và thời gian chạy.
 - Trực quan hóa bằng PCA (phân tích thành phần chính, dùng để giảm chiều dữ liệu khi vẽ). Mặc định thuật toán vẫn phân cụm trên cả 4 đặc trưng.
 - Phân tích khả năng áp dụng trên dữ liệu mới và những hạn chế quan sát được.
-- Lưu kết quả trên W&B; xây dựng notebook Marimo và công khai trên Molab.
+- Lưu kết quả trên W&B; xây dựng notebook Colab và xác minh truy cập công khai.
 
 **Đầu ra:** `notebooks/04_new_dataset.py`, `results/new_dataset.csv`, `figures/new_dataset_comparison.png`.
 
 ### TASK 10 — Final Integration: Tích hợp và hoàn thiện dự án
 
 - Tích hợp mã nguồn của các thành viên, kiểm thử đầu vào/đầu ra và kiểm tra toàn bộ luồng thực nghiệm.
-- Đảm bảo bốn notebook Marimo có ô Markdown giải thích từng bước và chạy Run All không lỗi.
+- Đảm bảo bốn notebook Jupyter mở được trên Google Colab, có ô Markdown giải thích từng bước và chạy Run All không lỗi.
 - Kiểm tra việc ghi cấu hình, kết quả và thông tin môi trường trên W&B.
 - Đối chiếu với mã nguồn gốc nếu truy cập được; nếu không, ghi rõ hạn chế và đối chiếu với bài báo.
 - Tổng hợp bảng, biểu đồ, sai lệch và tài liệu phục vụ báo cáo; không sao chép hình từ bài báo.
-- Hoàn thiện README, thông tin thành viên, phân công, liên kết công khai của Molab/W&B, hướng dẫn cài đặt và chạy.
+- Hoàn thiện README, thông tin thành viên, phân công, liên kết công khai của Colab/W&B, hướng dẫn cài đặt và chạy.
 - Đính kèm `Report.pdf` ở thư mục gốc và PDF bài báo ở `paper/paper.pdf`.
 - Kiểm tra kho GitHub công khai, không chứa khóa API, thông tin đăng nhập hoặc dữ liệu không được phép chia sẻ.
 

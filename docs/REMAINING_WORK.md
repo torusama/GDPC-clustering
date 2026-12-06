@@ -3,11 +3,11 @@
 | Item | Current state | Completion needed |
 | --- | --- | --- |
 | Experiment 01 | 28 main configurations succeeded; four Machine rows are blocked. Eight supplemental rows are separate. | Preserve the documented data limitations; no additional fit is needed for the selected archive. |
-| Experiment 02 | 50 archived measurements; DPC timing archive predates the final DPC source update. | A paired rerun is optional for a new source-revision comparison; do not replace the selected archive. |
+| Experiment 02 | Colab run `20261206T075218409055` has 50/50 successful measurements, 10/10 complete aggregates, and a recorded source commit. | Preserve the archive; compare it only within its documented CPU/runtime environment. |
 | Experiments 03/04 | An's ten ablation configurations and four Iris fits are validated; both W&B runs are offline. | None for local evidence; keep the single-seed limit visible. |
-| Molab | Branch `feat/implement-phat-assigned-work` is published. Updated 01/02 previews and saved outputs load publicly; new accounts are waitlisted. | After account approval, verify Run All on Molab's server. Keep 03/04 links/status unchanged. |
+| Colab | Notebooks 01/02 are available from the public branch; Colab CLI executed both read-only and ran the 02 measurement. | Convert and verify 03/04 notebooks in the follow-up change. |
 | W&B | Project/entity confirmed as `datamining-gdpc/gdpc-reproduction`; online 01/02 links work with authenticated API access. | Verify anonymous visibility if public access is required. The 03/04 offline runs are not online uploads. |
-| IEEE report | `report/main.tex` and generated evidence tables compile locally to 10 content pages plus references. `report/` is gitignored. The user-authorized Overleaf write was declined at confirmation twice; nothing was uploaded. | A new user request is required before another Overleaf write; then review the exported PDF page by page and confirm its page count/layout. |
+| IEEE report | The updated source and local 11-page preview are ready under ignored `report/` and `tmp/report-build/`. | The user will upload the source to Overleaf. Review the exported PDF after it is available. |
 | Data fidelity | Machine labels are unverified; Ecoli/Pendigits differ from paper shapes; author-code Pendigits/Letter runs timed out. | Retain these as limitations unless new source evidence becomes available. |
 
 See [Experiment results](EXPERIMENT_RESULTS.md), [handoff](HANDOFF.md), [Experiment 01](EXPERIMENT01.md), [Experiments 03/04](EXPERIMENT03_04.md), and [Kaggle run evidence](KAGGLE_RUNS.md).

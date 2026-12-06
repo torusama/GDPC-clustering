@@ -83,7 +83,11 @@ def _(PROJECT_ROOT, Path, config, json, output_dir, pd, reuse_archive, run_again
         run_id = str(results["run_id"].iloc[0])
         manifest_path = selected_archive / "manifests" / f"{run_id}.json"
     else:
-        selected_archive = Path(reuse_archive) if reuse_archive else PROJECT_ROOT / "results"
+        selected_archive = (
+            Path(reuse_archive)
+            if reuse_archive
+            else PROJECT_ROOT / "results/experiment02_colab/20261206T075218409055"
+        )
         runs_path = selected_archive / "runtime_runs.csv"
         summary_path = selected_archive / "runtime_comparison.csv"
         if not runs_path.is_file() or not summary_path.is_file():

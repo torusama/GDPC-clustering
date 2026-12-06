@@ -1,0 +1,532 @@
+{
+  "run_id": "20261206T075218409055",
+  "experiment_id": "02",
+  "config": {
+    "title": "Runtime comparison",
+    "task": "07",
+    "reference": "Figure 9",
+    "datasets": [
+      "two_moons"
+    ],
+    "sample_sizes": [
+      2000,
+      4000,
+      6000,
+      8000,
+      10000
+    ],
+    "algorithms": [
+      "gdpc",
+      "dpc"
+    ],
+    "repeats": 5,
+    "noise": 0.05,
+    "dc": 0.1,
+    "metrics": [
+      "runtime_seconds",
+      "acc",
+      "ari",
+      "nmi"
+    ],
+    "status": "planned",
+    "preprocessing": "minmax",
+    "random_state": 42,
+    "parameter_source": "team protocol; paper GDPC dc for experiment 01",
+    "shuffle": true,
+    "warmup": 1
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.6.1",
+      "matplotlib": "3.10.0",
+      "pandas": "2.2.3",
+      "marimo": null,
+      "wandb": "0.28.1"
+    },
+    "cpu_count": 2,
+    "ram_bytes": 13605818368,
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libscipy_openblas",
+        "filepath": "/usr/local/lib/python3.13/dist-packages/scipy.libs/libscipy_openblas-b75cc656.so",
+        "version": "0.3.29.dev",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 2,
+        "prefix": "libgomp",
+        "filepath": "/usr/local/lib/python3.13/dist-packages/scikit_learn.libs/libgomp-a34b3233.so.1.0.0",
+        "version": null
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libscipy_openblas",
+        "filepath": "/usr/local/lib/python3.13/dist-packages/numpy.libs/libscipy_openblas64_-32a4b2a6.so",
+        "version": "0.3.31.188.0",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      }
+    ]
+  },
+  "datasets": {
+    "2000": {
+      "verification_status": "verified",
+      "paper_match_status": "not_applicable",
+      "exploratory": false,
+      "parser_version": 2,
+      "row_order": "original_source_order",
+      "rows_removed": 0,
+      "dropped_columns": [],
+      "label_policy": "original_source_class",
+      "random_seed": null,
+      "generator": {
+        "n_samples": 2000,
+        "noise": 0.05,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html",
+      "library_versions": {
+        "numpy": "2.4.6",
+        "scikit-learn": "1.6.1"
+      },
+      "feature_columns": [
+        "x",
+        "y"
+      ],
+      "target_column": "moon",
+      "observed_shape": {
+        "n_samples": 2000,
+        "n_features": 2,
+        "n_classes": 2
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          -1.1053404851562674,
+          -0.6110198142753538
+        ],
+        "max": [
+          2.1235074128887073,
+          1.128089178953376
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "66de87001a57ac9289a1a022ec36e0de1d42b4f76ae665996c7ac5df18e7861f"
+    },
+    "4000": {
+      "verification_status": "verified",
+      "paper_match_status": "not_applicable",
+      "exploratory": false,
+      "parser_version": 2,
+      "row_order": "original_source_order",
+      "rows_removed": 0,
+      "dropped_columns": [],
+      "label_policy": "original_source_class",
+      "random_seed": null,
+      "generator": {
+        "n_samples": 4000,
+        "noise": 0.05,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html",
+      "library_versions": {
+        "numpy": "2.4.6",
+        "scikit-learn": "1.6.1"
+      },
+      "feature_columns": [
+        "x",
+        "y"
+      ],
+      "target_column": "moon",
+      "observed_shape": {
+        "n_samples": 4000,
+        "n_features": 2,
+        "n_classes": 2
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          -1.1111763692853842,
+          -0.7006775855664846
+        ],
+        "max": [
+          2.135181041705705,
+          1.1287005652428337
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "ef3ef4ea3ca62d0d4b956fb3d22a55d45626e0185e0690de51a66e5dc64f4118"
+    },
+    "6000": {
+      "verification_status": "verified",
+      "paper_match_status": "not_applicable",
+      "exploratory": false,
+      "parser_version": 2,
+      "row_order": "original_source_order",
+      "rows_removed": 0,
+      "dropped_columns": [],
+      "label_policy": "original_source_class",
+      "random_seed": null,
+      "generator": {
+        "n_samples": 6000,
+        "noise": 0.05,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html",
+      "library_versions": {
+        "numpy": "2.4.6",
+        "scikit-learn": "1.6.1"
+      },
+      "feature_columns": [
+        "x",
+        "y"
+      ],
+      "target_column": "moon",
+      "observed_shape": {
+        "n_samples": 6000,
+        "n_features": 2,
+        "n_classes": 2
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          -1.1177064809948747,
+          -0.6316990616235847
+        ],
+        "max": [
+          2.1332546481381174,
+          1.1423262784780694
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "ce33468e010bd51bb05c93b74b5a5c51e99348b35744a3b903711faa5b3df1cc"
+    },
+    "8000": {
+      "verification_status": "verified",
+      "paper_match_status": "not_applicable",
+      "exploratory": false,
+      "parser_version": 2,
+      "row_order": "original_source_order",
+      "rows_removed": 0,
+      "dropped_columns": [],
+      "label_policy": "original_source_class",
+      "random_seed": null,
+      "generator": {
+        "n_samples": 8000,
+        "noise": 0.05,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html",
+      "library_versions": {
+        "numpy": "2.4.6",
+        "scikit-learn": "1.6.1"
+      },
+      "feature_columns": [
+        "x",
+        "y"
+      ],
+      "target_column": "moon",
+      "observed_shape": {
+        "n_samples": 8000,
+        "n_features": 2,
+        "n_classes": 2
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          -1.0934906755226372,
+          -0.6206758788319873
+        ],
+        "max": [
+          2.1502500615042894,
+          1.1348700073996967
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "1945c345bc97ac33e9b70c29a4eb09112e3515f9f52605cf441b17df5cbe8a67"
+    },
+    "10000": {
+      "verification_status": "verified",
+      "paper_match_status": "not_applicable",
+      "exploratory": false,
+      "parser_version": 2,
+      "row_order": "original_source_order",
+      "rows_removed": 0,
+      "dropped_columns": [],
+      "label_policy": "original_source_class",
+      "random_seed": null,
+      "generator": {
+        "n_samples": 10000,
+        "noise": 0.05,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html",
+      "library_versions": {
+        "numpy": "2.4.6",
+        "scikit-learn": "1.6.1"
+      },
+      "feature_columns": [
+        "x",
+        "y"
+      ],
+      "target_column": "moon",
+      "observed_shape": {
+        "n_samples": 10000,
+        "n_features": 2,
+        "n_classes": 2
+      },
+      "duplicate_rows": 0,
+      "preprocessing": {
+        "method": "minmax",
+        "min": [
+          -1.1732946556759851,
+          -0.6338290350705551
+        ],
+        "max": [
+          2.147204667995195,
+          1.151368412051422
+        ],
+        "decision_source": "team"
+      },
+      "dataset_fingerprint": "6e1ce5ac5253203b5d2cc623f6668d86578164e3e8d692a14e89bf62822b6819"
+    }
+  },
+  "tracking_mode": "disabled",
+  "dataset_errors": {},
+  "models": {},
+  "output_directory": "/content/GDPC-clustering/results/colab/experiment02-20261206",
+  "warmup_records": [
+    {
+      "run_id": "20261206T075218409055",
+      "experiment_id": "02",
+      "dataset": "two_moons",
+      "algorithm": "dpc",
+      "seed": 42,
+      "repeat": -1,
+      "n_samples": 2000,
+      "dataset_fingerprint": "66de87001a57ac9289a1a022ec36e0de1d42b4f76ae665996c7ac5df18e7861f",
+      "paper_match_status": "not_applicable",
+      "config_ref": "manifests/20261206T075218409055.json",
+      "runtime_seconds": 0.13015320700014854,
+      "n_clusters": 2,
+      "n_noise": 0,
+      "acc": 1.0,
+      "ari": 1.0,
+      "nmi": 1.0,
+      "homogeneity": 1.0,
+      "status": "success",
+      "reason": ""
+    },
+    {
+      "run_id": "20261206T075218409055",
+      "experiment_id": "02",
+      "dataset": "two_moons",
+      "algorithm": "gdpc",
+      "seed": 42,
+      "repeat": -1,
+      "n_samples": 2000,
+      "dataset_fingerprint": "66de87001a57ac9289a1a022ec36e0de1d42b4f76ae665996c7ac5df18e7861f",
+      "paper_match_status": "not_applicable",
+      "config_ref": "manifests/20261206T075218409055.json",
+      "runtime_seconds": 0.06621269900006155,
+      "n_clusters": 2,
+      "n_noise": 0,
+      "acc": 0.9995,
+      "ari": 0.9979999995005004,
+      "nmi": 0.9942957584000794,
+      "homogeneity": 0.9942953997836294,
+      "status": "success",
+      "reason": ""
+    },
+    {
+      "run_id": "20261206T075218409055",
+      "experiment_id": "02",
+      "dataset": "two_moons",
+      "algorithm": "dpc",
+      "seed": 42,
+      "repeat": -1,
+      "n_samples": 4000,
+      "dataset_fingerprint": "ef3ef4ea3ca62d0d4b956fb3d22a55d45626e0185e0690de51a66e5dc64f4118",
+      "paper_match_status": "not_applicable",
+      "config_ref": "manifests/20261206T075218409055.json",
+      "runtime_seconds": 0.19283857399977933,
+      "n_clusters": 2,
+      "n_noise": 0,
+      "acc": 1.0,
+      "ari": 1.0,
+      "nmi": 1.0,
+      "homogeneity": 1.0,
+      "status": "success",
+      "reason": ""
+    },
+    {
+      "run_id": "20261206T075218409055",
+      "experiment_id": "02",
+      "dataset": "two_moons",
+      "algorithm": "gdpc",
+      "seed": 42,
+      "repeat": -1,
+      "n_samples": 4000,
+      "dataset_fingerprint": "ef3ef4ea3ca62d0d4b956fb3d22a55d45626e0185e0690de51a66e5dc64f4118",
+      "paper_match_status": "not_applicable",
+      "config_ref": "manifests/20261206T075218409055.json",
+      "runtime_seconds": 0.0944626679997782,
+      "n_clusters": 1,
+      "n_noise": 0,
+      "acc": 0.5,
+      "ari": 0.0,
+      "nmi": 0.0,
+      "homogeneity": 0.0,
+      "status": "success",
+      "reason": ""
+    },
+    {
+      "run_id": "20261206T075218409055",
+      "experiment_id": "02",
+      "dataset": "two_moons",
+      "algorithm": "dpc",
+      "seed": 42,
+      "repeat": -1,
+      "n_samples": 6000,
+      "dataset_fingerprint": "ce33468e010bd51bb05c93b74b5a5c51e99348b35744a3b903711faa5b3df1cc",
+      "paper_match_status": "not_applicable",
+      "config_ref": "manifests/20261206T075218409055.json",
+      "runtime_seconds": 0.36157366799989177,
+      "n_clusters": 2,
+      "n_noise": 0,
+      "acc": 1.0,
+      "ari": 1.0,
+      "nmi": 1.0,
+      "homogeneity": 1.0,
+      "status": "success",
+      "reason": ""
+    },
+    {
+      "run_id": "20261206T075218409055",
+      "experiment_id": "02",
+      "dataset": "two_moons",
+      "algorithm": "gdpc",
+      "seed": 42,
+      "repeat": -1,
+      "n_samples": 6000,
+      "dataset_fingerprint": "ce33468e010bd51bb05c93b74b5a5c51e99348b35744a3b903711faa5b3df1cc",
+      "paper_match_status": "not_applicable",
+      "config_ref": "manifests/20261206T075218409055.json",
+      "runtime_seconds": 0.12066805099993871,
+      "n_clusters": 2,
+      "n_noise": 0,
+      "acc": 0.9958333333333333,
+      "ari": 0.9834000108438923,
+      "nmi": 0.9652092580173326,
+      "homogeneity": 0.9651850823449825,
+      "status": "success",
+      "reason": ""
+    },
+    {
+      "run_id": "20261206T075218409055",
+      "experiment_id": "02",
+      "dataset": "two_moons",
+      "algorithm": "dpc",
+      "seed": 42,
+      "repeat": -1,
+      "n_samples": 8000,
+      "dataset_fingerprint": "1945c345bc97ac33e9b70c29a4eb09112e3515f9f52605cf441b17df5cbe8a67",
+      "paper_match_status": "not_applicable",
+      "config_ref": "manifests/20261206T075218409055.json",
+      "runtime_seconds": 0.5742180769998413,
+      "n_clusters": 2,
+      "n_noise": 0,
+      "acc": 1.0,
+      "ari": 1.0,
+      "nmi": 1.0,
+      "homogeneity": 1.0,
+      "status": "success",
+      "reason": ""
+    },
+    {
+      "run_id": "20261206T075218409055",
+      "experiment_id": "02",
+      "dataset": "two_moons",
+      "algorithm": "gdpc",
+      "seed": 42,
+      "repeat": -1,
+      "n_samples": 8000,
+      "dataset_fingerprint": "1945c345bc97ac33e9b70c29a4eb09112e3515f9f52605cf441b17df5cbe8a67",
+      "paper_match_status": "not_applicable",
+      "config_ref": "manifests/20261206T075218409055.json",
+      "runtime_seconds": 0.17049252400011028,
+      "n_clusters": 2,
+      "n_noise": 0,
+      "acc": 0.99775,
+      "ari": 0.9910191272733012,
+      "nmi": 0.9792131119057507,
+      "homogeneity": 0.9792059600579919,
+      "status": "success",
+      "reason": ""
+    },
+    {
+      "run_id": "20261206T075218409055",
+      "experiment_id": "02",
+      "dataset": "two_moons",
+      "algorithm": "dpc",
+      "seed": 42,
+      "repeat": -1,
+      "n_samples": 10000,
+      "dataset_fingerprint": "6e1ce5ac5253203b5d2cc623f6668d86578164e3e8d692a14e89bf62822b6819",
+      "paper_match_status": "not_applicable",
+      "config_ref": "manifests/20261206T075218409055.json",
+      "runtime_seconds": 1.5291157619999467,
+      "n_clusters": 2,
+      "n_noise": 0,
+      "acc": 1.0,
+      "ari": 1.0,
+      "nmi": 1.0,
+      "homogeneity": 1.0,
+      "status": "success",
+      "reason": ""
+    },
+    {
+      "run_id": "20261206T075218409055",
+      "experiment_id": "02",
+      "dataset": "two_moons",
+      "algorithm": "gdpc",
+      "seed": 42,
+      "repeat": -1,
+      "n_samples": 10000,
+      "dataset_fingerprint": "6e1ce5ac5253203b5d2cc623f6668d86578164e3e8d692a14e89bf62822b6819",
+      "paper_match_status": "not_applicable",
+      "config_ref": "manifests/20261206T075218409055.json",
+      "runtime_seconds": 0.3272411849998207,
+      "n_clusters": 1,
+      "n_noise": 0,
+      "acc": 0.5,
+      "ari": 0.0,
+      "nmi": 0.0,
+      "homogeneity": 0.0,
+      "status": "success",
+      "reason": ""
+    }
+  ]
+}

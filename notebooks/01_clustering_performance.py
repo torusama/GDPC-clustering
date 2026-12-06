@@ -233,7 +233,7 @@ def _(PROJECT_ROOT, archive, manifest, mo, run_id):
     Đặt `GDPC_RUN_EXPERIMENT=1` để chạy lại, hoặc `GDPC_REUSE_ARCHIVE` để chọn archive.
     Lượt chạy mới tạo thư mục riêng trong `results/experiment01/` nếu không chỉ định output.
     Đặt `WANDB_MODE=offline` để ghi W&B cục bộ. Online cần tài khoản và project;
-    Molab dùng bản xem trước public từ GitHub; Run All được kiểm tra riêng trước khi liên kết.
+    Notebook Colab đọc archive đã lưu theo mặc định; Run All được kiểm tra bằng colab-cli.
     Xem `docs/EXPERIMENT01.md` để biết lệnh chạy và điều kiện hoàn tất còn lại.
     ''')
     return

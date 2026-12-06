@@ -30,4 +30,4 @@ Experiment 02 dùng Two Moons noise=.05, shuffle=true, seed=42, min–max, dc=.1
 
 ## Bằng chứng và xuất bản
 
-CSV lưu kết quả thật; JSON manifest lưu cấu hình/môi trường/fingerprint. Dòng bị chặn hoặc lỗi không có runtime giả. Figure 9 mặc định so sánh định tính; không tạo thời gian nguồn từ chiều cao cột như số chính xác. Tracking disabled mặc định, offline được phép không có tài khoản. Online/Molab cần liên kết thực và kiểm tra truy cập công khai trước khi đánh dấu hoàn thành.
+CSV lưu kết quả thật; JSON manifest lưu cấu hình/môi trường/fingerprint và source revision. Dòng bị chặn hoặc lỗi không có runtime giả. Figure 9 mặc định so sánh định tính; không tạo thời gian nguồn từ chiều cao cột như số chính xác. Tracking disabled mặc định, offline được phép không có tài khoản. Colab/W&B cần liên kết thực và kiểm tra truy cập công khai trước khi đánh dấu hoàn thành.

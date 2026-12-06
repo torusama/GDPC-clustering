@@ -107,34 +107,21 @@ Môi trường kiểm tra: `tmp/task04-env/Scripts/python.exe` cho Marimo .26.1/
 
 ## Xác minh và phần chưa hoàn tất
 
-### Chuẩn bị W&B để điền sau
+### W&B and Molab status — updated 6 December 2026
 
-Ba run Experiment 01 đã có offline: lượt nhóm `8xdyq1qu`, review ba nguồn `a9rqkvre`, và giả thuyết Machine `qou6ftai`. Chưa có tài khoản đăng nhập hoặc tên project chung trên máy. Khi nhóm đã có link dạng `https://wandb.ai/<entity>/<project>`, mở PowerShell tại root repo:
+The shared Forge project is [`datamining-gdpc/gdpc-reproduction`](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction). The historical online Experiment 01 run is [0atxv3g3](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/0atxv3g3); the selected final archive is offline run `8xdyq1qu`. The 03/04 runs are also offline. Online access was verified through the authenticated API; direct anonymous access returned HTTP 403. Keep `.env` local and do not add its API key to GitHub secrets unless a workflow needs it.
 
-```powershell
-# đăng nhập bằng hướng dẫn trên màn hình; không ghi API key vào code hay chat
-& 'tmp/task04-env/Scripts/python.exe' -m wandb login
-
-# thay ten-nhom và ten-project bằng hai phần tương ứng của link W&B
-# lần đầu chỉ xem ba run và đích, chưa tải lên
-& 'benchmarks/sync_experiment01.ps1' -Entity 'ten-nhom' -Project 'ten-project'
-
-# sau khi kiểm tra đúng đích, đồng bộ ba run đã có
-& 'benchmarks/sync_experiment01.ps1' -Entity 'ten-nhom' -Project 'ten-project' -Execute
-```
-
-Script kiểm tra project đã tồn tại và tài khoản có quyền đọc trước khi sync, không tự tạo project. Giữ các thư mục offline ở `tmp/` và `results/` cho đến khi sync thành công; script chỉ gửi các run Experiment 01. Sau sync, kiểm tra quyền công khai, nội dung các run rồi điền link project và từng run vào README. Preview Molab cần đẩy notebook, source, archive và session liên quan lên đúng branch rồi mở lại link để kiểm tra bảng/hình. Bản local hiện chưa được xuất bản.
+The 01/02 notebooks and session snapshots currently export locally without runtime errors. The public Molab `main` preview still shows an older notebook. Its WebAssembly run failed with `ModuleNotFoundError: src`, and server-side compute requires a Molab sign-in; hosted Run All is therefore not verified. The Overleaf report source sync was attempted for project `[DM] GDPC`, but the tool's confirmation was declined, so no remote file was changed. See [current experiment status](experiments.md).
 
 - Bộ test và session Run All được kiểm tra lại cho phiên bản hiện tại; kết quả kiểm tra mới nhất xem [bằng chứng bàn giao](../results/experiment01_review/task06-kaggle-20261204-final/validation_handoff.json).
 - Tính lại bốn metric từ đủ **36 file nhãn**: khớp CSV trong 1e-12; fingerprints và source hashes khớp.
 - Session Marimo đã thực thi xong, chứa run cuối, bảng/hình và không có lỗi runtime. Session file chỉ notebook 01 được ngoại lệ trong .gitignore để chuẩn bị push sau.
 - Báo cáo HTML và hai hình đã mở/render và kiểm tra trực tiếp. Ảnh/biểu đồ do nhóm sinh từ số đo thật; không sao chép paper.
-- Experiment 02 smoke vẫn đạt bốn lượt đo; Iris loader/DPC interface vẫn chạy. Không sửa notebook 02/03/04 hoặc ghi đè kết quả trước.
-- W&B offline run **8xdyq1qu**, ở `tmp/task06-extension-tracking/wandb/offline-run-20261204_155559-8xdyq1qu`. Chưa biết entity/project chung chính xác; không tạo project online mới và không sync. Không có API key trong source/chat.
-- Khi đã có entity/project chung, lệnh chuẩn bị để người dùng tự chạy là `wandb sync --entity <entity_chung> --project <project_chung> tmp/task06-extension-tracking/wandb/offline-run-20261204_155559-8xdyq1qu`. Hai cờ override đã được kiểm tra trong `wandb sync --help`; chưa thực thi lệnh sync.
-- Molab link người dùng cung cấp trả HTTP 200, nhưng outputs mới chưa push nên chưa xác nhận trên preview. [Hướng dẫn Marimo](https://docs.marimo.io/guides/publishing/github/) yêu cầu session JSON cạnh notebook để hiển thị outputs tĩnh; đã chuẩn bị `notebooks/__marimo__/session/01_clustering_performance.py.json`. Người dùng tự push khi sẵn sàng, sau đó cần kiểm tra lại link thực tế.
+- Notebook 02 now reads the immutable runtime archive by default; it does not refit or overwrite evidence unless a fresh output directory is explicitly supplied.
+- The 01/02 static session files are regenerated and contain no local `/Users/Mac/` paths.
+- Molab and Overleaf publication limits are recorded above; no public access or remote write is claimed without confirmation.
 
-Đã có code, dữ liệu đủ điều kiện, bảng ba nguồn, nhãn, hình, offline tracking, provenance, session, HTML và test. Machine chưa xác nhận nhãn paper; code tác giả trên Pendigits/Letter hết budget Kaggle. W&B chưa online và Molab chưa xác minh preview mới sau push. Không đánh dấu các mục này đã hoàn thành.
+Đã có code, dữ liệu đủ điều kiện, bảng ba nguồn, nhãn, hình, tracking và provenance. Machine chưa xác nhận nhãn paper; code tác giả trên Pendigits/Letter hết budget Kaggle. Không coi các kiểm tra public-access còn thiếu là hoàn tất.
 
 ## File thay đổi trong lượt mở rộng này
 

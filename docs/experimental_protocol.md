@@ -2,7 +2,7 @@
 
 ## Phạm vi và bổ sung gỡ phụ thuộc
 
-Theo bảng phân công `paper/TASK.xlsx`, An phụ trách DPC, notebook 01/03/04 và tích hợp; Phát phụ trách dữ liệu, GDPC, K-Means/FCM/đánh giá, notebook 02 và báo cáo. Một phần notebook 01 đã có từ phiên tích hợp trước; Task 06 hiện được hoàn thiện theo yêu cầu của An. Xem [EXPERIMENT01.md](EXPERIMENT01.md) để phân biệt kết quả mới, dữ liệu bị chặn và phần xuất bản còn thiếu. Notebook 03/04 vẫn là phần cần hoàn thiện riêng.
+Theo bảng phân công `paper/TASK.xlsx`, An phụ trách DPC, notebook 01/03/04 và tích hợp; Phát phụ trách dữ liệu, GDPC, K-Means/FCM/đánh giá, notebook 02 và báo cáo. Task 06 có kết quả mới được ghi riêng với các batch cũ. An đã bàn giao và xác minh bằng chứng 03/04; hai archive này không thay thế các notebook source. Xem [EXPERIMENT01.md](EXPERIMENT01.md), [EXPERIMENT03_04.md](EXPERIMENT03_04.md), và [remaining work](REMAINING_WORK.md) để xem giới hạn và bước xuất bản còn thiếu.
 
 ## Dữ liệu và đánh giá
 

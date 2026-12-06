@@ -9,9 +9,19 @@ app = marimo.App(width='full')
 def _():
     import json
     import os
+    import sys
     from pathlib import Path
     import pandas as pd
     import marimo as mo
+
+    project_root = Path.cwd().resolve()
+    if not (project_root / 'src').is_dir() and (project_root.parent / 'src').is_dir():
+        project_root = project_root.parent
+    if not (project_root / 'src').is_dir():
+        raise FileNotFoundError('Run this notebook from the project checkout so the src package is available.')
+    if str(project_root) not in sys.path:
+        sys.path.insert(0, str(project_root))
+
     from src.config import PROJECT_ROOT, get_experiment_config
     from src.experiment_workflows import run_experiment
     tracking_mode = os.environ.get('WANDB_MODE', 'disabled')
@@ -208,10 +218,14 @@ def _(analysis, mo):
 
 # provide a concrete local handoff and distinguish offline tracking from publishing.
 @app.cell
-def _(archive, manifest, mo, run_id):
+def _(PROJECT_ROOT, archive, manifest, mo, run_id):
+    try:
+        archive_label = archive.resolve().relative_to(PROJECT_ROOT.resolve()).as_posix()
+    except ValueError:
+        archive_label = archive.name
     mo.md(f'''## 7. Tái lập và bàn giao
 
-    Run ID: `{run_id}`. Thư mục artifacts: `{archive}`.
+    Run ID: `{run_id}`. Thư mục artifacts: `{archive_label}`.
     Tracking: `{manifest['tracking_mode']}`. Lưu CSV, hình, phân tích, nhãn dự đoán,
     tâm, metadata, fingerprint dữ liệu và hash source code/config.
 
@@ -219,7 +233,7 @@ def _(archive, manifest, mo, run_id):
     Đặt `GDPC_RUN_EXPERIMENT=1` để chạy lại, hoặc `GDPC_REUSE_ARCHIVE` để chọn archive.
     Lượt chạy mới tạo thư mục riêng trong `results/experiment01/` nếu không chỉ định output.
     Đặt `WANDB_MODE=offline` để ghi W&B cục bộ. Online cần tài khoản và project;
-    Molab là nơi chia sẻ notebook Marimo qua link. **Chưa push hoặc xuất bản** trong task này.
+    Molab dùng bản xem trước public từ GitHub; Run All được kiểm tra riêng trước khi liên kết.
     Xem `docs/EXPERIMENT01.md` để biết lệnh chạy và điều kiện hoàn tất còn lại.
     ''')
     return

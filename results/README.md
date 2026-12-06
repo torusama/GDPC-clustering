@@ -1,8 +1,5 @@
-# results
+# Results
 
-Chỉ lưu kết quả thực nghiệm thật. Không có số liệu chạy sẵn trong bộ khung.
+This directory contains measured experiment outputs, validation records, and run manifests. Use the archive paths and limitations in [the current results summary](../docs/EXPERIMENT_RESULTS.md) before interpreting a CSV.
 
-
-## Trạng thái triển khai 30/11/2026
-
-Notebook 01/02 đã có workflow thực thi và kiểm tra headless. Kết quả thật lưu trong results/clustering_performance.csv, clustering_comparison.csv, runtime_runs.csv, runtime_comparison.csv; manifest trong results/manifests/. Experiment 01 còn 16 dòng blocked vì dữ liệu, Experiment 02 đủ 50 lần đo. Đọc docs/experimental_protocol.md và docs/EXPERIMENT_RESULTS.md trước khi diễn giải. W&B có run offline; chưa xác nhận link online/Molab. Notebook 03/04 chưa được bàn giao.
+The selected Experiment 01, 03, and 04 archives are under `experiment01_review/` and `kaggle/downloads/`. Experiment 02's paired measurements are in `runtime_runs.csv` and `runtime_comparison.csv`; manifests are in `manifests/`. New runs should use a separate output directory and must not replace selected evidence.

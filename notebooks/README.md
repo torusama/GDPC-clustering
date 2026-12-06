@@ -1,8 +1,14 @@
-# notebooks
+# Notebooks
 
-Bốn notebook Marimo đã tạo ở dạng khung. TASK 06–09 hoàn thiện nội dung, kiểm tra Run All và công khai Molab. Chạy từ môi trường đã cài dự án editable.
+The four marimo notebooks provide the experiment workflow and saved-result views.
 
+| Notebook | Scope | Selected local evidence |
+| --- | --- | --- |
+| [01 — Clustering performance](01_clustering_performance.py) | Table 6 quality comparison | 28 main successes, four Machine blocked, eight supplemental records. |
+| [02 — Runtime comparison](02_runtime_comparison.py) | Figure 9 runtime comparison | 50 measurements across five Two Moons sizes. |
+| [03 — Core-ratio ablation](03_ablation_study.py) | Zoo and Two Moons | Ten single-seed configurations. |
+| [04 — Iris](04_new_dataset.py) | Four-method new-data comparison | Four single-seed fits. |
 
-## Trạng thái triển khai 30/11/2026
+Notebooks 01/02 read their selected saved archives by default; they do not refit unless `GDPC_RUN_EXPERIMENT=1`. See [the run protocol](../docs/experimental_protocol.md) and [current results](../docs/EXPERIMENT_RESULTS.md).
 
-Notebook 01/02 đã có workflow thực thi và kiểm tra headless. Kết quả thật lưu trong results/clustering_performance.csv, clustering_comparison.csv, runtime_runs.csv, runtime_comparison.csv; manifest trong results/manifests/. Experiment 01 còn 16 dòng blocked vì dữ liệu, Experiment 02 đủ 50 lần đo. Đọc docs/experimental_protocol.md và docs/EXPERIMENT_RESULTS.md trước khi diễn giải. W&B có run offline; chưa xác nhận link online/Molab. Notebook 03/04 chưa được bàn giao.
+The locally edited 01/02 files and session snapshots have not yet been published to a current GitHub branch. Their updated hosted Molab preview and Run All remain to be verified. Do not change 03/04 publication links/status in that update.

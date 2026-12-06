@@ -31,7 +31,7 @@ marimo edit notebooks/01_clustering_performance.py
 marimo edit notebooks/02_runtime_comparison.py
 ```
 
-Notebook 03/04 đang chờ hoàn thiện. Trạng thái từng thực nghiệm và liên kết xuất bản được quản lý tại [experiments.md](experiments.md).
+Experiments 03/04 have validated saved archives. Current evidence and publication status for all four experiments are maintained in [experiments.md](experiments.md).
 
 ## Batch và tracking
 

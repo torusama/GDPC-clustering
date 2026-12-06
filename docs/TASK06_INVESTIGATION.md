@@ -77,6 +77,6 @@ Kết quả và bằng chứng: `results/author_reference/task06-20261204/`. `re
 
 Notebook 01/02 và session outputs đã export cục bộ, không có lỗi runtime trong export và không chứa đường dẫn `/Users/Mac/`. [Tài liệu Marimo](https://docs.marimo.io/guides/publishing/github/) cho biết session JSON cạnh notebook được dùng để hiển thị static preview; ngoại lệ `.gitignore` chỉ cho phép session 01–04.
 
-Preview Molab public trên `main` trả trang tĩnh nhưng vẫn là source cũ. WebAssembly Run All của notebook 01 thất bại vì `src` không tồn tại trong môi trường đó. Chế độ server yêu cầu đăng nhập; chưa xác nhận hosted Run All cho source hiện tại.
+Nhánh `feat/implement-phat-assigned-work` đã được push. [Preview 01](https://molab.marimo.io/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.py) và [preview 02](https://molab.marimo.io/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/02_runtime_comparison.py) public, hiển thị session outputs. Server Run All yêu cầu đăng nhập; chưa xác nhận. Không thay đổi trạng thái/link 03/04.
 
 W&B project đã xác nhận là [`datamining-gdpc/gdpc-reproduction`](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction). Online 01/02 có run link trong [experiment index](experiments.md); run cuối 01 và 03/04 đang offline. API authenticated đọc được project; anonymous access trả HTTP 403. Không commit `.env` hay gửi API key vào chat.

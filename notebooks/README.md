@@ -11,4 +11,9 @@ The four marimo notebooks provide the experiment workflow and saved-result views
 
 Notebooks 01/02 read their selected saved archives by default; they do not refit unless `GDPC_RUN_EXPERIMENT=1`. See [the run protocol](../docs/experimental_protocol.md) and [current results](../docs/EXPERIMENT_RESULTS.md).
 
-The locally edited 01/02 files and session snapshots have not yet been published to a current GitHub branch. Their updated hosted Molab preview and Run All remain to be verified. Do not change 03/04 publication links/status in that update.
+Updated static previews from the published branch:
+
+- [01 on Molab](https://molab.marimo.io/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.py)
+- [02 on Molab](https://molab.marimo.io/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/02_runtime_comparison.py)
+
+Both pages display their committed session outputs. Molab server-side Run All still needs verification because it requires signing in. The 03/04 publication links/status are unchanged.

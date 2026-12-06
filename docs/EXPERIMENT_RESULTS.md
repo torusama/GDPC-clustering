@@ -17,7 +17,7 @@ Experiment 01 has 28/32 completed main cells; the four blocked cells belong to M
 
 The shared Forge project is [`datamining-gdpc/gdpc-reproduction`](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction). Online runs [Experiment 01](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/0atxv3g3) and [Experiment 02](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/sal4eejd) are readable through the authenticated API. The selected final 01 archive and 03/04 archives are offline W&B runs (`8xdyq1qu`, `5ub62p5j`, `zp51lbrv`). Direct anonymous project access returned HTTP 403, so public visibility is unverified.
 
-Molab's public GitHub preview can display a committed marimo session, but the edited 01/02 sources and sessions have not yet been published to a current branch. Hosted Run All has not been verified. See [remaining work](REMAINING_WORK.md) and [notebook notes](../notebooks/README.md).
+The current 01/02 sources and session snapshots are on branch `feat/implement-phat-assigned-work`; their [01](https://molab.marimo.io/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.py) and [02](https://molab.marimo.io/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/02_runtime_comparison.py) Molab static previews load publicly with saved outputs. Server-side Run All still needs verification because Molab requires sign-in. See [remaining work](REMAINING_WORK.md) and [notebook notes](../notebooks/README.md).
 
 ## Reproduction notes
 

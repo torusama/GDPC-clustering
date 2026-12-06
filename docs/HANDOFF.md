@@ -17,7 +17,7 @@ The shared Forge W&B project is [`datamining-gdpc/gdpc-reproduction`](https://fo
 
 Notebook 01 reads the selected quality archive by default. Notebook 02 reads the saved runtime archive by default. A fresh run requires `GDPC_RUN_EXPERIMENT=1`; set `GDPC_RESULTS_DIR` to a new, empty output directory so existing evidence is preserved. `GDPC_REUSE_ARCHIVE` selects another saved archive. W&B can be disabled or set to offline through `WANDB_MODE`.
 
-The edited notebooks export and run locally. The public Molab preview currently available on `main` is older than these local edits, and hosted Run All remains unverified. Do not change the 03/04 publication links as part of the 01/02 update.
+The edited notebooks export locally and are published with session outputs on branch `feat/implement-phat-assigned-work`: [01 Molab preview](https://molab.marimo.io/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.py), [02 Molab preview](https://molab.marimo.io/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/02_runtime_comparison.py). Both public pages load saved outputs. Server-side Run All requires signing in and remains unverified. Do not change the 03/04 publication links/status.
 
 ## Report and remaining limits
 

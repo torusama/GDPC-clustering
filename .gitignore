@@ -74,3 +74,4 @@ htmlcov/
 *.nav
 *.snm
 *.vrb
+.playwright-cli/

@@ -16,4 +16,4 @@ Updated static previews from the published branch:
 - [01 on Molab](https://molab.marimo.io/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.py)
 - [02 on Molab](https://molab.marimo.io/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/02_runtime_comparison.py)
 
-Both pages display their committed session outputs. Molab server-side Run All still needs verification because it requires signing in. The 03/04 publication links/status are unchanged.
+Both pages display their committed session outputs. New Molab accounts are currently waitlisted, so server-side Run All must wait for account approval. The 03/04 publication links/status are unchanged.

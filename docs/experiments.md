@@ -9,7 +9,7 @@ Updated 6 December 2026. Run IDs, archives, and current limits are listed below;
 | 03 — Core-ratio ablation | [03](../notebooks/03_ablation_study.py) | Ten validated single-seed configurations. [Results](EXPERIMENT03_04.md). | W&B run `5ub62p5j` is offline; Molab link/status remains unchanged. |
 | 04 — Iris | [04](../notebooks/04_new_dataset.py) | Four validated single-seed fits. [Results](EXPERIMENT03_04.md). | W&B run `zp51lbrv` is offline; Molab link/status remains unchanged. |
 
-The shared Forge project is [`datamining-gdpc/gdpc-reproduction`](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction). The online 01/02 runs were read through the authenticated API; anonymous public access returned HTTP 403. The updated 01/02 static previews are public on the feature branch and include session outputs. Server-side execution requires signing in, so hosted Run All is not verified. The 03/04 Molab links/status remain unchanged.
+The shared Forge project is [`datamining-gdpc/gdpc-reproduction`](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction). The online 01/02 runs were read through the authenticated API; anonymous public access returned HTTP 403. The updated 01/02 static previews are public on the feature branch and include session outputs. Molab new-account registration is currently waitlisted; hosted Run All is not verified. The 03/04 Molab links/status remain unchanged.
 
 ## Reading the evidence
 

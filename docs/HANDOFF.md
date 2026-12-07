@@ -1,31 +1,26 @@
-# Bàn giao phần triển khai cục bộ
+# Phát work handoff
 
-Thành viên đã xác nhận: Võ Tấn An (24127318), Trịnh Tấn Phát (24127485).
+Members: Võ Tấn An (24127318), Trịnh Tấn Phát (24127485).
 
-## Gỡ phụ thuộc DPC
+## Current implementation and evidence
 
-DPC đã được tự cài, giữ BaseClusterer, có test mật độ/parent/tie và không giữ ma trận n×n. Chọn tâm tự động theo giao thức nhóm, không tuyên bố là thao tác tác giả. GDPC/K-Means/FCM/metrics/visualization và loader đều có triển khai. Đọc experimental_protocol.md trước khi đổi ngưỡng hoặc tham số.
+- GDPC, DPC, K-Means, FCM, metrics, shared loaders, and experiment workflows are implemented. DPC no longer throws `NotImplementedError` in the comparison workflows.
+- Experiment 01 selected archive: `results/experiment01_review/task06-kaggle-20261204-final/` — 28 main successes, four Machine blocked, eight supplemental results. Validation is in `validation_handoff.json`.
+- Experiment 02: Colab run `20261206T075218409055`, with 50/50 successful measurements and 10/10 complete aggregates. The earlier local archive remains untouched.
+- Experiment 03: ten configurations in `results/kaggle/downloads/03-v1/results/experiment/`.
+- Experiment 04: four Iris fits in `results/kaggle/downloads/04-v1/results/experiment/`.
+- An's 03/04 metrics, predictions, manifests, figures, sessions, and source/data hashes were checked against the supplemental validation record. Both tracking runs remain offline.
 
-## Tái lập
+## Tracking and notebooks
 
-Dùng `.venv/bin/python -m pytest -q`. Dùng Marimo edit hoặc export html cho notebook 01/02. Đặt WANDB_MODE=offline để lưu tracking cục bộ; GDPC_RESULTS_DIR có thể chuyển output sang thư mục riêng để không ghi đè kết quả chính thức. Không đặt tên smoke cho dữ liệu thực và không trộn smoke vào CSV chính thức.
+The shared Forge W&B project is [`datamining-gdpc/gdpc-reproduction`](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction). Online run links are [01](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/0atxv3g3) and [02](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/sal4eejd). The selected final 01 and 03/04 evidence has offline run IDs; anonymous public visibility was not verified.
 
-## Artifacts
+Colab notebooks 01/02 read saved results by default. A fresh run requires `GDPC_RUN_EXPERIMENT=1`; set `GDPC_RESULTS_DIR` to a new, empty output directory so existing evidence is preserved. `GDPC_REUSE_ARCHIVE` selects another saved archive. W&B can be disabled or set to offline through `WANDB_MODE`.
 
-- results/clustering_performance.csv: 16 success, 16 blocked, đủ 32 tổ hợp dự kiến.
-- results/clustering_comparison.csv: giá trị đo, tham chiếu, sai lệch và tình trạng so sánh.
-- results/runtime_runs.csv: 50 lần đo, không tính warm-up.
-- results/runtime_comparison.csv và figures/runtime_comparison.png: mean/std/count; xem chất lượng đi kèm trong từng run.
-- results/manifests/: dữ liệu, cấu hình, môi trường, warm-up và tracking ID. Các lần chạy mới còn lưu CSV riêng theo run ID trong results/runs/.
-- report/: nguồn IEEE, script sinh bảng, snapshot kết quả và evidence.json khóa run được dùng.
-- Report.pdf: bản thảo đã build và render kiểm tra; chưa phải bản nộp.
+The updated [01](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.ipynb) and [02](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/02_runtime_comparison.ipynb) notebooks run on Google Colab. Colab CLI completed 01/02 read-only Run All; it also ran the full 02 measurement batch. Converting the 03/04 notebooks is part of the follow-up change.
 
-## Các phần cần bổ sung, không được đánh dấu xong
+## Report and remaining limits
 
-1. Người dùng xác nhận chưa có W&B project/entity và nơi xuất bản Molab; chưa có URL công khai đã xác thực. Các run offline không được coi là online.
-2. Chưa có evidence Experiment 03/04 từ An. Cần notebook chạy sạch, dữ liệu/config/seed, CSV/figure và tracking tương ứng. Không tự tạo kết quả bàn giao của An.
-3. Báo cáo hiện là bản thảo 4 trang, chưa đạt 10–15 trang nội dung; cần hoàn thiện thảo luận 03/04 và bố cục cuối, xác nhận đóng góp thực tế.
-4. Dataset Ecoli/Machine/Segment/Pendigits vẫn bị chặn cho tái hiện chính xác; ghi rõ trong báo cáo và trao đổi giảng viên khi cần. Không tự sửa nhãn/thay dataset.
-5. Ở giao thức benchmark cố định, GDPC có một cụm ở 4k/10k nên không kết luận nhanh hơn với chất lượng tương đương mọi kích thước.
+The report source, generator, selected evidence index, and local snapshots are under `report/`, which is intentionally gitignored. The updated source builds locally to an 11-page preview (10 content pages and one references page) at `tmp/report-build/main.pdf`. The repository's root `Report.pdf` was not replaced. The user will upload the source to Overleaf; its exported PDF still needs page-by-page review.
 
-.gitignore có thay đổi sẵn từ người dùng và đang bỏ qua openspec/. Phiên này giữ nguyên thay đổi đó. Không tự commit hoặc xuất bản các artifacts chưa được xác nhận.
+Remaining research limits are the unverified Machine paper labels; documented Ecoli/Pendigits source differences; the single-seed 03/04 studies; W&B anonymous visibility; 03/04 Colab conversion; and final Overleaf PDF review.

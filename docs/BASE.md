@@ -15,7 +15,6 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip install -e . --no-deps
 .\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m marimo edit notebooks/01_clustering_performance.py
 ```
 
 Linux/macOS:
@@ -25,10 +24,9 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m pip install -e . --no-deps
 .venv/bin/python -m pytest -q
-.venv/bin/python -m marimo edit notebooks/01_clustering_performance.py
 ```
 
-Cài editable (`-e .`) để notebook nhận package `src` dù làm việc ở thư mục con. Cấu hình hiện đặt ngoài package; chạy từ bản checkout, không dùng wheel độc lập. `requirements.txt` dùng khoảng phiên bản; trước thực nghiệm chính thức, thống nhất môi trường và lưu `python -m pip freeze` (loại đường dẫn cục bộ/secret nếu có).
+Cài editable (`-e .`) để code nhận package `src` dù làm việc ở thư mục con. Cấu hình hiện đặt ngoài package; chạy từ bản checkout, không dùng wheel độc lập. Mở notebook từ [chỉ mục Colab](../notebooks/README.md). `requirements.txt` dùng khoảng phiên bản cho phát triển local; `requirements-colab.txt` chỉ chứa thư viện runtime notebook.
 
 ## Ranh giới công việc
 

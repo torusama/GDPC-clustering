@@ -1,6 +1,6 @@
 # Cài đặt và chạy
 
-Khuyến nghị Python 3.11 hoặc 3.12. Chạy từ root repository. Dependency Python ở `requirements.txt`; cấu hình dữ liệu và thực nghiệm ở `configs/`. Bản freeze của môi trường đã chạy nằm tại [results/environment-freeze.txt](../results/environment-freeze.txt).
+Cấu hình dữ liệu và thực nghiệm nằm trong `configs/`. Môi trường đã chạy được ghi tại [results/environment-freeze.txt](../results/environment-freeze.txt).
 
 ## Linux/macOS
 
@@ -19,19 +19,11 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip install -e . --no-deps
 .\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m marimo edit notebooks/01_clustering_performance.py
 ```
 
-## Notebook
+## Google Colab
 
-Trong môi trường đã kích hoạt, mở notebook tương ứng rồi chạy Run All:
-
-```bash
-marimo edit notebooks/01_clustering_performance.py
-marimo edit notebooks/02_runtime_comparison.py
-```
-
-Notebook 03/04 đang chờ hoàn thiện. Trạng thái từng thực nghiệm và liên kết xuất bản được quản lý tại [experiments.md](experiments.md).
+Mở notebook 01/02 từ [chỉ mục notebooks](../notebooks/README.md) rồi chọn **Run all**. Mặc định chúng đọc archive đã lưu, không fit lại và không cần W&B credentials. Thực nghiệm 02 mới nhất chạy bằng Colab CLI; archive và môi trường được ghi tại [docs/EXPERIMENT02.md](EXPERIMENT02.md). Notebook 03/04 sẽ được chuyển sang Colab trong change bàn giao tiếp theo.
 
 ## Batch và tracking
 
@@ -46,6 +38,6 @@ results = run_experiment("01", allow_partial=True)
 
 Tracking mặc định disabled, không cần tài khoản. Dùng `mode="offline"` để lưu W&B cục bộ, hoặc `mode="online"` sau khi có tài khoản/project và đăng nhập bằng `wandb login`. Notebook đọc biến môi trường `WANDB_MODE`; `GDPC_RESULTS_DIR` cho phép chuyển đầu ra sang thư mục riêng. Không commit khóa API.
 
-Đầu ra gồm CSV trong `results/`, provenance trong `results/manifests/` và hình trong `figures/`. Dòng bị chặn/lỗi giữ trạng thái và lý do, không có kết quả số giả. Xem [giao thức](experimental_protocol.md), [nguồn dữ liệu](../data/README.md) và [bàn giao](HANDOFF.md) trước khi chạy kết quả chính thức.
+Đầu ra gồm CSV, provenance và hình trong archive được chọn. Dòng bị chặn/lỗi giữ trạng thái và lý do, không có kết quả số giả. Xem [giao thức](experimental_protocol.md), [nguồn dữ liệu](../data/README.md) và [bàn giao](HANDOFF.md) trước khi chạy kết quả chính thức.
 
 Hướng dẫn phát triển và API dùng chung: [BASE.md](BASE.md). Việc chạy mã nguồn Python không yêu cầu cài công cụ build LaTeX; báo cáo được build trên Overleaf.

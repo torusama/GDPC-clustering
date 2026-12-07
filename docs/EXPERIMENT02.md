@@ -1,6 +1,6 @@
 # Experiment 02 — Colab runtime measurement
 
-The selected measurement was run through Google Colab CLI on 6 December 2026. It completed 50 timed fits: five repeats for GDPC and DPC at each of five Two Moons sample sizes. Tracking was disabled. The output is immutable at [the Colab archive](../results/experiment02_colab/20261206T075218409055/).
+The selected measurement was run through Google Colab CLI on 6 December 2026. It completed 50 timed fits: five repeats for GDPC and DPC at each of five Two Moons sample sizes. Tracking was disabled during measurement. The output is immutable at [the Colab archive](../results/experiment02_colab/20261206T075218409055/). Its selected W&B archive-only publication is [run 1m49rggo](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/1m49rggo); publication added the saved tables and figure without refitting.
 
 | Samples | GDPC mean ± SD (s) | GDPC ARI / NMI | GDPC clusters | DPC mean ± SD (s) | DPC ARI / NMI | DPC clusters |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

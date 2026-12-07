@@ -1,43 +1,36 @@
-# Cài đặt và chạy
+# Getting started
 
-Cấu hình dữ liệu và thực nghiệm nằm trong `configs/`. Môi trường đã chạy được ghi tại [results/environment-freeze.txt](../results/environment-freeze.txt).
+The project targets Python 3.9 or newer. Experiment configurations are in `configs/`; saved measurements and manifests are under `results/`.
 
-## Linux/macOS
+## Local Python environment
+
+On macOS or Linux:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pip install -e . --no-deps
-python -m pytest -q
 ```
 
-## Windows PowerShell
+On Windows PowerShell:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip install -e . --no-deps
-.\.venv\Scripts\python.exe -m pytest -q
 ```
 
-## Google Colab
+## Google Colab notebooks
 
-Mở notebook 01/02 từ [chỉ mục notebooks](../notebooks/README.md) rồi chọn **Run all**. Mặc định chúng đọc archive đã lưu, không fit lại và không cần W&B credentials. Thực nghiệm 02 mới nhất chạy bằng Colab CLI; archive và môi trường được ghi tại [docs/EXPERIMENT02.md](EXPERIMENT02.md). Notebook 03/04 sẽ được chuyển sang Colab trong change bàn giao tiếp theo.
+Open a notebook from the [experiment index](../notebooks/README.md) and select **Run all**. The first cell checks out the public project branch and installs `requirements-colab.txt`. By default, each notebook reads its committed result archive and displays its tables, figures, and provenance. This path does not fit models and does not need a W&B API key.
 
-## Batch và tracking
+The teaching assistant approved Google Colab instead of Molab for this group because its new Molab account was waitlisted.
 
-Ví dụ chạy một phần Experiment 01 khi có dataset chưa xác minh:
+## Optional fresh fits
 
-```python
-from src.experiment_workflows import run_experiment
+Experiments 03/04 fit new models only when `GDPC_RUN_PENDING=1` is explicitly set and `GDPC_RESULTS_DIR` points to a path that does not exist. Set `GDPC_REUSE_ARCHIVE` to view another saved archive. The default notebook path and the selected evidence are read-only.
 
-results = run_experiment("01", allow_partial=True)
-# Experiment 02: run_experiment("02")
-```
+Batch workflows use `src.experiment_workflows.run_experiment`. Tracking is disabled by default. The selected W&B archive runs contain saved tables, figures, configuration, and provenance; they were published without refitting. Keep API credentials in a local credential store and out of the repository.
 
-Tracking mặc định disabled, không cần tài khoản. Dùng `mode="offline"` để lưu W&B cục bộ, hoặc `mode="online"` sau khi có tài khoản/project và đăng nhập bằng `wandb login`. Notebook đọc biến môi trường `WANDB_MODE`; `GDPC_RESULTS_DIR` cho phép chuyển đầu ra sang thư mục riêng. Không commit khóa API.
-
-Đầu ra gồm CSV, provenance và hình trong archive được chọn. Dòng bị chặn/lỗi giữ trạng thái và lý do, không có kết quả số giả. Xem [giao thức](experimental_protocol.md), [nguồn dữ liệu](../data/README.md) và [bàn giao](HANDOFF.md) trước khi chạy kết quả chính thức.
-
-Hướng dẫn phát triển và API dùng chung: [BASE.md](BASE.md). Việc chạy mã nguồn Python không yêu cầu cài công cụ build LaTeX; báo cáo được build trên Overleaf.
+For metric definitions, timing scope, and parameter decisions, see the [experimental protocol](experimental_protocol.md). Dataset sources and hashes are summarized in [data/README.md](../data/README.md).

@@ -1,33 +1,29 @@
-# Giao thức thực nghiệm
+# Experimental Protocol
 
-## Phạm vi và bổ sung gỡ phụ thuộc
+This document records the team's implementation choices. They should not be read as details confirmed by the original authors unless explicitly stated.
 
-Theo bảng phân công `paper/TASK.xlsx`, An phụ trách DPC, notebook 01/03/04 và tích hợp; Phát phụ trách dữ liệu, GDPC, K-Means/FCM/đánh giá, notebook 02 và báo cáo. Task 06 có kết quả mới được ghi riêng với các batch cũ. An đã bàn giao và xác minh bằng chứng 03/04; hai archive này không thay thế các notebook source. Xem [EXPERIMENT01.md](EXPERIMENT01.md), [EXPERIMENT03_04.md](EXPERIMENT03_04.md), và [remaining work](REMAINING_WORK.md) để xem giới hạn và bước xuất bản còn thiếu.
+## Data and evaluation
 
-## Dữ liệu và đánh giá
+The loader preserves sample order and identifiers; target labels are not included in `X`. Column-wise min–max scaling and mapping constant columns to zero are team choices. All methods in a comparison receive the same feature matrix. Blocked datasets require an explicit exploratory path and must not be presented as exact reproductions. Machine is not converted from regression to classes, and Letter does not replace Pendigits.
 
-Cập nhật Task 06 theo yêu cầu mở rộng: Ecoli và Pendigits đúng nguồn UCI được chạy với sai khác đã công bố; Segment gộp train/test và bỏ duy nhất cột hằng đã kiểm tra. Bản `segment19` và Letter được chạy riêng dưới `supplemental_datasets`; Letter chỉ kiểm chứng giả thuyết, không thay thế Pendigits. Machine giữ blocked vì chưa có nhãn tám lớp đã xác minh. Xem [điều tra](TASK06_INVESTIGATION.md). Các ghi chú blocked trước đó cho Ecoli/Segment/Pendigits mô tả giai đoạn cũ và đã được quyết định này thay thế.
+The main Experiment 01 archive uses source-verified Ecoli and Pendigits with their documented differences from paper-reported shapes. Segment combines its train and test partitions and removes the verified constant column. `segment19` and Letter are supplemental. Machine remains blocked because the paper's eight-class labels are unavailable. A separate reconstruction uses the eight PRP ranges listed in UCI's `machine.names`; those inferred labels have not been confirmed as the paper's labels. See [Machine reconstruction](MACHINE_RECONSTRUCTION.md) and the [dataset investigation](TASK06_INVESTIGATION.md).
 
-Loader giữ thứ tự, ID và target không nằm trong X. Min–max theo cột, cột hằng thành 0 là lựa chọn nhóm, chưa có bằng chứng đó là preprocessing tác giả. Mọi thuật toán dùng cùng X. Dataset blocked cần opt-in exploratory và không được báo là tái hiện chính xác. Không chia biến hồi quy Machine thành lớp; không thay Pendigits bằng Letter Recognition.
+ACC uses one-to-one Hungarian matching on non-noise clusters, counts every noise point as incorrect, and uses all samples as the denominator. ARI, NMI, and homogeneity use every sample and treat `-1` as a predicted cluster. NMI uses arithmetic averaging. If the paper value is zero, relative error is undefined; report absolute error only.
 
-**Bổ sung điều tra Machine:** nhánh chính không tự chia PRP để lấp ô thiếu. Một nhánh độc lập đã kiểm chứng tám khoảng PRP có sẵn trong `machine.names` UCI, có số mẫu khớp bảng nguồn; không chọn quantile hoặc điều chỉnh ngưỡng theo điểm. Nhãn này được ghi là partition nguồn suy ra, chưa xác nhận là nhãn paper. Kết quả 7d/6d và metric nội tại nằm ngoài bảng chính; xem [MACHINE_RECONSTRUCTION.md](MACHINE_RECONSTRUCTION.md).
+## GDPC implementation
 
-ACC dùng Hungarian một đối một trên cụm không nhiễu, mọi điểm nhiễu tính sai và mẫu số là toàn bộ n. ARI/NMI/Homogeneity dùng mọi mẫu, -1 là nhóm dự đoán riêng. NMI arithmetic. Tham chiếu 0 cho relative error null, vẫn báo absolute error.
+Input order determines the first eligible group and resolves ties. Neighbourhood membership uses distance `< dc`; density is the number of other samples in that neighbourhood. The density threshold is taken from the positive density values in descending order at index `ceil(core_ratio * n) - 1`; the default ratio is 0.7. Core expansion follows Algorithm 2 with distance from a key to any core sample `<= 2dc`, restarting after every addition. Boundary points are not expanded as cores; remaining positive-density boundary groups are assigned to their nearest centre, and remaining singletons are noise. If there is no core group, all samples are noise. These tie and boundary rules are the team's interpretation.
 
-## GDPC
+## DPC baseline
 
-Input order, first eligible group; grouping < dc. Density=size-1; threshold từ mật độ dương giảm dần tại ceil(core_ratio*n)-1. Core >= threshold, mặc định ratio .7. Mở rộng lõi theo Algorithm 2 với key-to-any-core-sample <=2dc, restart sau mỗi lần thêm. Tie dùng thứ tự tạo. Boundary <2dc, không mở rộng lõi; nhóm biên mật độ dương còn lại về tâm gần nhất, singleton còn lại là noise. Không có core thì toàn noise. Những quy tắc hòa và lựa chọn dấu bất đẳng thức này là diễn giải của nhóm.
+DPC density counts other samples within `< dc`. Samples are ordered by descending density, with input index breaking ties. Delta is distance to the nearest sample earlier in that total order; the root receives the maximum pairwise distance. Centres are ranked with the root first and then by descending `rho * delta`, followed by density and input index. Labels propagate through parent links in density order. This deterministic automatic-centre policy is a team baseline and is not claimed to match a particular author implementation. Rowwise distance storage uses O(n) auxiliary memory and O(n²) time.
 
-## DPC bổ sung
+## Parameters and timing
 
-Cutoff density đếm lân cận <dc, loại chính mẫu. Sắp mật độ giảm dần, hòa theo input index. Delta là khoảng cách tới mẫu đứng trước gần nhất; vì vậy mật độ bằng nhau dùng tổng thứ tự đã công bố thay cho điều kiện nghiêm ngặt. Root có delta=max distance. Tâm gồm density root, sau đó gamma=rho*delta giảm dần (hòa mật độ rồi index). Gán nhãn theo parent trong thứ tự density. Đây là chính sách đối chứng tự động của nhóm, không khẳng định chính sách tác giả GDPC. Workspace khoảng cách O(n), thời gian O(n²).
+Experiment 01 uses each dataset's registered GDPC `dc` and `core_ratio=0.7`. DPC uses the same `dc` as the team comparison condition. Baselines receive the known class count; GDPC does not receive `y` or a requested cluster count. K-Means uses k-means++, `n_init=10`, `max_iter=300`, `tol=1e-4`, and Lloyd's algorithm. FCM uses `m=2`, `max_iter=300`, and `tol=1e-5`. The random seed is 42.
 
-## Tham số
+Experiment 02 uses shuffled Two Moons data with `noise=0.05`, seed 42, min–max scaling, `dc=0.1`, and `core_ratio=0.7`; DPC is asked for two centres. These are team choices because Figure 9 does not give the complete parameter set. For each size, all repeats use the same data. Each method gets one warm-up and five timed repeats, with method order rotated. The summary reports the mean and sample standard deviation (`ddof=1`) without the warm-up. The timer covers `fit_predict`, including distances and automatic centre selection, but excludes loading, scaling, metrics, plots, and tracking. Cluster and noise counts plus ACC/ARI/NMI are recorded to expose degenerate partitions.
 
-Experiment 01 dùng dc GDPC từ registry, ratio .7; DPC dùng cùng dc như điều kiện nhóm. Baseline biết trước số lớp; GDPC không nhận y hoặc số cụm. K-Means k-means++, n_init=10, max_iter=300, tol=1e-4, Lloyd. FCM m=2, max_iter=300, tol=1e-5. Seed 42.
+## Evidence and publication
 
-Experiment 02 dùng Two Moons noise=.05, shuffle=true, seed=42, min–max, dc=.1, ratio=.7, DPC hai cụm. Đây là lựa chọn nhóm vì Figure 9 không cung cấp đủ tham số. Mỗi kích thước dùng cùng dữ liệu ở mọi lần; 1 warm-up và 5 repeat, model mới mỗi lần, thứ tự thuật toán luân phiên. Mean và sample std ddof=1, không tính warm-up. Timer chỉ fit_predict, bao gồm khoảng cách và chọn tâm tự động, loại tải/chuẩn hóa/metrics/plot/tracking. Ghi số cụm/nhiễu/ACC/ARI/NMI để nhận biết cấu hình suy biến.
-
-## Bằng chứng và xuất bản
-
-CSV lưu kết quả thật; JSON manifest lưu cấu hình/môi trường/fingerprint và source revision. Dòng bị chặn hoặc lỗi không có runtime giả. Figure 9 mặc định so sánh định tính; không tạo thời gian nguồn từ chiều cao cột như số chính xác. Tracking disabled mặc định, offline được phép không có tài khoản. Colab/W&B cần liên kết thực và kiểm tra truy cập công khai trước khi đánh dấu hoàn thành.
+CSV files hold measured rows; manifests record parameters, environment, dataset fingerprints, source revision, and hashes. Blocked and failed rows do not receive invented runtimes. Figure 9 is compared qualitatively because its bar heights are not precise numeric observations. The W&B project is public and the selected 01–04 archives are published as archive-only runs; publication did not refit models. Colab notebooks display saved evidence by default and require explicit opt-in plus a new output directory for fresh fits.

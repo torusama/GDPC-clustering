@@ -45,7 +45,7 @@ def plot_dpc_decision_graph(result, output=None, annotate=False, color_by_cluste
         annotate: Label sample indices for at most 100 samples.
         color_by_cluster: Color sample markers using the existing labels.
     Returns:
-        Matplotlib figure and axes, suitable for Marimo display. The caller
+        Matplotlib figure and axes, suitable for notebook display. The caller
         closes the figure after use, including when output is supplied.
     """
     if result is None:

@@ -1,19 +1,16 @@
 # Experiment index
 
-Updated 6 December 2026. Run IDs, archives, and current limits are listed below; use the linked CSVs and manifests for exact values.
+The selected archives, not earlier notebook or W&B runs, are the source of report values. Each linked W&B run is a labeled archive-only publication with saved tables, figures, configuration, and provenance. No fitting was performed to publish these archives.
 
-| Experiment | Notebook | Selected evidence | Tracking / publication |
+| Experiment | Colab notebook | Selected archive | W&B run |
 | --- | --- | --- | --- |
-| 01 — Clustering quality / Table 6 | [01 on Colab](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.ipynb) | 28 main successes, four Machine blocked, eight supplemental rows. [Archive and validation](EXPERIMENT01.md). | Historical online W&B run [0atxv3g3](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/0atxv3g3); selected final run is offline. |
-| 02 — Runtime / Figure 9 | [02 on Colab](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/02_runtime_comparison.ipynb) | 50/50 Colab measurements in [the Colab archive](../results/experiment02_colab/20261206T075218409055/). | Historical online W&B run [sal4eejd](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/sal4eejd); selected Colab run has tracking disabled. |
-| 03 — Core-ratio ablation | [03 source](../notebooks/03_ablation_study.py) | Ten validated single-seed configurations. [Results](EXPERIMENT03_04.md). | W&B run `5ub62p5j` is offline; Colab conversion is pending in the follow-up change. |
-| 04 — Iris | [04 source](../notebooks/04_new_dataset.py) | Four validated single-seed fits. [Results](EXPERIMENT03_04.md). | W&B run `zp51lbrv` is offline; Colab conversion is pending in the follow-up change. |
+| 01 — Clustering quality / Table 6 | [Open](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.ipynb) | `results/experiment01_review/task06-kaggle-20261204-final/` | [sp9lco5c](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/sp9lco5c) |
+| 02 — Runtime / Figure 9 | [Open](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/02_runtime_comparison.ipynb) | `results/experiment02_colab/20261206T075218409055/` | [1m49rggo](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/1m49rggo) |
+| 03 — Core-ratio ablation | [Open](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/03_ablation_study.ipynb) | `results/kaggle/downloads/03-v1/results/experiment/` | [na699jsw](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/na699jsw) |
+| 04 — Iris | [Open](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/04_new_dataset.ipynb) | `results/kaggle/downloads/04-v1/results/experiment/` | [yyqpuggw](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/yyqpuggw) |
 
-The shared Forge project is [`datamining-gdpc/gdpc-reproduction`](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction). The online 01/02 runs were read through the authenticated API; anonymous public access returned HTTP 403. The 01/02 Colab notebooks use saved results by default; the CLI ran both read-only and generated the 02 Colab archive. The 03/04 notebooks remain for Colab conversion in the follow-up change.
+The shared W&B destination is [datamining-gdpc/gdpc-reproduction](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction) on Forge. Anonymous GraphQL access listed the project and selected runs.
 
-## Reading the evidence
+Historical online runs `0atxv3g3` and `sal4eejd` remain in the project. They do not represent the final selected 01/02 archives: the older 01 run has a different success/blocked split, and the older 02 run has different timing values. The additional Colab-executed 03/04 runs also remain available; their fit times are from a different execution than the selected Kaggle archives. Use the selected archive runs above when tracing report numbers.
 
-- 01 main results: 28 of 32 configurations completed; Machine remains blocked. Eight supplemental Segment-19 and Letter rows stay separate from the paper matrix.
-- 02 has five measured repeats per algorithm/size. GDPC is faster in the selected archive but returns one cluster at 4k and 10k; read runtime with ARI/NMI and cluster counts.
-- 03/04 use one seed per configuration; they are descriptive results for the selected settings.
-- See the [detailed results and limits](EXPERIMENT_RESULTS.md), [run protocol](experimental_protocol.md), and [remaining integration tasks](REMAINING_WORK.md).
+See the [notebook index](../notebooks/README.md), [detailed results](EXPERIMENT_RESULTS.md), [run protocol](experimental_protocol.md), and [handoff](HANDOFF.md).

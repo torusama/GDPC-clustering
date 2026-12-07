@@ -1,120 +1,51 @@
-# Experiment 01 — Kết quả và bàn giao Task 06
+# Experiment 01 — Clustering quality and Table 6
 
-**Trạng thái 05/12/2026:** 36 lượt thuật toán nhóm thành công, bốn lượt Machine trong bảng chính bị chặn vì chưa xác minh được nhãn paper. Hàm tác giả đã thành công trên bảy dataset; hai lượt Pendigits và Letter trên Kaggle hết giới hạn lần lượt 4 và 8 giờ trong bước clustering. Hết giờ không chứng minh chúng không thể hoàn thành nếu được chạy lâu hơn. Kết quả của nhóm trên hai dataset vẫn có đủ. Xem [báo cáo hiện hành](../results/experiment01_review/task06-kaggle-20261204-final/report.html), [bảng ba nguồn](../results/experiment01_review/task06-kaggle-20261204-final/author_comparison.csv) và [bằng chứng Kaggle](KAGGLE_RUNS.md).
+The selected run is `20261204T085555358899`. It contains 28 successful main comparisons across the paper's eight-dataset matrix, four blocked Machine rows, and eight supplemental Segment-19/Letter comparisons. The main and supplemental branches are kept separate. Saved labels and metrics were revalidated; see [validation_handoff.json](../results/experiment01_review/task06-kaggle-20261204-final/validation_handoff.json).
 
-Đã hoàn thiện phần cài đặt/chạy theo yêu cầu mở rộng Task 06. **36 lượt thành công, 0 lỗi, 4 lượt Machine bị chặn**. Branch `feat/implement-phat-assigned-work` có notebook Colab 01/02 và archive đo Colab mới; các run trước vẫn được giữ nguyên.
+## Evidence and links
 
-Run cuối: **20261204T085555358899**, ngày 04/12/2026, W&B offline **8xdyq1qu**.
+- Selected archive: [results/experiment01_review/task06-kaggle-20261204-final](../results/experiment01_review/task06-kaggle-20261204-final/)
+- Selected public W&B archive run: [sp9lco5c](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/sp9lco5c)
+- [Experiment 01 Colab notebook](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.ipynb)
+- [Main records](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/main_results.csv) · [Supplemental records](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/supplemental_results.csv)
+- [Three-source comparison](../results/experiment01_review/task06-kaggle-20261204-final/author_comparison.csv) · [Dataset audit](../results/experiment01_review/task06-kaggle-20261204-final/dataset_audit.csv)
+- [Selected run manifest](../results/experiment01_review/task06-kaggle-20261204-final/manifest.json) · [Author-code investigation](TASK06_INVESTIGATION.md)
 
-## Mở kết quả
+The W&B run is a labeled archive-only publication of the selected evidence. It contains the main and supplemental result tables, figures, configuration, and provenance. No models were fit during publication. The older online run `0atxv3g3` remains historical; its row batch does not match the selected archive.
 
-- [Báo cáo HTML hiện hành, có timeout Kaggle và phụ lục Machine PRP](../results/experiment01_review/task06-kaggle-20261204-final/report.html)
-- [Machine: nguồn tám khoảng PRP, kết quả hai schema và giới hạn](MACHINE_RECONSTRUCTION.md)
-- [Báo cáo snapshot gốc của 36 lượt nhóm](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/report.html)
-- [Notebook Experiment 01 trên Colab](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.ipynb)
-- [28 lượt chính và 4 lượt bị chặn](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/main_results.csv)
-- [8 lượt bổ sung: Segment19 và Letter](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/supplemental_results.csv)
-- [Bảng điểm paper/chạy lại/sai lệch](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/table6_comparison.csv)
-- [Ba nguồn: paper / chạy code tác giả / code nhóm](../results/experiment01_review/task06-kaggle-20261204-final/author_comparison.csv)
-- [Kiểm tra dữ liệu và provenance](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/dataset_audit.csv)
-- [Phân tích tự sinh từ kết quả đo](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/analysis.md)
-- [Bằng chứng xác minh cuối](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/validation.json)
-- [Điều tra nguồn dữ liệu và mã tác giả](TASK06_INVESTIGATION.md)
+## Dataset identity and status
 
-## Dữ liệu đã xử lý
+| Dataset | Observed or paper shape | Status and note |
+| --- | --- | --- |
+| Zoo | 101 × 16, 7 classes | Shape-matched; four successful methods |
+| New Thyroid | 215 × 5, 3 classes | Shape-matched; four successful methods |
+| Ecoli | 336 × 7, 8 classes | Source representation differs from the paper's eight features; four measurements are reported with this deviation |
+| Machine | Paper reports 209 × 7 and 8 classes | Mapping from UCI fields to the paper's eight labels is unverified; all four main rows are blocked |
+| Hayes–Roth | 132 × 4, 3 classes | Shape-matched; four successful methods |
+| Sobar-72 | 72 × 19, 2 classes | Shape-matched; four successful methods |
+| Segment | 2,310 × 18, 7 classes | Combined train/test data; constant feature excluded for the 18-feature branch |
+| Pendigits | 10,992 × 16, 10 classes | UCI source differs from the paper's stated 20,000 samples and 26 classes |
+| Segment-19 | 2,310 × 19, 7 classes | Supplemental sensitivity branch; retains the constant feature |
+| Letter Recognition | 20,000 × 16, 26 classes | Separate hypothesis check; it is not Pendigits |
 
-| Dataset | Ma trận thực tế | Trạng thái tương thích paper | Kết quả |
-| --- | --- | --- | --- |
-| Zoo | 101×16, 7 lớp | shape_matched | 4 lượt đạt |
-| New Thyroid | 215×5, 3 lớp | shape_matched | 4 lượt đạt |
-| Ecoli | 336×7, 8 lớp | reproduction_with_deviation | 4 lượt đạt; bỏ Sequence Name, không thêm chiều giả |
-| Machine | Chưa có nhãn 8 lớp đã xác minh | blocked | 4 lượt giữ trống điểm/runtime |
-| Hayes-Roth | 132×4, 3 lớp | shape_matched | 4 lượt đạt |
-| Sobar-72 | 72×19, 2 lớp | shape_matched | 4 lượt đạt |
-| Segment | 2310×18, 7 lớp | shape_matched | 4 lượt đạt; train+test, bỏ đúng cột hằng |
-| Pendigits | 10992×16, 10 lớp | reproduction_with_deviation | 4 lượt đạt; đầy đủ train+test |
-| Segment19 | 2310×19, 7 lớp | khảo sát độ nhạy | 4 lượt đạt; nhãn giống hoàn toàn Segment18 ở cả bốn thuật toán |
-| Letter Recognition | 20000×16, 26 lớp | hypothesis_validation | 4 lượt đạt; danh tính riêng, không đổi tên thành Pendigits |
+The word `verified` means that the source was checked; it does not establish that the authors used the same preprocessing. A matching shape is not proof of identical data. The repository preserves duplicates, source order, identifiers, target separation, partition choices, source-file hashes, and dataset fingerprints in the manifests.
 
-`verified` xác nhận nguồn, không xác nhận đã phục hồi đúng preprocessing của tác giả. `shape_matched` chỉ có nghĩa kích thước khớp Bảng 5. Mọi phép đối chiếu với Bảng 6 đều ghi giới hạn, không gọi là tái hiện chính xác toàn bộ điều kiện tác giả.
+## Results and interpretation
 
-UCI Segment: 210 train + 2100 test, header/schema đúng, region-pixel-count chỉ có giá trị 9, min=max=9, variance=0. Cả hai phiên bản giữ 224 hàng trùng đặc trưng. Letter giữ 1332 hàng trùng đặc trưng; không loại hàng để cải thiện điểm. Không thay ID/target thành feature. Nguồn, SHA-256 từng file, partition, thứ tự, cột giữ/bỏ, chuẩn hóa và fingerprint nằm trong manifest.
+The GDPC scores for the principal data deviations include:
 
-Machine chưa có nhãn tám lớp đã xác nhận đúng như paper. Nhóm đã kiểm chứng riêng tám khoảng PRP có sẵn trong metadata UCI với hai schema 6d/7d. Đây là giả thuyết được đánh dấu rõ và không thay ô bị chặn trong bảng chính; xem [phân tích Machine](MACHINE_RECONSTRUCTION.md).
+| Dataset | ARI, team / paper | NMI, team / paper | Homogeneity, team / paper |
+| --- | ---: | ---: | ---: |
+| Ecoli, 7 features | 0.582 / 0.632 | 0.548 / 0.606 | 0.534 / 0.539 |
+| Segment, 18 features | 0.420 / 0.430 | 0.617 / 0.580 | 0.792 / 0.757 |
+| Pendigits, UCI source | 0.425 / 0.504 | 0.666 / 0.602 | 0.719 / 0.695 |
 
-## Kết quả GDPC mới so với paper
+Paper values are shown as references, not substituted for team measurements. The Letter comparison against the paper's Pendigits row is only a separate hypothesis check. It does not establish that the paper mislabeled Pendigits. The report preserves missing and ambiguous reference values as unavailable rather than guessing them.
 
-| Dataset | ARI nhóm | ARI paper | NMI nhóm | NMI paper | Homogeneity nhóm | Homogeneity paper |
-| --- | --- | --- | --- | --- | --- | --- |
-| Ecoli 7 chiều | .581707 | .63227 | .548130 | .60598 | .534293 | .53881 |
-| Segment 18 chiều | .419802 | .43038 | .617191 | .58043 | .792162 | .75747 |
-| Pendigits UCI | .425003 | .50352 | .665643 | .60201 | .719019 | .69527 |
-| Letter (giả thuyết) | .000924 | .50352* | .089808 | .60201* | .051324 | .69527* |
+GDPC returns noise on several datasets; noise is retained in external metrics and counted as incorrect in Hungarian-matched ACC. Read cluster/noise counts alongside the quality scores. A high homogeneity score can coexist with over-segmentation.
 
-Dấu * là tham chiếu hàng **Pendigits** trong paper, không phải kết quả paper cho Letter. Kết quả Letter không củng cố giả thuyết nhầm tên; cũng không đủ để bác bỏ tuyệt đối vì chưa phục hồi toàn bộ điều kiện tác giả. Không chọn dataset hoặc preprocessing theo mức gần metric.
+## Author-code comparison and limits
 
-Số cụm/nhiễu GDPC: Ecoli 4/81, Segment 96/301, Pendigits 126/3180, Letter 64/441. Đọc số cụm và nhiễu cùng ACC/ARI/NMI/Homogeneity; không ép GDPC về số lớp. Homogeneity cao có thể đi kèm phân mảnh cụm.
+The original author functions were pinned and called through an I/O adapter; the clustering algorithm was not modified. Seven author-code comparisons completed. Pendigits and Letter timed out within the allocated Kaggle budgets; this does not show that a longer run would fail. Machine remains blocked because its paper label mapping has not been verified. The three evidence sources—paper, author code, and team implementation—are linked only where dataset identity and fingerprints support the comparison.
 
-ACC Hungarian là chỉ số bổ sung, paper không có tham chiếu ACC. Sai lệch tương đối dùng trị tuyệt đối mẫu số; paper bằng 0 để trống tỷ lệ và giữ sai lệch tuyệt đối. NMI Ecoli/FCM in `054486` vẫn giữ giá trị nguồn mơ hồ, không đoán dấu thập phân. FCM của nhóm cho NMI .544867, nhưng sự gần nhau này không đủ để tự sửa số paper.
-
-## Đối chiếu code tác giả
-
-Mã gốc ở commit `28b118fdb85e9f72782cf83669fba4602bfd5020` được tải nguyên bytes, pin SHA-256. [Adapter](../benchmarks/author_reference.py) chỉ bỏ giao diện nhập file tương tác, truyền X đã xác minh vào các hàm gốc, không sửa thuật toán. Chạy trong `tmp/task06-author-env` với perpy 0.1.14. Đây là **hàm gốc + adapter I/O**, không phải end-to-end main nguyên trạng hoặc môi trường năm 2022 được phục hồi hoàn toàn.
-
-- Bảy lượt thành công: Zoo, Thyroid, Ecoli, Hayes-Roth, Sobar-72, Segment và Segment19. Lưu đầy đủ nhãn, metric, nguồn code và môi trường.
-- Pendigits và Letter đã chạy lại riêng trên Kaggle nhưng hết budget 4 và 8 giờ; không có metric tác giả dở dang. Lượt timeout 90 giây cũ chỉ là lịch sử.
-- Machine blocked vì nhãn chưa xác minh.
-- Kiểm tra độc lập ARI/NMI/Homogeneity từ nhãn gốc khớp metric perpy. ACC so sánh dùng Hungarian chung; ACC perpy trực tiếp không tương đương.
-- perpy 0.1.14 và 0.2.7 đều mặc định Min–Max; probe thực tế có cột hằng cho kết quả giống chuẩn hóa nhóm. Không còn chỉ suy đoán Min–Max hoàn toàn không có căn cứ từ code.
-- Code gốc có thứ tự hòa, duyệt lõi, điều kiện gán biên, alias list và fallback khác nhóm. Có mẫu giữ sentinel dương và bị tính như cụm phụ; nhãn gốc được giữ nguyên. Chi tiết và số mẫu ở [điều tra](TASK06_INVESTIGATION.md).
-
-Bằng chứng gốc lưu tại `results/author_reference/task06-20261204/`, bảng ba nguồn chỉ ghép khi fingerprint khớp.
-
-## Hiệu năng và tính tương đương
-
-DPC giữ mode rowwise chính xác; không cấp phát ma trận n². Ma trận đầy đủ riêng cho Pendigits ~0,90 GiB, Letter ~2,98 GiB. Máy 7,34 GiB tổng RAM, lúc kiểm tra còn ~0,7–0,9 GiB trống. Không lấy mẫu con và không báo peak memory chưa đo.
-
-Lượt đầu implementation GDPC cũ đang xử lý Letter sau 852,91 giây đã được dừng để áp dụng batching khoảng cách tương đương. 32 file dự đoán dở dang, lý do dừng và run offline cũ được giữ nguyên. Cải tiến chỉ tính một hàng khoảng cách tới các mẫu lõi đã gán rồi chọn nhãn cụm nhỏ nhất đủ điều kiện, thay vòng lặp gọi cdist cho từng cụm. Vẫn chọn nhóm còn lại đầu tiên đủ điều kiện, restart khi gộp, dùng <=2dc cho lõi, <2dc cho biên. Không thêm lan truyền biên hoặc đổi công thức.
-
-Đã so với bản GDPC trước tối ưu trên **54 trường hợp nhỏ và tám bộ đầy đủ**: nhãn, tâm và metadata giống hệt. Bằng chứng hash hai bản và kết quả ở `gdpc_optimization_validation.json`; tests thêm bảo vệ chọn cụm đầu tiên và dấu biên. Lượt cuối ghi runtime thật: GDPC Pendigits 13,274 giây, GDPC Letter 83,147 giây; DPC Pendigits 1,666 giây và Letter 5,693 giây. Đây là thông tin của lần chạy chất lượng trên máy hiện tại, không thay benchmark năm repeats hoặc runtime máy tác giả.
-
-## Google Colab
-
-Open the [Experiment 01 notebook in Colab](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.ipynb) and choose **Run all**. The default path reads the selected archive without refitting or W&B login. Colab CLI ran the notebook's full read-only path successfully; saved results are under `results/experiment01_review/task06-kaggle-20261204-final/`.
-
-To collect a new batch, explicitly set `GDPC_RUN_EXPERIMENT=1` and provide a new `GDPC_RESULTS_DIR`. Keep `WANDB_MODE=disabled` for a credential-free run. The existing result archive remains immutable.
-
-## Xác minh và phần chưa hoàn tất
-
-### W&B and Colab status — updated 6 December 2026
-
-The shared Forge project is [`datamining-gdpc/gdpc-reproduction`](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction). The historical online Experiment 01 run is [0atxv3g3](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/0atxv3g3); the selected final archive is offline run `8xdyq1qu`. The 03/04 runs are also offline. Online access was verified through the authenticated API; direct anonymous access returned HTTP 403. Keep `.env` local and do not add its API key to GitHub secrets unless a workflow needs it.
-
-The public [01](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.ipynb) and [02](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/02_runtime_comparison.ipynb) Colab notebooks were run through Colab CLI. The selected Experiment 02 measurement is recorded separately at `results/experiment02_colab/20261206T075218409055/`. The user will upload the report source to Overleaf. See [current experiment status](experiments.md).
-
-- Bộ test và session Run All được kiểm tra lại cho phiên bản hiện tại; kết quả kiểm tra mới nhất xem [bằng chứng bàn giao](../results/experiment01_review/task06-kaggle-20261204-final/validation_handoff.json).
-- Tính lại bốn metric từ đủ **36 file nhãn**: khớp CSV trong 1e-12; fingerprints và source hashes khớp.
-- Colab notebook 01 displays the selected archive; the Experiment 02 notebook displays the new Colab archive by default.
-- Báo cáo HTML và hai hình đã mở/render và kiểm tra trực tiếp. Ảnh/biểu đồ do nhóm sinh từ số đo thật; không sao chép paper.
-- Notebook 02 now reads the immutable runtime archive by default; it does not refit or overwrite evidence unless a fresh output directory is explicitly supplied.
-- The Colab notebooks clone the public branch and install only the experiment runtime dependencies.
-- W&B anonymous visibility and the final Overleaf PDF remain open external checks.
-
-Đã có code, dữ liệu đủ điều kiện, bảng ba nguồn, nhãn, hình, tracking và provenance. Machine chưa xác nhận nhãn paper; code tác giả trên Pendigits/Letter hết budget Kaggle. Không coi các kiểm tra public-access còn thiếu là hoàn tất.
-
-## File thay đổi trong lượt mở rộng này
-
-| File | Thay đổi |
-| --- | --- |
-| `src/data.py` | Cache từng partition, schema/count, gộp train/test, Letter target đầu, Ecoli ID, cột hằng, provenance và trạng thái |
-| `configs/datasets.json`, `configs/experiments.json` | Shape thực tế, sai khác, hai nhánh bổ sung và đường dẫn đối chiếu code tác giả |
-| `src/gdpc.py` | Batching khoảng cách tương đương đã kiểm tra, không thay quy tắc cụm/biên |
-| `src/experiment_workflows.py`, `src/performance.py` | Scope chính/bổ sung, tham chiếu chéo có danh tính, ba nguồn, RAM và log fit |
-| `notebooks/01_clustering_performance.py` | Điều tra dữ liệu, preprocessing, ba nguồn, nhánh giả thuyết, giới hạn và outputs đã chạy |
-| `benchmarks/author_reference.py` | Adapter I/O cho hàm tác giả nguyên bản, interpreter riêng |
-| `benchmarks/export_performance_report.py` | HTML độc lập từ artifacts đã đo, không fit lại |
-| `tests/test_data_partitions.py`, `tests/test_performance.py`, `tests/test_gdpc_batching.py`, `tests/test_base.py` | Gộp/schema/count/cache/ID/nhãn, trạng thái, fingerprint code gốc, nhãn giả thuyết và quy tắc batching |
-| `.gitignore`, `.env.example` | Ngoại lệ đúng session notebook 01; cấu hình sync project chung |
-| `notebooks/01_clustering_performance.ipynb` | Notebook Colab đọc archive đã lưu theo mặc định |
-| `README.md`, `data/README.md`, `docs/README.md`, `docs/experiments.md`, `docs/EXPERIMENT_RESULTS.md`, `docs/experimental_protocol.md`, `docs/EXPERIMENT01.md`, `docs/TASK06_INVESTIGATION.md` | Trạng thái mới, bằng chứng, đường dẫn và giới hạn, giữ snapshot cũ rõ ràng |
-| `results/author_reference/`, `results/experiment01_extension/` | Nhãn/kết quả/bằng chứng mới, run dở dang được lưu riêng, không xóa hoặc ghi đè các run cũ |
+The local implementation uses deterministic, documented interpretations where the paper is underspecified. These results support a partial reproduction, not an exact recovery of every author condition. See the [full experiment results](EXPERIMENT_RESULTS.md), [Machine reconstruction](MACHINE_RECONSTRUCTION.md), and [Task 06 investigation](TASK06_INVESTIGATION.md).

@@ -1,26 +1,23 @@
-# Phát work handoff
+# Phát Work Handoff
 
-Members: Võ Tấn An (24127318), Trịnh Tấn Phát (24127485).
+Members: Võ Tấn An (24127318) and Trịnh Tấn Phát (24127485).
 
-## Current implementation and evidence
+## Selected evidence
 
-- GDPC, DPC, K-Means, FCM, metrics, shared loaders, and experiment workflows are implemented. DPC no longer throws `NotImplementedError` in the comparison workflows.
-- Experiment 01 selected archive: `results/experiment01_review/task06-kaggle-20261204-final/` — 28 main successes, four Machine blocked, eight supplemental results. Validation is in `validation_handoff.json`.
-- Experiment 02: Colab run `20261206T075218409055`, with 50/50 successful measurements and 10/10 complete aggregates. The earlier local archive remains untouched.
-- Experiment 03: ten configurations in `results/kaggle/downloads/03-v1/results/experiment/`.
-- Experiment 04: four Iris fits in `results/kaggle/downloads/04-v1/results/experiment/`.
-- An's 03/04 metrics, predictions, manifests, figures, sessions, and source/data hashes were checked against the supplemental validation record. Both tracking runs remain offline.
+- Experiment 01: `results/experiment01_review/task06-kaggle-20261204-final/` — 28 successful main records, four blocked Machine records, and eight supplemental records. The validation summary is `validation_handoff.json`.
+- Experiment 02: Colab run `20261206T075218409055` — 50/50 timing observations and 10/10 complete aggregates.
+- Experiment 03: ten saved core-ratio configurations in `results/kaggle/downloads/03-v1/results/experiment/`.
+- Experiment 04: four saved Iris fits in `results/kaggle/downloads/04-v1/results/experiment/`.
+- An's 03/04 metrics, predictions, manifests, figures, sessions, and source/data hashes were reconciled with the supplemental validation record. The published W&B runs below contain these selected archives; no models were refit to publish them.
 
-## Tracking and notebooks
+## Publication
 
-The shared Forge W&B project is [`datamining-gdpc/gdpc-reproduction`](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction). Online run links are [01](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/0atxv3g3) and [02](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/sal4eejd). The selected final 01 and 03/04 evidence has offline run IDs; anonymous public visibility was not verified.
+The public Forge project is [`datamining-gdpc/gdpc-reproduction`](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction). Selected archive-only runs: [01](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/sp9lco5c), [02](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/1m49rggo), [03](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/na699jsw), and [04](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/yyqpuggw). Anonymous project and run listing was verified.
 
-Colab notebooks 01/02 read saved results by default. A fresh run requires `GDPC_RUN_EXPERIMENT=1`; set `GDPC_RESULTS_DIR` to a new, empty output directory so existing evidence is preserved. `GDPC_REUSE_ARCHIVE` selects another saved archive. W&B can be disabled or set to offline through `WANDB_MODE`.
-
-The updated [01](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.ipynb) and [02](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/02_runtime_comparison.ipynb) notebooks run on Google Colab. Colab CLI completed 01/02 read-only Run All; it also ran the full 02 measurement batch. Converting the 03/04 notebooks is part of the follow-up change.
+All four experiment notebooks are native Colab notebooks; see the [notebook index](../notebooks/README.md). Experiments 03/04 read their selected archives by default and validate the recorded outputs. Their Colab CLI read-only execution remains to be completed after the public branch is available.
 
 ## Report and remaining limits
 
-The report source, generator, selected evidence index, and local snapshots are under `report/`, which is intentionally gitignored. The updated source builds locally to an 11-page preview (10 content pages and one references page) at `tmp/report-build/main.pdf`. The repository's root `Report.pdf` was not replaced. The user will upload the source to Overleaf; its exported PDF still needs page-by-page review.
+The LaTeX source, evidence index, generated tables, and local build outputs are under the ignored `report/` and `tmp/report-build/` directories. The root `Report.pdf` is preserved as-is. Phát will upload the source to Overleaf; review the exported PDF after it is available. The 11-page local preview contains ten content pages and one references page.
 
-Remaining research limits are the unverified Machine paper labels; documented Ecoli/Pendigits source differences; the single-seed 03/04 studies; W&B anonymous visibility; 03/04 Colab conversion; and final Overleaf PDF review.
+Known reproduction limits remain: Machine's original class labels are unverified; Ecoli and Pendigits source shapes differ from the paper; author-code Pendigits/Letter runs reached their recorded time budgets; and 03/04 each use a single seed.

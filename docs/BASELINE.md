@@ -1,10 +1,7 @@
-# Baseline trước triển khai
+# Historical Implementation Baseline
 
-Ngày kiểm tra: 30/11/2026.
+This note records the initial smoke check from 30 November 2026, not the current project status. It used CPython 3.12.16 and reported 11 passing checks in `tests/test_base.py`.
 
-- Môi trường: `.venv`, CPython 3.12.16.
-- Cài đặt: `uv pip install --python .venv/bin/python -r requirements.txt -e .`.
-- Kiểm tra: `.venv/bin/python -m pytest tests/test_base.py -q`.
-- Kết quả: **11 passed**, 1.29 giây. Đây chỉ là smoke test BASE.
-- Kiểm tra phụ thuộc DPC trên hai mẫu: `NotImplementedError: TASK 04: implement DPC.fit.`
-- DPC thuộc An theo phân công; chưa thể chạy đầy đủ các thực nghiệm so sánh.
+At that point, DPC still raised `NotImplementedError` and could not be used in comparisons. The dependency was resolved: `src/dpc.py` now implements the baseline used by the experiment workflows. DPC no longer raises that placeholder error during the comparison workflow, and selected 01/02 evidence includes DPC rows. See the [DPC implementation note](DPC.md), [Experiment 01](EXPERIMENT01.md), and [Experiment 02](EXPERIMENT02.md).
+
+The historical smoke result is not a current full-suite test claim. No test suite was run as part of the current report and Colab update.

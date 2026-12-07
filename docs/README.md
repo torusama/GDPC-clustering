@@ -16,7 +16,7 @@
 | [Machine reconstruction](MACHINE_RECONSTRUCTION.md) | UCI PRP ranges, candidate schemas, and label uncertainty |
 | [Task 06 investigation](TASK06_INVESTIGATION.md) | Dataset sources, author code, timeout analysis, and reproduction limits |
 | [Task 06 timeout review](TASK06_TIMEOUT_REVIEW.md) | Per-dataset runtime budgets and evidence versus hypotheses |
-| [DPC implementation](DPC.md) | Formulation, deterministic tie rules, and validation examples |
+| [DPC implementation](DPC.md) | Formulation, deterministic tie rules, validation behavior, and limits |
 | [Task 04 review](TASK04_REPORT.md) | DPC implementation review, evidence, and known boundaries |
 | [Experimental protocol](experimental_protocol.md) | Parameters, metric definitions, timing scope, and comparison limits |
 | [References](references.md) | Research papers and software references |
@@ -24,4 +24,4 @@
 
 Dataset sources, processing rules, and checksums are documented in [data/README.md](../data/README.md). The original paper is [paper/paper.pdf](../paper/paper.pdf). The repository-root [Report.pdf](../Report.pdf) is preserved as the current working copy; review the final Overleaf export after Phát uploads the updated source. The ignored `report/` directory contains local LaTeX source and generated evidence tables.
 
-The teaching assistant approved Google Colab as the Molab alternative for this group because the new Molab account was waitlisted. The report and project-authored documentation use English consistently.
+The teaching assistant approved Google Colab as the Molab alternative for this group because the new Molab account was waitlisted. The submitted report and maintained, submission-facing project documentation use English. Historical Marimo `.py` sources remain in the repository because the Kaggle job builders use them and their source hashes are part of archived run provenance; the current public Colab notebooks are indexed in the [notebook guide](../notebooks/README.md).

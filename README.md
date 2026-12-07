@@ -29,4 +29,4 @@ For local installation and run instructions, see the [getting-started guide](doc
 - Dataset sources, versions, and checksums: [data/README.md](data/README.md)
 - Experiment protocols, results, and limitations: [docs/README.md](docs/README.md)
 
-**Platform note:** the assignment specifies Molab, but the teaching assistant approved Google Colab for this group because its new Molab account was waitlisted. The assignment allows the report in Vietnamese or English; this project and its report use English consistently.
+**Platform and language:** the teaching assistant approved Google Colab instead of Molab because the group's new Molab account was waitlisted. The assignment allows Vietnamese or English; the submitted report and maintained, submission-facing project materials use English. Historical Marimo sources remain for Kaggle run provenance.

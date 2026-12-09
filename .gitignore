@@ -36,7 +36,7 @@ openspec/
 .codex/
 misc/
 # Local LaTeX sources and upload archive
-/report/
+!report/
 /report-source.zip
 
 # Temporary files and tool caches

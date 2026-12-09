@@ -1,0 +1,494 @@
+{
+  "status": "report_source_ready_final_pdf_pending",
+  "generated_at_utc": "2026-12-07T17:05:58.737156+00:00",
+  "members": [
+    {
+      "name": "Võ Tấn An",
+      "student_id": "24127318"
+    },
+    {
+      "name": "Trịnh Tấn Phát",
+      "student_id": "24127485"
+    }
+  ],
+  "selected_experiments": {
+    "01": {
+      "run_id": "20261204T085555358899",
+      "tracking_mode": "archive_only_no_refit",
+      "original_tracking_run_id": "8xdyq1qu",
+      "historical_online_project_run": "0atxv3g3",
+      "wandb_run_id": "sp9lco5c",
+      "wandb_url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/sp9lco5c",
+      "anonymous_access": "verified",
+      "archive_status": "complete",
+      "configuration": {
+        "title": "Clustering performance",
+        "task": "06",
+        "reference": "Table 6",
+        "datasets": [
+          "zoo",
+          "thyroid",
+          "ecoli",
+          "machine",
+          "hayes_roth",
+          "sobar_72",
+          "segment",
+          "pendigits"
+        ],
+        "algorithms": [
+          "gdpc",
+          "dpc",
+          "kmeans",
+          "fcm"
+        ],
+        "metrics": [
+          "ari",
+          "nmi",
+          "homogeneity",
+          "acc"
+        ],
+        "preprocessing": "minmax",
+        "random_state": 42,
+        "parameter_source": "team protocol; paper GDPC dc for experiment 01",
+        "baselines": {
+          "kmeans": {
+            "n_init": 10,
+            "max_iter": 300,
+            "tol": 0.0001
+          },
+          "fcm": {
+            "m": 2.0,
+            "max_iter": 300,
+            "tol": 1e-05
+          },
+          "dpc": {
+            "dc_policy": "same_as_gdpc",
+            "center_policy": "density_root_then_gamma_descending"
+          }
+        },
+        "supplemental_datasets": [
+          "segment19",
+          "letter"
+        ]
+      },
+      "environment": {
+        "python": "3.11.9",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "processor": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+        "packages": {
+          "numpy": "2.2.1",
+          "scipy": "1.17.1",
+          "scikit-learn": "1.8.0",
+          "matplotlib": "3.10.8",
+          "pandas": "2.3.3",
+          "marimo": "0.26.1",
+          "wandb": "0.31.3"
+        },
+        "cpu_count": 12,
+        "ram_bytes": 7879598080
+      },
+      "source_sha256": {
+        "src/gdpc.py": "916f98057fdbec52ff81a81564e56afdef87383aec839aa498da6001b1beb323",
+        "src/dpc.py": "96638363fd1d46f09fe5d1d13a77e31a620bf79cdd255a3a5a931cb3a7cec721",
+        "src/kmeans.py": "68931dd250ae5bcf3f40b8097ed8471e3e1af8638a96d3538a96a0314403c366",
+        "src/fcm.py": "809c79224161c083afa6103d2508ed350a8a235084256ae7bd95b1aee5cf7183",
+        "src/data.py": "53925caab97b50735d8444a68877cfecb91ca7ee89c8ba182c962a6372cf88cb",
+        "src/metrics.py": "62859833708e9427d42fd29152dd6c53b29216cefd5252ac1afddacb7848b560",
+        "src/experiments.py": "8588acdae2bbb47ea9590ce3ce963ef651927857a86cd64f3aeead713ada3129",
+        "src/experiment_workflows.py": "262e660ab89e32ff476adf006a8c51bde4d80fd00b2189598f092bf58aa194f1",
+        "src/performance.py": "a25a3c81be4b4f303d1a4297df655033d6ce0723360eddac9ed2beb722f8aebe",
+        "configs/datasets.json": "35c5a68b7ea076e80f7bbb54019e3b95b54bbcf75210bbc04937deb182fd2136",
+        "configs/experiments.json": "a5aa2592801f18bb326bd8b3036037118ad47e10663fd9283723da6b524a42eb",
+        "configs/paper_references.json": "91a220287de1a815ad875a0472c0cffc57590a4d2d2918dcf9090417e7e5ddcf",
+        "notebooks/01_clustering_performance.py": "1a6660e2c4f792ef74422dca4117f24103e02b988abc5afabb3a0729ec1f1c79"
+      },
+      "dataset_fingerprints": {
+        "zoo": "30c50e88a616c2c9fcd70fab9cfd147fb84c92cccf795c946b2cf96ce17348b4",
+        "thyroid": "c8e24c2024466251cee9626769bd3ca9b8ec6e399be22422faa7513d5ce89657",
+        "ecoli": "7aa00d48296c74fe10dfb24f636c9988c4db2e45be49b58ad44214e5e75060b7",
+        "hayes_roth": "702eca83882269d335434ded12ff2838c1cb7a18accb0a44d0ad12a9472dae8f",
+        "sobar_72": "16154da0d2e434b3146aaec8a305e081218c618f562be3c967cba5f6b55f39bc",
+        "segment": "c54266f675f7baabaf832e8a2e2e06dd93fc4a4210243012e40fa7548bb7d25d",
+        "pendigits": "68096bfa8a1cdaddecfda6ee028f2a1ee09adbda015bee33fb2bc6ab6598e16f",
+        "segment19": "6d666c53ec3142e6e621b008763a55d43314444667310db2398541813c6f709c",
+        "letter": "04ab3aae7ec81adf00f46231d95192c08dfa54246a9021d5eb0278ba8fff5e17"
+      },
+      "main_success": 28,
+      "main_blocked": 4,
+      "supplemental_success": 8,
+      "archive": "results/experiment01_review/task06-kaggle-20261204-final",
+      "validation": "results/experiment01_review/task06-kaggle-20261204-final/validation_handoff.json"
+    },
+    "02": {
+      "run_id": "20261206T075218409055",
+      "tracking_mode": "archive_only_no_refit",
+      "original_tracking_mode": "disabled",
+      "runtime": "Google Colab CPU / Standard",
+      "cli_version": "0.8.1",
+      "source_commit": "3444812ea7e487d319cd560dc858fa6ef9a0833c",
+      "successful_measurements": 50,
+      "archive": "results/experiment02_colab/20261206T075218409055",
+      "historical_online_project_run": "sal4eejd",
+      "wandb_run_id": "1m49rggo",
+      "wandb_url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/1m49rggo",
+      "anonymous_access": "verified",
+      "archive_status": "complete",
+      "configuration": {
+        "title": "Runtime comparison",
+        "task": "07",
+        "reference": "Figure 9",
+        "datasets": [
+          "two_moons"
+        ],
+        "sample_sizes": [
+          2000,
+          4000,
+          6000,
+          8000,
+          10000
+        ],
+        "algorithms": [
+          "gdpc",
+          "dpc"
+        ],
+        "repeats": 5,
+        "noise": 0.05,
+        "dc": 0.1,
+        "metrics": [
+          "runtime_seconds",
+          "acc",
+          "ari",
+          "nmi"
+        ],
+        "preprocessing": "minmax",
+        "random_state": 42,
+        "parameter_source": "team protocol; paper GDPC dc for experiment 01",
+        "shuffle": true,
+        "warmup": 1
+      },
+      "environment": {
+        "python": "3.13.18",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "processor": "x86_64",
+        "packages": {
+          "numpy": "2.4.6",
+          "scipy": "1.16.3",
+          "scikit-learn": "1.6.1",
+          "matplotlib": "3.10.0",
+          "pandas": "2.2.3",
+          "marimo": null,
+          "wandb": "0.28.1"
+        },
+        "cpu_count": 2,
+        "ram_bytes": 13605818368,
+        "threadpools": [
+          {
+            "user_api": "blas",
+            "internal_api": "openblas",
+            "num_threads": 2,
+            "prefix": "libscipy_openblas",
+            "filepath": "/usr/local/lib/python3.13/dist-packages/scipy.libs/libscipy_openblas-b75cc656.so",
+            "version": "0.3.29.dev",
+            "threading_layer": "pthreads",
+            "architecture": "Haswell"
+          },
+          {
+            "user_api": "openmp",
+            "internal_api": "openmp",
+            "num_threads": 2,
+            "prefix": "libgomp",
+            "filepath": "/usr/local/lib/python3.13/dist-packages/scikit_learn.libs/libgomp-a34b3233.so.1.0.0",
+            "version": null
+          },
+          {
+            "user_api": "blas",
+            "internal_api": "openblas",
+            "num_threads": 2,
+            "prefix": "libscipy_openblas",
+            "filepath": "/usr/local/lib/python3.13/dist-packages/numpy.libs/libscipy_openblas64_-32a4b2a6.so",
+            "version": "0.3.31.188.0",
+            "threading_layer": "pthreads",
+            "architecture": "Haswell"
+          }
+        ]
+      },
+      "source_sha256": {},
+      "dataset_fingerprints": {
+        "2000": "66de87001a57ac9289a1a022ec36e0de1d42b4f76ae665996c7ac5df18e7861f",
+        "4000": "ef3ef4ea3ca62d0d4b956fb3d22a55d45626e0185e0690de51a66e5dc64f4118",
+        "6000": "ce33468e010bd51bb05c93b74b5a5c51e99348b35744a3b903711faa5b3df1cc",
+        "8000": "1945c345bc97ac33e9b70c29a4eb09112e3515f9f52605cf441b17df5cbe8a67",
+        "10000": "6e1ce5ac5253203b5d2cc623f6668d86578164e3e8d692a14e89bf62822b6819"
+      }
+    },
+    "03": {
+      "tracking_mode": "archive_only_no_refit",
+      "original_tracking_run_id": "5ub62p5j",
+      "wandb_run_id": "na699jsw",
+      "wandb_url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/na699jsw",
+      "anonymous_access": "verified",
+      "successful_configurations": 10,
+      "seed": 42,
+      "archive": "results/kaggle/downloads/03-v1/results/experiment",
+      "archive_status": "complete",
+      "configuration": {
+        "title": "Core ratio sensitivity",
+        "task": "08",
+        "datasets": [
+          "zoo",
+          "two_moons"
+        ],
+        "algorithms": [
+          "gdpc"
+        ],
+        "core_ratios": [
+          0.3,
+          0.5,
+          0.7,
+          0.9,
+          1.0
+        ],
+        "reference_ratio": 0.7,
+        "two_moons_n_samples": 2000,
+        "two_moons_noise": 0.05,
+        "two_moons_dc": 0.1,
+        "metrics": [
+          "acc",
+          "ari",
+          "nmi",
+          "homogeneity",
+          "runtime_seconds",
+          "n_clusters",
+          "n_core_groups",
+          "n_boundary_groups",
+          "n_noise"
+        ],
+        "preprocessing": "minmax",
+        "random_state": 42,
+        "parameter_source": "team protocol; Two Moons fixed to experiment 02 settings"
+      },
+      "environment": {
+        "python": "3.13.18",
+        "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+        "processor": "x86_64",
+        "packages": {
+          "numpy": "2.2.1",
+          "scipy": "1.17.1",
+          "scikit-learn": "1.8.0",
+          "matplotlib": "3.10.8",
+          "pandas": "2.3.3",
+          "marimo": "0.26.1",
+          "wandb": "0.31.3"
+        }
+      },
+      "source_sha256": {
+        "src/supplemental_experiments.py": "b4903235e63667e3ae8d625ec9e35a84d9106a620857f2c520f9153c54dbf25a",
+        "src/experiment_workflows.py": "262e660ab89e32ff476adf006a8c51bde4d80fd00b2189598f092bf58aa194f1",
+        "src/experiments.py": "8588acdae2bbb47ea9590ce3ce963ef651927857a86cd64f3aeead713ada3129",
+        "src/gdpc.py": "916f98057fdbec52ff81a81564e56afdef87383aec839aa498da6001b1beb323",
+        "src/dpc.py": "96638363fd1d46f09fe5d1d13a77e31a620bf79cdd255a3a5a931cb3a7cec721",
+        "src/kmeans.py": "68931dd250ae5bcf3f40b8097ed8471e3e1af8638a96d3538a96a0314403c366",
+        "src/fcm.py": "809c79224161c083afa6103d2508ed350a8a235084256ae7bd95b1aee5cf7183",
+        "src/data.py": "53925caab97b50735d8444a68877cfecb91ca7ee89c8ba182c962a6372cf88cb",
+        "src/metrics.py": "62859833708e9427d42fd29152dd6c53b29216cefd5252ac1afddacb7848b560",
+        "configs/experiments.json": "e5074d5e115abccf89e3d713cbadcaee73e691a861bdccd4b65358eb998cc434",
+        "configs/datasets.json": "35c5a68b7ea076e80f7bbb54019e3b95b54bbcf75210bbc04937deb182fd2136",
+        "src/contracts.py": "fb0dee8afc7555791c5792cc34eea5574cec1599da9020e08e5b7c59f8146efb",
+        "src/config.py": "f43e3874761943d701f5f61ae3ae64018046027414aef8853e747723982dd0ae"
+      },
+      "dataset_fingerprints": {
+        "zoo": "30c50e88a616c2c9fcd70fab9cfd147fb84c92cccf795c946b2cf96ce17348b4",
+        "two_moons": "1a2bbacc30f58bad3a958b56cbe65b109dba39f275cf3482b0c87e086daa0e23"
+      }
+    },
+    "04": {
+      "tracking_mode": "archive_only_no_refit",
+      "original_tracking_run_id": "zp51lbrv",
+      "wandb_run_id": "yyqpuggw",
+      "wandb_url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/yyqpuggw",
+      "anonymous_access": "verified",
+      "successful_algorithms": 4,
+      "seed": 42,
+      "archive": "results/kaggle/downloads/04-v1/results/experiment",
+      "archive_status": "complete",
+      "configuration": {
+        "title": "New dataset",
+        "task": "09",
+        "datasets": [
+          "iris"
+        ],
+        "algorithms": [
+          "gdpc",
+          "dpc",
+          "kmeans",
+          "fcm"
+        ],
+        "gdpc_dc_policy": "quantile_of_positive_pairwise_distances_on_minmax_X",
+        "metrics": [
+          "acc",
+          "ari",
+          "nmi",
+          "homogeneity",
+          "runtime_seconds"
+        ],
+        "gdpc_dc_quantile": 0.02,
+        "preprocessing": "minmax",
+        "random_state": 42,
+        "parameter_source": "team protocol; fixed 2% quantile before evaluation, no label search"
+      },
+      "environment": {
+        "python": "3.13.18",
+        "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+        "processor": "x86_64",
+        "packages": {
+          "numpy": "2.2.1",
+          "scipy": "1.17.1",
+          "scikit-learn": "1.8.0",
+          "matplotlib": "3.10.8",
+          "pandas": "2.3.3",
+          "marimo": "0.26.1",
+          "wandb": "0.31.3"
+        }
+      },
+      "source_sha256": {
+        "src/supplemental_experiments.py": "b4903235e63667e3ae8d625ec9e35a84d9106a620857f2c520f9153c54dbf25a",
+        "src/experiment_workflows.py": "262e660ab89e32ff476adf006a8c51bde4d80fd00b2189598f092bf58aa194f1",
+        "src/experiments.py": "8588acdae2bbb47ea9590ce3ce963ef651927857a86cd64f3aeead713ada3129",
+        "src/gdpc.py": "916f98057fdbec52ff81a81564e56afdef87383aec839aa498da6001b1beb323",
+        "src/dpc.py": "96638363fd1d46f09fe5d1d13a77e31a620bf79cdd255a3a5a931cb3a7cec721",
+        "src/kmeans.py": "68931dd250ae5bcf3f40b8097ed8471e3e1af8638a96d3538a96a0314403c366",
+        "src/fcm.py": "809c79224161c083afa6103d2508ed350a8a235084256ae7bd95b1aee5cf7183",
+        "src/data.py": "53925caab97b50735d8444a68877cfecb91ca7ee89c8ba182c962a6372cf88cb",
+        "src/metrics.py": "62859833708e9427d42fd29152dd6c53b29216cefd5252ac1afddacb7848b560",
+        "configs/experiments.json": "e5074d5e115abccf89e3d713cbadcaee73e691a861bdccd4b65358eb998cc434",
+        "configs/datasets.json": "35c5a68b7ea076e80f7bbb54019e3b95b54bbcf75210bbc04937deb182fd2136",
+        "src/contracts.py": "fb0dee8afc7555791c5792cc34eea5574cec1599da9020e08e5b7c59f8146efb",
+        "src/config.py": "f43e3874761943d701f5f61ae3ae64018046027414aef8853e747723982dd0ae"
+      },
+      "dataset_fingerprints": {
+        "iris": "7fe081eae54a41ffd8c73acd113bd843edbec18af72acc97e8ed8030dd3be890"
+      }
+    }
+  },
+  "wandb_project": {
+    "entity": "datamining-gdpc",
+    "project": "gdpc-reproduction",
+    "url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction",
+    "anonymous_access": "verified_anonymous_graphql_project_and_run_listing",
+    "note": "Selected 01-04 archives are published as labeled archive-only runs. Tables, figures, configurations, provenance, and artifacts were verified; no models were refit. Historical online 01/02 runs remain available but do not represent the selected final archives."
+  },
+  "missing": [
+    "final_overleaf_exported_pdf_after_updated_source_upload"
+  ],
+  "source_manifest_sha256": {
+    "01": "521ac0d0a91d4dab7efcd60d4bb2a9824f44f0db2d31edd6cb0d7519911f051d",
+    "01_validation": "82b077d3ce5740d3f43a034a110ab799c7f69d40e7450ee5bc32a45792697b72",
+    "02": "f53ee16064d55e3c02d0ee7d6eb3b86d0362c9d052fa4b135c0ab7e5f6f8fce4",
+    "02_colab": "5c6a4ccfece3b9434cb68ead94ed55b0cbaba01c33566cfb3143821ea238dca1",
+    "02_online": "79a16021dc870030d6b29891ca87f8e237f3040b7ad2874b1b10e3abd98c24fc",
+    "03": "23b7f676ab962dcef4edf60edc09d7545ac489013875658a74804c0148bcc39a",
+    "04": "59573b522b049eabfd5ad9abc81cd6b2abe68a58deb60417bb5f341d8489a4d4",
+    "03_04_validation": "5f7643ca5d81ee14e5c62747d784f5718d3a1907107b8e76f0ff180067ab03f2"
+  },
+  "snapshots": {
+    "experiment01_performance.csv": {
+      "source": "results/experiment01_review/task06-kaggle-20261204-final/clustering_performance.csv",
+      "snapshot": "report/data/experiment01_performance.csv",
+      "sha256": "2ca30f5c41915a96db737e4db309d545775fd2456bcf5df81eaa099c174b1fc2"
+    },
+    "experiment01_table6.csv": {
+      "source": "results/experiment01_review/task06-kaggle-20261204-final/table6_comparison.csv",
+      "snapshot": "report/data/experiment01_table6.csv",
+      "sha256": "146652cd083983aa72c60935c53802f0b27d5e4e84934284c0ac6a9939887651"
+    },
+    "experiment01_comparison.csv": {
+      "source": "results/experiment01_review/task06-kaggle-20261204-final/clustering_comparison.csv",
+      "snapshot": "report/data/experiment01_comparison.csv",
+      "sha256": "37e13ed37d6f62ee245ee0085f506d15ab7d64516832084d2e8e227591140ede"
+    },
+    "experiment01_author_comparison.csv": {
+      "source": "results/experiment01_review/task06-kaggle-20261204-final/author_comparison.csv",
+      "snapshot": "report/data/experiment01_author_comparison.csv",
+      "sha256": "0c2729ac8df91d6bc5657b7954221adbdf6e7e68f6394e8af2c50f74620f0ff3"
+    },
+    "experiment01_dataset_audit.csv": {
+      "source": "results/experiment01_review/task06-kaggle-20261204-final/dataset_audit.csv",
+      "snapshot": "report/data/experiment01_dataset_audit.csv",
+      "sha256": "2c3a4cd0c41df2e453dd05d107a0c522d360b928236bd872cfc4071d67ec578c"
+    },
+    "experiment01_main_results.csv": {
+      "source": "results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/main_results.csv",
+      "snapshot": "report/data/experiment01_main_results.csv",
+      "sha256": "a342f51e22cebf57cc6e4150dd44219c50166e4f03e1b156a30d0c4b647c536d"
+    },
+    "experiment01_supplemental_results.csv": {
+      "source": "results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/supplemental_results.csv",
+      "snapshot": "report/data/experiment01_supplemental_results.csv",
+      "sha256": "aa5cec78779b5da0a72f76a9b3eafe54e5c397a072c4afaf69dd5589d237451d"
+    },
+    "runtime_runs.csv": {
+      "source": "results/experiment02_colab/20261206T075218409055/runtime_runs.csv",
+      "snapshot": "report/data/runtime_runs.csv",
+      "sha256": "ffa45dde4043c1e5b950336d4f9f31daec49238fffaadc6f88ea000e8dca68af"
+    },
+    "runtime_comparison.csv": {
+      "source": "results/experiment02_colab/20261206T075218409055/runtime_comparison.csv",
+      "snapshot": "report/data/runtime_comparison.csv",
+      "sha256": "e410d0486141ad7d36240b9c80181fcce07afff01ff2708715b624fb2a22f4fc"
+    },
+    "colab_run.json": {
+      "source": "results/experiment02_colab/20261206T075218409055/colab_run.json",
+      "snapshot": "report/data/colab_run.json",
+      "sha256": "5c6a4ccfece3b9434cb68ead94ed55b0cbaba01c33566cfb3143821ea238dca1"
+    },
+    "experiment03_ablation.csv": {
+      "source": "results/kaggle/downloads/03-v1/results/experiment/ablation_study.csv",
+      "snapshot": "report/data/experiment03_ablation.csv",
+      "sha256": "0cb0c21462d0b580a8e9223c0e2a758f3157f4092ee853c547fde6d900f1b2e0"
+    },
+    "experiment04_iris.csv": {
+      "source": "results/kaggle/downloads/04-v1/results/experiment/new_dataset.csv",
+      "snapshot": "report/data/experiment04_iris.csv",
+      "sha256": "74ffeb9c18659018063f48b163b98bd47c863d4d4630d11580324bd7d5648e13"
+    },
+    "quality_comparison.png": {
+      "source": "results/experiment01_review/task06-kaggle-20261204-final/figures/quality_comparison.png",
+      "snapshot": "report/data/quality_comparison.png",
+      "sha256": "508485b701e0db16377816bedd8fc6a7b92184b553139b50453512588b9264ea"
+    },
+    "paper_comparison.png": {
+      "source": "results/experiment01_review/task06-kaggle-20261204-final/figures/paper_comparison.png",
+      "snapshot": "report/data/paper_comparison.png",
+      "sha256": "5b3dec5761aa0c1a454cba61659111adc70e6e40704712855da637e68681fc64"
+    },
+    "runtime_comparison.png": {
+      "source": "results/experiment02_colab/20261206T075218409055/figures/runtime_comparison.png",
+      "snapshot": "report/data/runtime_comparison.png",
+      "sha256": "303d56906cfc2c1c65d58e4e844ae812f9fffb2f796f6c02f3eb3836897ddcd2"
+    },
+    "ablation_study.png": {
+      "source": "results/kaggle/downloads/03-v1/results/experiment/ablation_study.png",
+      "snapshot": "report/data/ablation_study.png",
+      "sha256": "97d0bc97c926cf25f73214d80b403ae127c20a03b8a236dbcb0b47089cda1364"
+    },
+    "iris_comparison.png": {
+      "source": "results/kaggle/downloads/04-v1/results/experiment/new_dataset_comparison.png",
+      "snapshot": "report/data/iris_comparison.png",
+      "sha256": "d3a754d1e958f1b32e9975076af30efecb577cf831676b943722c3be96f69dea"
+    },
+    "iris_pca.png": {
+      "source": "results/kaggle/downloads/04-v1/results/experiment/iris_pca.png",
+      "snapshot": "report/data/iris_pca.png",
+      "sha256": "d20fb1eea3b1175e54e51f4bb2a07787fd4ed3b226bcfc9600939c23444aeb2c"
+    }
+  },
+  "generated_tables": [
+    "quality_main.tex",
+    "quality_supplemental.tex",
+    "table6_gdpc.tex",
+    "dataset_audit.tex",
+    "runtime_summary.tex",
+    "ablation_summary.tex",
+    "iris_summary.tex"
+  ]
+}

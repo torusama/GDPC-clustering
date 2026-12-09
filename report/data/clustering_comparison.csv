@@ -1,0 +1,129 @@
+dataset,algorithm,metric,reproduced,reference,raw_reference,absolute_error,relative_error_percent,comparison_status,source
+zoo,gdpc,acc,0.8613861386138614,,,,,no_reference,
+zoo,gdpc,ari,0.852475606773185,0.80158,0.80158,0.050895606773185054,6.34941076039635,confirmed,paper/paper.pdf Table 6
+zoo,gdpc,nmi,0.8623545386425837,0.84129,0.84129,0.02106453864258373,2.503837991962787,confirmed,paper/paper.pdf Table 6
+zoo,gdpc,homogeneity,0.9023228491647683,0.84208,0.84208,0.0602428491647683,7.154052959905031,confirmed,paper/paper.pdf Table 6
+zoo,dpc,acc,0.5544554455445545,,,,,no_reference,
+zoo,dpc,ari,0.40990584681626585,0.3056,0.3056,0.10430584681626587,34.13149437705035,confirmed,paper/paper.pdf Table 6
+zoo,dpc,nmi,0.6674868788125697,0.42223,0.42223,0.24525687881256975,58.08608550140202,confirmed,paper/paper.pdf Table 6
+zoo,dpc,homogeneity,0.6995188601266696,0.32649,0.32649,0.37302886012666964,114.25429879220485,confirmed,paper/paper.pdf Table 6
+zoo,kmeans,acc,0.8712871287128713,,,,,no_reference,
+zoo,kmeans,ari,0.8284244331373009,0.42069,0.42069,0.40773443313730084,96.92040056509563,confirmed,paper/paper.pdf Table 6
+zoo,kmeans,nmi,0.8714704050137364,0.64396,0.64396,0.22751040501373643,35.329897045427735,confirmed,paper/paper.pdf Table 6
+zoo,kmeans,homogeneity,0.8959884216521978,0.63305,0.63305,0.26293842165219783,41.535174417849746,confirmed,paper/paper.pdf Table 6
+zoo,fcm,acc,0.6732673267326733,,,,,no_reference,
+zoo,fcm,ari,0.6406095911997641,0.36469,0.36469,0.2759195911997641,75.65866659348052,confirmed,paper/paper.pdf Table 6
+zoo,fcm,nmi,0.801767329175495,0.62433,0.62433,0.17743732917549493,28.420439379093576,confirmed,paper/paper.pdf Table 6
+zoo,fcm,homogeneity,0.8517244715973177,0.66487,0.66487,0.18685447159731772,28.103910779147462,confirmed,paper/paper.pdf Table 6
+thyroid,gdpc,acc,0.6232558139534884,,,,,no_reference,
+thyroid,gdpc,ari,0.6139570504279714,0.68386,0.68386,0.06990294957202858,10.221821655313745,confirmed,paper/paper.pdf Table 6
+thyroid,gdpc,nmi,0.5088427490809311,0.55497,0.55497,0.046127250919068885,8.311665661039134,confirmed,paper/paper.pdf Table 6
+thyroid,gdpc,homogeneity,0.5450875268433552,0.57709,0.57709,0.03200247315664484,5.545490851798652,confirmed,paper/paper.pdf Table 6
+thyroid,dpc,acc,0.5953488372093023,,,,,no_reference,
+thyroid,dpc,ari,0.04785369892888109,0.52063,0.52063,0.47277630107111895,90.80850144461881,confirmed,paper/paper.pdf Table 6
+thyroid,dpc,nmi,0.1940784984638881,0.47818,0.47818,0.2841015015361119,59.41308744324563,confirmed,paper/paper.pdf Table 6
+thyroid,dpc,homogeneity,0.17542849509557593,0.40368,0.40368,0.22825150490442406,56.54268353756046,confirmed,paper/paper.pdf Table 6
+thyroid,kmeans,acc,0.8883720930232558,,,,,no_reference,
+thyroid,kmeans,ari,0.6282740522291954,0.54707,0.54707,0.08120405222919547,14.843448229512763,confirmed,paper/paper.pdf Table 6
+thyroid,kmeans,nmi,0.5966283987624232,0.39504,0.39504,0.20158839876242324,51.029870079592754,confirmed,paper/paper.pdf Table 6
+thyroid,kmeans,homogeneity,0.5227329117939865,0.40321,0.40321,0.1195229117939865,29.642844124398326,confirmed,paper/paper.pdf Table 6
+thyroid,fcm,acc,0.9069767441860465,,,,,no_reference,
+thyroid,fcm,ari,0.6926722163668958,0.4413,0.4413,0.2513722163668958,56.961753085632395,confirmed,paper/paper.pdf Table 6
+thyroid,fcm,nmi,0.6615011914985233,0.34344,0.34344,0.31806119149852324,92.61040982370231,confirmed,paper/paper.pdf Table 6
+thyroid,fcm,homogeneity,0.5946985713510635,0.37,0.37,0.22469857135106353,60.729343608395546,confirmed,paper/paper.pdf Table 6
+ecoli,gdpc,acc,,,,,,blocked,
+ecoli,gdpc,ari,,0.63227,0.63227,,,blocked,paper/paper.pdf Table 6
+ecoli,gdpc,nmi,,0.60598,0.60598,,,blocked,paper/paper.pdf Table 6
+ecoli,gdpc,homogeneity,,0.53881,0.53881,,,blocked,paper/paper.pdf Table 6
+ecoli,dpc,acc,,,,,,blocked,
+ecoli,dpc,ari,,0.45087,0.45087,,,blocked,paper/paper.pdf Table 6
+ecoli,dpc,nmi,,0.60743,0.60743,,,blocked,paper/paper.pdf Table 6
+ecoli,dpc,homogeneity,,0.63245,0.63245,,,blocked,paper/paper.pdf Table 6
+ecoli,kmeans,acc,,,,,,blocked,
+ecoli,kmeans,ari,,0.43884,0.43884,,,blocked,paper/paper.pdf Table 6
+ecoli,kmeans,nmi,,0.61493,0.61493,,,blocked,paper/paper.pdf Table 6
+ecoli,kmeans,homogeneity,,0.70525,0.70525,,,blocked,paper/paper.pdf Table 6
+ecoli,fcm,acc,,,,,,blocked,
+ecoli,fcm,ari,,0.34935,0.34935,,,blocked,paper/paper.pdf Table 6
+ecoli,fcm,nmi,,,054486,,,blocked,paper/paper.pdf Table 6
+ecoli,fcm,homogeneity,,0.6399,0.6399,,,blocked,paper/paper.pdf Table 6
+machine,gdpc,acc,,,,,,blocked,
+machine,gdpc,ari,,0.50151,0.50151,,,blocked,paper/paper.pdf Table 6
+machine,gdpc,nmi,,0.53098,0.53098,,,blocked,paper/paper.pdf Table 6
+machine,gdpc,homogeneity,,0.42842,0.42842,,,blocked,paper/paper.pdf Table 6
+machine,dpc,acc,,,,,,blocked,
+machine,dpc,ari,,0.38929,0.38929,,,blocked,paper/paper.pdf Table 6
+machine,dpc,nmi,,0.43189,0.43189,,,blocked,paper/paper.pdf Table 6
+machine,dpc,homogeneity,,0.38985,0.38985,,,blocked,paper/paper.pdf Table 6
+machine,kmeans,acc,,,,,,blocked,
+machine,kmeans,ari,,0.06195,0.06195,,,blocked,paper/paper.pdf Table 6
+machine,kmeans,nmi,,0.28402,0.28402,,,blocked,paper/paper.pdf Table 6
+machine,kmeans,homogeneity,,0.32626,0.32626,,,blocked,paper/paper.pdf Table 6
+machine,fcm,acc,,,,,,blocked,
+machine,fcm,ari,,0.40954,0.40954,,,blocked,paper/paper.pdf Table 6
+machine,fcm,nmi,,0.44839,0.44839,,,blocked,paper/paper.pdf Table 6
+machine,fcm,homogeneity,,0.54375,0.54375,,,blocked,paper/paper.pdf Table 6
+hayes_roth,gdpc,acc,0.06060606060606061,,,,,no_reference,
+hayes_roth,gdpc,ari,0.13057046505599698,0.03223,0.03223,0.09834046505599697,305.1208968538535,confirmed,paper/paper.pdf Table 6
+hayes_roth,gdpc,nmi,0.33949116854169925,0.25694,0.25694,0.08255116854169925,32.12857808893098,confirmed,paper/paper.pdf Table 6
+hayes_roth,gdpc,homogeneity,0.6237471278188881,0.50898,0.50898,0.11476712781888809,22.548455306473357,confirmed,paper/paper.pdf Table 6
+hayes_roth,dpc,acc,0.4015151515151515,,,,,no_reference,
+hayes_roth,dpc,ari,0.0003820431745414964,0.00591,0.00591,0.005527956825458504,93.53564848491547,confirmed,paper/paper.pdf Table 6
+hayes_roth,dpc,nmi,0.012877748248192114,0.13145,0.13145,0.1185722517518079,90.20331057573821,confirmed,paper/paper.pdf Table 6
+hayes_roth,dpc,homogeneity,0.011253033385716597,0.08757,0.08757,0.0763169666142834,87.14967067978007,confirmed,paper/paper.pdf Table 6
+hayes_roth,kmeans,acc,0.45454545454545453,,,,,no_reference,
+hayes_roth,kmeans,ari,0.06876646605284488,0.03731,0.03731,0.03145646605284488,84.31108564150328,confirmed,paper/paper.pdf Table 6
+hayes_roth,kmeans,nmi,0.07906371069217231,0.05575,0.05575,0.023313710692172314,41.81831514290998,confirmed,paper/paper.pdf Table 6
+hayes_roth,kmeans,homogeneity,0.07742483321822398,0.05575,0.05575,0.021674833218223978,38.87862460667978,confirmed,paper/paper.pdf Table 6
+hayes_roth,fcm,acc,0.36363636363636365,,,,,no_reference,
+hayes_roth,fcm,ari,-0.010448710224986295,-0.01491,-0.01491,0.0044612897750137045,29.92146059700674,confirmed,paper/paper.pdf Table 6
+hayes_roth,fcm,nmi,0.003781223577219082,0.0,0.0,0.003781223577219082,,confirmed,paper/paper.pdf Table 6
+hayes_roth,fcm,homogeneity,0.003827713246714801,0.0,0.0,0.003827713246714801,,confirmed,paper/paper.pdf Table 6
+sobar_72,gdpc,acc,0.2361111111111111,,,,,no_reference,
+sobar_72,gdpc,ari,0.07665530420411115,0.18569,0.18569,0.10903469579588884,58.71866863906987,confirmed,paper/paper.pdf Table 6
+sobar_72,gdpc,nmi,0.24109425861743622,0.31803,0.31803,0.07693574138256376,24.19134716302354,confirmed,paper/paper.pdf Table 6
+sobar_72,gdpc,homogeneity,0.37683779399631573,0.50194,0.50194,0.12510220600368432,24.923737100785814,confirmed,paper/paper.pdf Table 6
+sobar_72,dpc,acc,0.5694444444444444,,,,,no_reference,
+sobar_72,dpc,ari,-0.025454256201634072,-0.07399,-0.07399,0.04853574379836593,65.59770752583583,confirmed,paper/paper.pdf Table 6
+sobar_72,dpc,nmi,0.002758225790917275,0.06523,0.06523,0.062471774209082724,95.77153795658857,confirmed,paper/paper.pdf Table 6
+sobar_72,dpc,homogeneity,0.0027289934056411065,0.05014,0.05014,0.04741100659435889,94.55725288065196,confirmed,paper/paper.pdf Table 6
+sobar_72,kmeans,acc,0.7916666666666666,,,,,no_reference,
+sobar_72,kmeans,ari,0.3270627099291645,0.26671,0.26671,0.06035270992916447,22.628589077711545,confirmed,paper/paper.pdf Table 6
+sobar_72,kmeans,nmi,0.2467386751120241,0.2106,0.2106,0.03613867511202409,17.1598647255575,confirmed,paper/paper.pdf Table 6
+sobar_72,kmeans,homogeneity,0.2599436987429361,0.22378,0.22378,0.036163698742936096,16.16038016933421,confirmed,paper/paper.pdf Table 6
+sobar_72,fcm,acc,0.6111111111111112,,,,,no_reference,
+sobar_72,fcm,ari,0.037092077959963235,0.26671,0.26671,0.22961792204003678,86.09273069627564,confirmed,paper/paper.pdf Table 6
+sobar_72,fcm,nmi,0.03321265562770436,0.2106,0.2106,0.17738734437229564,84.2295082489533,confirmed,paper/paper.pdf Table 6
+sobar_72,fcm,homogeneity,0.03557948013590425,0.22378,0.22378,0.18820051986409575,84.10068811515585,confirmed,paper/paper.pdf Table 6
+segment,gdpc,acc,,,,,,blocked,
+segment,gdpc,ari,,0.43038,0.43038,,,blocked,paper/paper.pdf Table 6
+segment,gdpc,nmi,,0.58043,0.58043,,,blocked,paper/paper.pdf Table 6
+segment,gdpc,homogeneity,,0.75747,0.75747,,,blocked,paper/paper.pdf Table 6
+segment,dpc,acc,,,,,,blocked,
+segment,dpc,ari,,0.24025,0.24025,,,blocked,paper/paper.pdf Table 6
+segment,dpc,nmi,,0.52623,0.52623,,,blocked,paper/paper.pdf Table 6
+segment,dpc,homogeneity,,0.40106,0.40106,,,blocked,paper/paper.pdf Table 6
+segment,kmeans,acc,,,,,,blocked,
+segment,kmeans,ari,,0.36336,0.36336,,,blocked,paper/paper.pdf Table 6
+segment,kmeans,nmi,,0.46123,0.46123,,,blocked,paper/paper.pdf Table 6
+segment,kmeans,homogeneity,,0.44182,0.44182,,,blocked,paper/paper.pdf Table 6
+segment,fcm,acc,,,,,,blocked,
+segment,fcm,ari,,0.50632,0.50632,,,blocked,paper/paper.pdf Table 6
+segment,fcm,nmi,,0.61017,0.61017,,,blocked,paper/paper.pdf Table 6
+segment,fcm,homogeneity,,0.60989,0.60989,,,blocked,paper/paper.pdf Table 6
+pendigits,gdpc,acc,,,,,,blocked,
+pendigits,gdpc,ari,,0.50352,0.50352,,,blocked,paper/paper.pdf Table 6
+pendigits,gdpc,nmi,,0.60201,0.60201,,,blocked,paper/paper.pdf Table 6
+pendigits,gdpc,homogeneity,,0.69527,0.69527,,,blocked,paper/paper.pdf Table 6
+pendigits,dpc,acc,,,,,,blocked,
+pendigits,dpc,ari,,0.55422,0.55422,,,blocked,paper/paper.pdf Table 6
+pendigits,dpc,nmi,,0.72433,0.72433,,,blocked,paper/paper.pdf Table 6
+pendigits,dpc,homogeneity,,0.69383,0.69383,,,blocked,paper/paper.pdf Table 6
+pendigits,kmeans,acc,,,,,,blocked,
+pendigits,kmeans,ari,,0.35528,0.35528,,,blocked,paper/paper.pdf Table 6
+pendigits,kmeans,nmi,,0.53178,0.53178,,,blocked,paper/paper.pdf Table 6
+pendigits,kmeans,homogeneity,,0.52341,0.52341,,,blocked,paper/paper.pdf Table 6
+pendigits,fcm,acc,,,,,,blocked,
+pendigits,fcm,ari,,0.43647,0.43647,,,blocked,paper/paper.pdf Table 6
+pendigits,fcm,nmi,,0.57868,0.57868,,,blocked,paper/paper.pdf Table 6
+pendigits,fcm,homogeneity,,0.53033,0.53033,,,blocked,paper/paper.pdf Table 6

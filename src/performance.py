@@ -110,7 +110,7 @@ def plot_paper_comparison(comparison, output):
 
 # write a readable summary derived from the actual measured records.
 def write_analysis(frame, comparison, audit, output):
-    """Write a Vietnamese Markdown analysis with coverage and observed deltas.
+    """Write an English Markdown analysis with coverage and observed deltas.
 
     Relative errors use absolute reference magnitude and remain undefined for
     zero references. ACC has no author-reported reference in Table 6.
@@ -118,38 +118,38 @@ def write_analysis(frame, comparison, audit, output):
     successes = int((frame.status == 'success').sum())
     blocked = int((frame.status == 'blocked').sum())
     errors = int((frame.status == 'error').sum())
-    lines = ['# Experiment 01: kết quả và phân tích', '',
-             f'Run: `{frame.run_id.iloc[0]}`. {successes} thành công, {blocked} bị chặn, {errors} lỗi.', '',
-             'Các trường hợp bị chặn giữ ô số liệu trống. Chưa tái hiện đầy đủ cả tám dataset.', '',
-             '## Độ phủ dữ liệu', '',
-             '| Dataset | Trạng thái | Giới hạn |', '| --- | --- | --- |']
+    lines = ['# Experiment 01: Results and Analysis', '',
+             f'Run: `{frame.run_id.iloc[0]}`. {successes} successful, {blocked} blocked, {errors} errors.', '',
+             'Blocked cases retain blank metric cells. The eight-dataset paper scope is not fully reproduced.', '',
+             '## Dataset Coverage', '',
+             '| Dataset | Status | Limitation |', '| --- | --- | --- |']
     for row in audit.to_dict('records'):
         lines.append(f"| {row['dataset']} | {row['status']} | {row['reason']} |")
-    lines.extend(['', '## Chênh lệch quan sát được', '',
-                  '| Dataset | Thuật toán | Metric | Paper | Chạy lại | Sai lệch tuyệt đối | Sai lệch tương đối (%) |',
+    lines.extend(['', '## Observed Differences', '',
+                  '| Dataset | Algorithm | Metric | Paper | Reproduced | Absolute error | Relative error (%) |',
                   '| --- | --- | --- | --- | --- | --- | --- |'])
     selected = comparison[comparison.comparison_status == 'confirmed']
     selected = selected.sort_values('absolute_error', ascending=False).head(12)
     for row in selected.to_dict('records'):
         relative = row['relative_error_percent']
-        relative_text = 'không xác định (paper = 0)'
+        relative_text = 'undefined (paper = 0)'
         if pd.notna(relative):
             relative_text = f'{relative:.3f}'
         lines.append(f"| {row['dataset']} | {row['algorithm']} | {row['metric']} | "
                      f"{row['reference']:.5f} | {row['reproduced']:.5f} | "
                      f"{row['absolute_error']:.5f} | {relative_text} |")
-    lines.extend(['', '## Cách giải thích', '',
-                  '- perpy 0.1.14/0.2.7 có Min–Max mặc định; chưa xác nhận toàn bộ file và preprocessing tác giả dùng cho Bảng 6.',
-                  '- DPC biết trước số lớp, dùng dc của GDPC theo giao thức nhóm và chọn root rồi gamma; paper không công bố cùng quy tắc tâm này.',
-                  '- GDPC không được ép số cụm về số lớp. Xem n_clusters và n_noise cùng metric; thứ tự mẫu và quy tắc hòa có thể ảnh hưởng kết quả.',
-                  '- K-Means/FCM dùng seed 42 và tham số đã ghi. Khởi tạo, số lần khởi tạo và điều kiện hội tụ của tác giả chưa được xác nhận.',
-                  '- ACC dùng Hungarian và tính điểm nhiễu là sai. ARI/NMI/Homogeneity giữ toàn bộ mẫu, coi -1 là một nhóm dự đoán riêng.',
-                  '- Đây là các nguyên nhân khả dĩ, chưa phải bằng chứng thực nghiệm tách riêng ảnh hưởng từng nguyên nhân. Không dò dc hoặc seed bằng nhãn thật.',
-                  '- ACC chỉ là độ đo bổ sung, không có số tác giả để tính sai lệch. Tham chiếu bằng 0 chỉ có sai lệch tuyệt đối.',
-                  '- NMI Ecoli/FCM in thành 054486 trong PDF: giữ raw text, không đoán thành 0.54486.',
-                  '- W&B offline là bản ghi cục bộ; chưa có URL W&B/Molab công khai. Không coi export HTML là đã xuất bản.', '',
-                  'Mỗi lần fit lưu nhãn, tâm và metadata; manifest ghi cấu hình, nguồn dữ liệu, fingerprint, môi trường và hash code.',
-                  'Runtime chỉ bao quanh fit_predict; không dùng thời gian bảng này làm phép tái hiện Bảng 7 hoặc Hình 9.', ''])
+    lines.extend(['', '## Interpretation', '',
+                  '- `perpy` 0.1.14/0.2.7 applies Min–Max scaling by default; the full author dataset files and Table 6 preprocessing have not been confirmed.',
+                  '- DPC receives the known class count, uses the team GDPC cutoff, and selects the root followed by gamma-ranked centres. The paper does not specify this same centre rule.',
+                  '- GDPC is not forced to return the class count. Read `n_clusters` and `n_noise` with the metrics; sample order and tie rules can affect the result.',
+                  '- K-Means and FCM use seed 42 and the recorded parameters. The authors’ initialization, restart count, and convergence settings are not confirmed.',
+                  '- ACC uses Hungarian matching and counts noise assignments as incorrect. ARI/NMI/homogeneity include every sample and treat `-1` as a predicted cluster.',
+                  '- These are plausible explanations, not experiments isolating each cause. The team did not tune `dc` or the seed using ground-truth labels.',
+                  '- ACC is supplementary and has no author value for a difference calculation. A zero reference has absolute error only.',
+                  '- The paper PDF prints Ecoli/FCM NMI as `054486`; the raw text is retained without guessing a decimal point.',
+                  '- The shared W&B project contains selected archive-only runs for Experiments 01–04. Their publication did not refit models.', '',
+                  'Each fit saves labels, centres, and metadata; the manifest records configuration, data source, fingerprint, environment, and source hashes.',
+                  'The timer covers `fit_predict` only. These timings do not reproduce the paper’s Table 7 or Figure 9 timing experiment.', ''])
     Path(output).write_text('\n'.join(lines), encoding='utf-8')
 
 

@@ -1,40 +1,19 @@
 # Selected experiment results
 
-The report tables use the archived measurements listed below. The archives and manifests preserve the exact configuration and environment; earlier summaries may refer to superseded runs.
+The report uses the selected archives below. Each archive preserves its configuration, environment, and data provenance; the notebooks display saved results by default.
 
-| Experiment | Selected archive | Results and limits |
+| Experiment | Selected evidence | Summary |
 | --- | --- | --- |
-| 01 — Quality / Table 6 | `results/experiment01_review/task06-kaggle-20261204-final/` | 28 successful main configurations, four blocked Machine records, and eight supplemental records. Saved labels and metrics were validated. Ecoli and Pendigits use documented source representations that differ from the paper; Machine labels remain unverified. |
-| 02 — Runtime / Figure 9 | `results/experiment02_colab/20261206T075218409055/` | Colab CPU: 50/50 successful timed fits and 10/10 complete aggregates. GDPC is faster at all five sizes, but returns one cluster at 4,000 and 10,000 samples, where ARI/NMI are zero. Interpret this as a speed/quality trade-off for the recorded setup. |
-| 03 — Core-ratio ablation | `results/kaggle/downloads/03-v1/results/experiment/` | Ten validated single-seed configurations on Zoo and Two Moons. ARI plateaus from ratio 0.7 in these runs; this does not establish a global optimum. |
-| 04 — Iris | `results/kaggle/downloads/04-v1/results/experiment/` | Four validated single-seed fits. GDPC forms four clusters and marks eight points as noise. The three baselines receive the known class count. |
+| 01 — Quality | `results/experiment01_review/task06-kaggle-20261204-final/` | 28 successful main configurations, four blocked Machine rows, and eight separate supplemental records. Ecoli and Pendigits differ from the paper's reported data shapes. |
+| 02 — Runtime | `results/experiment02_colab/20261206T075218409055/` | 50 timed fits across five sample sizes. GDPC is faster in this run but returns one cluster at 4,000 and 10,000 samples, with zero ARI/NMI. |
+| 03 — Ablation | `results/kaggle/downloads/03-v1/results/experiment/` | Ten single-seed configurations across Zoo and Two Moons; metrics plateau at ratios 0.7–1.0 for these runs. |
+| 04 — Iris | `results/kaggle/downloads/04-v1/results/experiment/` | Four single-seed method fits. GDPC forms four clusters and marks eight points as noise; the baselines receive `k=3`. |
 
-Experiment 01's eight supplemental Segment-19 and Letter rows remain separate from the paper matrix; they do not replace Segment-18 or Pendigits. Experiment 02's timing records use one Colab CPU environment and five repeats per method and sample size. Experiments 03/04 use one seed and one fit per configuration.
+## Limits
 
-## W&B publication
+- Machine remains blocked because the paper's eight-class labels are not verified. A UCI PRP-range partition is documented separately and is not treated as the paper's result.
+- Author-code comparisons for Pendigits and Letter timed out within the available budgets; this does not show that longer runs would fail.
+- Experiments 03/04 use one seed and one fit per configuration, so they do not estimate between-seed variability.
+- Experiment 02 measures estimator fitting on one Colab CPU environment. Its speed results must be read together with cluster counts and quality metrics.
 
-The shared [Forge W&B project](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction) is public. Anonymous GraphQL access listed the project and each selected archive run. The published runs contain the selected tables, figures, configurations, and provenance; they are archive-only exports and did not refit models.
-
-| Experiment | Selected public W&B archive run |
-| --- | --- |
-| 01 | [sp9lco5c](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/sp9lco5c) |
-| 02 | [1m49rggo](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/1m49rggo) |
-| 03 | [na699jsw](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/na699jsw) |
-| 04 | [yyqpuggw](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/yyqpuggw) |
-
-Historical online runs 01/02 remain in the project, but their result batches do not match the selected report archives. Additional Colab execution runs for 03/04 remain available; the selected archive runs above preserve the exact report timings and figures.
-
-## Colab notebooks
-
-All four notebooks are native `.ipynb` files linked from the [notebook index](../notebooks/README.md). The default path reads the selected archive and requires neither a W&B credential nor a new model fit. Experiments 03/04 validate their manifests, result rows, expected figures, prediction references, and the saved-label/hash validation record before displaying results.
-
-## Reproduction limits
-
-- DPC is implemented and no longer blocks the comparison workflows with `NotImplementedError`.
-- GDPC's one-cluster results at 4,000 and 10,000 Two Moons samples remain in the selected runtime evidence.
-- Machine's paper labels are not verified. Ecoli and Pendigits have documented source-shape deviations.
-- Author-code runs for Pendigits and Letter timed out within the allocated budgets; timeout is not evidence that a longer run would fail.
-- The supplemental studies are single-seed observations and do not estimate between-seed variability.
-- The root `Report.pdf` is an earlier export. The updated source must be exported through Overleaf and the final PDF reviewed before submission.
-
-For individual configurations and protocols, see [Experiment 01](EXPERIMENT01.md), [Experiment 02](EXPERIMENT02.md), [Experiments 03/04](EXPERIMENT03_04.md), and the [experimental protocol](experimental_protocol.md).
+For per-run tables, figures, and public W&B links, see the [notebook index](../notebooks/README.md). Parameter choices are in the [experimental protocol](experimental_protocol.md); source files and hashes are in the [dataset guide](../data/README.md).

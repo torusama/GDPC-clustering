@@ -1,0 +1,30 @@
+[
+  {
+    "notebook": "01_clustering_performance.ipynb",
+    "code_cells": 13,
+    "presentation": "verified"
+  },
+  {
+    "notebook": "02_runtime_comparison.ipynb",
+    "code_cells": 6,
+    "presentation": "verified"
+  },
+  {
+    "notebook": "03_ablation_study.ipynb",
+    "code_cells": 9,
+    "presentation": "verified",
+    "scientific_validator": "unchanged",
+    "original_colab_images": 3,
+    "original_execution": "results\\colab\\submitted_notebooks\\20261210\\03_ablation_study.ipynb",
+    "active_execution": "archive review, see notebook_execution_validation.json"
+  },
+  {
+    "notebook": "04_new_dataset.ipynb",
+    "code_cells": 9,
+    "presentation": "verified",
+    "scientific_validator": "unchanged",
+    "original_colab_images": 3,
+    "original_execution": "results\\colab\\submitted_notebooks\\20261210\\04_new_dataset.ipynb",
+    "active_execution": "archive review, see notebook_execution_validation.json"
+  }
+]

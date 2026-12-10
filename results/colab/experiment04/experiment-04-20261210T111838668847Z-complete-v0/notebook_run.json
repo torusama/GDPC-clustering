@@ -1,0 +1,14 @@
+{
+  "experiment_id": "04",
+  "mode": "run",
+  "platform": "Google Colab",
+  "git_commit": "adcc64cf0bc433b84078b91102ba3d79181841b0",
+  "thread_limit": 1,
+  "repeats_per_configuration": 1,
+  "pca_explained_variance_ratio": [
+    0.8413603821315431,
+    0.11751808186029845
+  ],
+  "validation": "4 algorithms on 150x4 Iris, fixed feature-only dc and recomputed metrics",
+  "notebook_sha256": null
+}

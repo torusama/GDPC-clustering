@@ -298,5 +298,5 @@ def test_iris_integration(tmp_path):
         assert np.isfinite(record[metric])
     assert get_experiment_config('02')['dc'] == 0.1
     for notebook in ['01_clustering_performance.py', '02_runtime_comparison.py', '04_new_dataset.py']:
-        path = Path(__file__).resolve().parents[1] / 'notebooks' / notebook
+        path = Path(__file__).resolve().parents[1] / 'benchmarks' / 'legacy_marimo' / notebook
         compile(path.read_text(encoding='utf-8'), str(path), 'exec')

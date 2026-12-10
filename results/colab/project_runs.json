@@ -1,0 +1,93 @@
+[
+  {
+    "id": "fhwu0vjq",
+    "name": "experiment-04-20261210T111838668847Z",
+    "state": "finished",
+    "url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/fhwu0vjq",
+    "experiment_id": null
+  },
+  {
+    "id": "ysv6ckc4",
+    "name": "experiment-03-20261210T111721147512Z",
+    "state": "finished",
+    "url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/ysv6ckc4",
+    "experiment_id": null
+  },
+  {
+    "id": "cimbu8l5",
+    "name": "experiment-03-20261210T110339004092Z",
+    "state": "finished",
+    "url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/cimbu8l5",
+    "experiment_id": null
+  },
+  {
+    "id": "yyqpuggw",
+    "name": "selected-archive-exp04-20261204",
+    "state": "finished",
+    "url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/yyqpuggw",
+    "experiment_id": "04"
+  },
+  {
+    "id": "na699jsw",
+    "name": "selected-archive-exp03-20261204",
+    "state": "finished",
+    "url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/na699jsw",
+    "experiment_id": "03"
+  },
+  {
+    "id": "1m49rggo",
+    "name": "selected-archive-exp02-20261206",
+    "state": "finished",
+    "url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/1m49rggo",
+    "experiment_id": "02"
+  },
+  {
+    "id": "sp9lco5c",
+    "name": "selected-archive-exp01-20261204",
+    "state": "finished",
+    "url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/sp9lco5c",
+    "experiment_id": "01"
+  },
+  {
+    "id": "gcjyw9qc",
+    "name": "experiment-04-20261207T132038948643Z",
+    "state": "finished",
+    "url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/gcjyw9qc",
+    "experiment_id": null
+  },
+  {
+    "id": "26ksxfqc",
+    "name": "experiment-03-20261207T131731075862Z",
+    "state": "finished",
+    "url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/26ksxfqc",
+    "experiment_id": null
+  },
+  {
+    "id": "11vr2whk",
+    "name": "experiment-03-20261207T131503507155Z",
+    "state": "finished",
+    "url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/11vr2whk",
+    "experiment_id": null
+  },
+  {
+    "id": "642b35t3",
+    "name": "experiment-03-20261207T130437299733Z",
+    "state": "finished",
+    "url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/642b35t3",
+    "experiment_id": null
+  },
+  {
+    "id": "sal4eejd",
+    "name": "experiment-02-20261205T094223567563",
+    "state": "finished",
+    "url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/sal4eejd",
+    "experiment_id": null
+  },
+  {
+    "id": "0atxv3g3",
+    "name": "experiment-01-20261205T094214679667",
+    "state": "finished",
+    "url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/0atxv3g3",
+    "experiment_id": null
+  }
+]

@@ -19,7 +19,7 @@ def source_hashes():
              'src/data.py', 'src/metrics.py', 'src/experiments.py',
              'src/experiment_workflows.py', 'src/performance.py',
              'configs/datasets.json', 'configs/experiments.json',
-             'configs/paper_references.json', 'notebooks/01_clustering_performance.py']
+             'configs/paper_references.json', 'notebooks/01_clustering_performance.ipynb']
     hashes = {}
     for name in paths:
         hashes[name] = hashlib.sha256((PROJECT_ROOT / name).read_bytes()).hexdigest()
@@ -110,7 +110,7 @@ def plot_paper_comparison(comparison, output):
 
 # write a readable summary derived from the actual measured records.
 def write_analysis(frame, comparison, audit, output):
-    """Write a Vietnamese Markdown analysis with coverage and observed deltas.
+    """Write an English Markdown analysis with coverage and observed deltas.
 
     Relative errors use absolute reference magnitude and remain undefined for
     zero references. ACC has no author-reported reference in Table 6.
@@ -118,38 +118,39 @@ def write_analysis(frame, comparison, audit, output):
     successes = int((frame.status == 'success').sum())
     blocked = int((frame.status == 'blocked').sum())
     errors = int((frame.status == 'error').sum())
-    lines = ['# Experiment 01: kết quả và phân tích', '',
-             f'Run: `{frame.run_id.iloc[0]}`. {successes} thành công, {blocked} bị chặn, {errors} lỗi.', '',
-             'Các trường hợp bị chặn giữ ô số liệu trống. Chưa tái hiện đầy đủ cả tám dataset.', '',
-             '## Độ phủ dữ liệu', '',
-             '| Dataset | Trạng thái | Giới hạn |', '| --- | --- | --- |']
+    lines = ['# Experiment 01: measured results and analysis', '',
+             f'Run: `{frame.run_id.iloc[0]}`. {successes} successful, {blocked} not evaluated, {errors} errors.', '',
+             'Unevaluated cases retain empty scores. This is a core-scope reproduction, not a complete eight-dataset replication.',
+             'Machine is excluded from the labeled main comparison under the documented decision in configs/reproduction_scope.json. No further label-based run is required without the original target mapping.', '',
+             '## Dataset coverage', '',
+             '| Dataset | Recorded status | Limitation |', '| --- | --- | --- |']
     for row in audit.to_dict('records'):
         lines.append(f"| {row['dataset']} | {row['status']} | {row['reason']} |")
-    lines.extend(['', '## Chênh lệch quan sát được', '',
-                  '| Dataset | Thuật toán | Metric | Paper | Chạy lại | Sai lệch tuyệt đối | Sai lệch tương đối (%) |',
+    lines.extend(['', '## Largest observed differences', '',
+                  '| Dataset | Algorithm | Metric | Paper | Measured | Absolute error | Relative error (%) |',
                   '| --- | --- | --- | --- | --- | --- | --- |'])
     selected = comparison[comparison.comparison_status == 'confirmed']
     selected = selected.sort_values('absolute_error', ascending=False).head(12)
     for row in selected.to_dict('records'):
         relative = row['relative_error_percent']
-        relative_text = 'không xác định (paper = 0)'
+        relative_text = 'undefined (paper reference = 0)'
         if pd.notna(relative):
             relative_text = f'{relative:.3f}'
         lines.append(f"| {row['dataset']} | {row['algorithm']} | {row['metric']} | "
                      f"{row['reference']:.5f} | {row['reproduced']:.5f} | "
                      f"{row['absolute_error']:.5f} | {relative_text} |")
-    lines.extend(['', '## Cách giải thích', '',
-                  '- perpy 0.1.14/0.2.7 có Min–Max mặc định; chưa xác nhận toàn bộ file và preprocessing tác giả dùng cho Bảng 6.',
-                  '- DPC biết trước số lớp, dùng dc của GDPC theo giao thức nhóm và chọn root rồi gamma; paper không công bố cùng quy tắc tâm này.',
-                  '- GDPC không được ép số cụm về số lớp. Xem n_clusters và n_noise cùng metric; thứ tự mẫu và quy tắc hòa có thể ảnh hưởng kết quả.',
-                  '- K-Means/FCM dùng seed 42 và tham số đã ghi. Khởi tạo, số lần khởi tạo và điều kiện hội tụ của tác giả chưa được xác nhận.',
-                  '- ACC dùng Hungarian và tính điểm nhiễu là sai. ARI/NMI/Homogeneity giữ toàn bộ mẫu, coi -1 là một nhóm dự đoán riêng.',
-                  '- Đây là các nguyên nhân khả dĩ, chưa phải bằng chứng thực nghiệm tách riêng ảnh hưởng từng nguyên nhân. Không dò dc hoặc seed bằng nhãn thật.',
-                  '- ACC chỉ là độ đo bổ sung, không có số tác giả để tính sai lệch. Tham chiếu bằng 0 chỉ có sai lệch tuyệt đối.',
-                  '- NMI Ecoli/FCM in thành 054486 trong PDF: giữ raw text, không đoán thành 0.54486.',
-                  '- W&B offline là bản ghi cục bộ; chưa có URL W&B/Molab công khai. Không coi export HTML là đã xuất bản.', '',
-                  'Mỗi lần fit lưu nhãn, tâm và metadata; manifest ghi cấu hình, nguồn dữ liệu, fingerprint, môi trường và hash code.',
-                  'Runtime chỉ bao quanh fit_predict; không dùng thời gian bảng này làm phép tái hiện Bảng 7 hoặc Hình 9.', ''])
+    lines.extend(['', '## Interpretation', '',
+                  '- perpy includes default min-max scaling. The full author input files and preprocessing used for Table 6 are not verified.',
+                  '- DPC receives the known class count, uses the shared dc and selects the root before gamma-ranked centers. This deterministic policy is a team choice.',
+                  '- GDPC does not receive the class count. Inspect n_clusters and n_noise alongside quality scores. Input order and ties can affect the partition.',
+                  '- K-Means and FCM use seed 42 and their recorded settings. Author initialization, restart counts and convergence settings are not confirmed.',
+                  '- ACC uses Hungarian matching and counts noise as incorrect. ARI, NMI and Homogeneity include all samples, with -1 as a distinct predicted group.',
+                  '- These are possible explanations, not isolated causal experiments. Do not tune dc or seeds against reference labels.',
+                  '- ACC has no paper reference. A zero paper score permits an absolute difference but no relative error.',
+                  '- The printed Ecoli/FCM NMI value 054486 is ambiguous. No decimal point is inferred.',
+                  '- Tracking mode is recorded in the manifest. Artifact upload and anonymous public access are separate checks.', '',
+                  'Each fit saves labels, centers and metadata. The manifest records configuration, sources, input fingerprints, environment and source hashes.',
+                  'Timing covers fit_predict only. These single-fit times do not reproduce the repeated Figure 9 benchmark.', ''])
     Path(output).write_text('\n'.join(lines), encoding='utf-8')
 
 

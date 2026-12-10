@@ -1,19 +1,33 @@
 # Experiment index
 
-Updated 6 December 2026. Run IDs, archives, and current limits are listed below; use the linked CSVs and manifests for exact values.
+Updated 10 December 2026. The selection in `configs/report_evidence.json` is shared
+by the report, validators, and default notebook review paths.
 
-| Experiment | Notebook | Selected evidence | Tracking / publication |
+| Experiment | Notebook | Selected evidence | W&B publication |
 | --- | --- | --- | --- |
-| 01 — Clustering quality / Table 6 | [01 on Colab](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.ipynb) | 28 main successes, four Machine blocked, eight supplemental rows. [Archive and validation](EXPERIMENT01.md). | Historical online W&B run [0atxv3g3](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/0atxv3g3); selected final run is offline. |
-| 02 — Runtime / Figure 9 | [02 on Colab](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/02_runtime_comparison.ipynb) | 50/50 Colab measurements in [the Colab archive](../results/experiment02_colab/20261206T075218409055/). | Historical online W&B run [sal4eejd](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/sal4eejd); selected Colab run has tracking disabled. |
-| 03 — Core-ratio ablation | [03 source](../notebooks/03_ablation_study.py) | Ten validated single-seed configurations. [Results](EXPERIMENT03_04.md). | W&B run `5ub62p5j` is offline; Colab conversion is pending in the follow-up change. |
-| 04 — Iris | [04 source](../notebooks/04_new_dataset.py) | Four validated single-seed fits. [Results](EXPERIMENT03_04.md). | W&B run `zp51lbrv` is offline; Colab conversion is pending in the follow-up change. |
+| 01: clustering quality | [01](../notebooks/01_clustering_performance.ipynb) | 28 eligible main cases, four excluded Machine records, eight separate supplemental cases | [Historical quality](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/sp9lco5c) |
+| 02: repeated runtimes | [02](../notebooks/02_runtime_comparison.ipynb) | 50 Colab timing measurements from 6 December | [Archive publication](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/1m49rggo) |
+| 03: core-ratio ablation | [03](../notebooks/03_ablation_study.ipynb) | Ten configurations from the completed 10 December Colab run | [Completed run](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/ysv6ckc4) |
+| 04: Iris | [04](../notebooks/04_new_dataset.ipynb) | Four fits on all four features from the completed 10 December Colab run | [Completed run](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/fhwu0vjq) |
 
-The shared Forge project is [`datamining-gdpc/gdpc-reproduction`](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction). The online 01/02 runs were read through the authenticated API; anonymous public access returned HTTP 403. The 01/02 Colab notebooks use saved results by default; the CLI ran both read-only and generated the 02 Colab archive. The 03/04 notebooks remain for Colab conversion in the follow-up change.
+All four notebooks default to archive review with disabled tracking. Current
+archive paths passed local Jupyter Run All with HTTP requests and estimator
+fitting blocked. Saved outputs in active notebooks describe that review.
+Original executed Colab 03/04 notebooks remain separately archived. Fresh
+measurement modes require explicit selection and a Colab kernel. See the
+[notebook guide](../notebooks/README.md) for Colab links and authentication.
 
-## Reading the evidence
+The team W&B project is private. Checked-in measurements and inputs permit
+independent review without credentials. W&B links require project access.
 
-- 01 main results: 28 of 32 configurations completed; Machine remains blocked. Eight supplemental Segment-19 and Letter rows stay separate from the paper matrix.
-- 02 has five measured repeats per algorithm/size. GDPC is faster in the selected archive but returns one cluster at 4k and 10k; read runtime with ARI/NMI and cluster counts.
-- 03/04 use one seed per configuration; they are descriptive results for the selected settings.
-- See the [detailed results and limits](EXPERIMENT_RESULTS.md), [run protocol](experimental_protocol.md), and [remaining integration tasks](REMAINING_WORK.md).
+- Machine is excluded under the final core-scope decision because the paper
+  target mapping is unavailable. Coverage is 28/32 original cases, all 28
+  eligible cases. Ecoli/Pendigits definitions differ from the paper.
+- Runtime comparisons apply within the selected CPU environment. GDPC returns
+  one cluster at 4k and 10k, so time ratios must be read alongside quality.
+- Ablation and Iris are single-seed, single-fit experiments.
+- Original-author Pendigits/Letter executions timed out. Missing reference
+  measurements remain unavailable.
+
+See [quality evidence](EXPERIMENT01.md), [runtime evidence](EXPERIMENT02.md),
+[supplemental evidence](EXPERIMENT03_04.md), and the [submission audit](SUBMISSION_AUDIT.md).

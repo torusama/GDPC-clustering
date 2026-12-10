@@ -13,14 +13,6 @@ dist/
 wandb/
 .marimo/
 __marimo__/
-!notebooks/__marimo__/
-notebooks/__marimo__/*
-!notebooks/__marimo__/session/
-notebooks/__marimo__/session/*
-!notebooks/__marimo__/session/01_clustering_performance.py.json
-!notebooks/__marimo__/session/02_runtime_comparison.py.json
-!notebooks/__marimo__/session/03_ablation_study.py.json
-!notebooks/__marimo__/session/04_new_dataset.py.json
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db
@@ -35,8 +27,7 @@ data/processed/*
 openspec/
 .codex/
 misc/
-# Local LaTeX sources and upload archive
-/report/
+# Local upload archive
 /report-source.zip
 
 # Temporary files and tool caches
@@ -50,6 +41,14 @@ misc/
 .mypy_cache/
 .tox/
 .nox/
+node_modules/
+
+# Superseded local experiment copies. Keep selected report evidence publishable.
+/results/experiment01_extension/
+/results/experiment01_review/task06-available-results-20261204/
+/results/experiment01_review/task06-extended-budget-20261204-interim/
+/results/colab/maintenance/
+*.vsix
 
 # Test coverage outputs
 .coverage

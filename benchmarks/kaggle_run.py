@@ -121,11 +121,11 @@ def main():
             environment['WANDB_MODE'] = 'disabled'
             notebook = '03_ablation_study.py' if args.job == '03' else '04_new_dataset.py'
             subprocess.run([sys.executable, '-m', 'marimo', 'export', 'session',
-                            str(root/'notebooks'/notebook), '--force-overwrite', '--no-continue-on-error'],
+                            str(root/'benchmarks/legacy_marimo'/notebook), '--force-overwrite', '--no-continue-on-error'],
                            cwd=root, env=environment, check=True)
-            shutil.copyfile(root/'notebooks/__marimo__/session'/(notebook+'.json'), output/(notebook+'.session.json'))
+            shutil.copyfile(root/'benchmarks/legacy_marimo/__marimo__/session'/(notebook+'.json'), output/(notebook+'.session.json'))
             subprocess.run([sys.executable, '-m', 'marimo', 'export', 'html',
-                            str(root/'notebooks'/notebook), '-o', str(output/'report.html')],
+                            str(root/'benchmarks/legacy_marimo'/notebook), '-o', str(output/'report.html')],
                            cwd=root, env=environment, check=True)
         context['status'] = 'complete'
     except Exception as error:

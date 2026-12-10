@@ -1,0 +1,30 @@
+{
+  "status": "verified_colab_supplemental",
+  "colab_batch": null,
+  "selected": {
+    "01": "results/experiment01_review/task06-kaggle-20261204-final",
+    "02": "results/experiment02_colab/20261206T075218409055",
+    "03": "results/colab/experiment03/experiment-03-20261210T111721147512Z-complete-v0",
+    "04": "results/colab/experiment04/experiment-04-20261210T111838668847Z-complete-v0",
+    "inputs": "results/an_verification/20261210/inputs",
+    "machine": "results/machine_reconstruction/prp-uci-ranges-20261204"
+  },
+  "input_directories": {
+    "03": "results/colab/experiment03/experiment-03-20261210T111721147512Z-complete-v0/verified_inputs",
+    "04": "results/colab/experiment04/experiment-04-20261210T111838668847Z-complete-v0/verified_inputs"
+  },
+  "tracking": {
+    "03": {
+      "run_id": "ysv6ckc4",
+      "run_url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/ysv6ckc4",
+      "artifact": "datamining-gdpc/gdpc-reproduction/experiment-03-20261210T111721147512Z-complete:v0",
+      "run_state": "finished"
+    },
+    "04": {
+      "run_id": "fhwu0vjq",
+      "run_url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/fhwu0vjq",
+      "artifact": "datamining-gdpc/gdpc-reproduction/experiment-04-20261210T111838668847Z-complete:v0",
+      "run_state": "finished"
+    }
+  }
+}

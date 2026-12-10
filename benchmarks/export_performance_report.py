@@ -86,7 +86,7 @@ def main():
         columns = ['dimensions', 'algorithm', 'acc', 'ari', 'nmi', 'homogeneity', 'n_clusters', 'n_noise']
         sections.append('<div class="table">'+machine[columns].to_html(
             index=False, na_rep='—', float_format='{:.6f}'.format)+'</div>')
-    source = Path('notebooks/01_clustering_performance.py').read_text(encoding='utf-8')
+    source = Path('benchmarks/legacy_marimo/01_clustering_performance.py').read_text(encoding='utf-8')
     sections.append('<details><summary>Mã notebook Marimo</summary><pre>'+html.escape(source)+'</pre></details>')
     style = '''body{font:16px/1.6 system-ui,sans-serif;background:#fff;color:#172033;margin:32px auto;max-width:1400px;padding:0 24px}
     h1,h2{color:#16385b}h2{margin-top:42px}.table{overflow:auto;border:1px solid #dbe3ec;border-radius:8px}

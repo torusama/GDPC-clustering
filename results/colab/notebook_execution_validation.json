@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "platform": "win32",
+  "python": "3.11.9",
+  "timestamp": "2026-12-10T15:16:12.602616+00:00",
+  "scope": "Default archive review on local Jupyter. Not a new Colab measurement.",
+  "credentials_required": false,
+  "selected_evidence_unchanged": true,
+  "notebooks": [
+    {
+      "notebook": "01_clustering_performance.ipynb",
+      "source_sha256": "1a8e5785911a1e7a15d79b46f81d1cb8499f4f9b44ed872ab6df19e95bc1cc45",
+      "executed_code_cells": 13,
+      "status": "passed",
+      "mode": "archive",
+      "fresh_measurement": false,
+      "http_and_estimator_fit_blocked": true
+    },
+    {
+      "notebook": "02_runtime_comparison.ipynb",
+      "source_sha256": "4d376fe942354ab58271c0c5d52a0bcdcb42b452c21d2ac8d570f143df342400",
+      "executed_code_cells": 6,
+      "status": "passed",
+      "mode": "archive",
+      "fresh_measurement": false,
+      "http_and_estimator_fit_blocked": true
+    },
+    {
+      "notebook": "03_ablation_study.ipynb",
+      "source_sha256": "ee2eeec267462841e710b0dfa24e59a17a5a8a5986a2490a919de42f6a2aecd0",
+      "executed_code_cells": 9,
+      "status": "passed",
+      "mode": "archive",
+      "fresh_measurement": false,
+      "http_and_estimator_fit_blocked": true
+    },
+    {
+      "notebook": "04_new_dataset.ipynb",
+      "source_sha256": "7282f6fbb6e01d56ba03572c2f4702a5b245bc84c2d060ea84290b2834202f65",
+      "executed_code_cells": 9,
+      "status": "passed",
+      "mode": "archive",
+      "fresh_measurement": false,
+      "http_and_estimator_fit_blocked": true
+    }
+  ]
+}

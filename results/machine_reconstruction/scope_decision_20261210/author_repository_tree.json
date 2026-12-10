@@ -1,0 +1,63 @@
+{
+  "sha": "28b118fdb85e9f72782cf83669fba4602bfd5020",
+  "url": "https://api.github.com/repos/yongbiaoLi/GDPC/git/trees/28b118fdb85e9f72782cf83669fba4602bfd5020",
+  "tree": [
+    {
+      "path": "Compound.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ea86ad6a38042aa77b0ccde17d41ecdb4d57729",
+      "size": 8600,
+      "url": "https://api.github.com/repos/yongbiaoLi/GDPC/git/blobs/0ea86ad6a38042aa77b0ccde17d41ecdb4d57729"
+    },
+    {
+      "path": "GDPC.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe2c41996d9fd63f8b0c01a59b22b8474a194fdf",
+      "size": 1639561,
+      "url": "https://api.github.com/repos/yongbiaoLi/GDPC/git/blobs/fe2c41996d9fd63f8b0c01a59b22b8474a194fdf"
+    },
+    {
+      "path": "GDPC_release.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34ede6c7179d9a009f2be20d677dfa3492b8cac8",
+      "size": 4348,
+      "url": "https://api.github.com/repos/yongbiaoLi/GDPC/git/blobs/34ede6c7179d9a009f2be20d677dfa3492b8cac8"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a83f483e0cb3944c1e042835cfd9dc502977a99",
+      "size": 175,
+      "url": "https://api.github.com/repos/yongbiaoLi/GDPC/git/blobs/0a83f483e0cb3944c1e042835cfd9dc502977a99"
+    },
+    {
+      "path": "Spiral.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e855ae14720e99c22e52e5200a01f020d8872ef",
+      "size": 4200,
+      "url": "https://api.github.com/repos/yongbiaoLi/GDPC/git/blobs/1e855ae14720e99c22e52e5200a01f020d8872ef"
+    },
+    {
+      "path": "lineblobs.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c5f4980fb2614e36c8bdd92b4628e6965605188",
+      "size": 13300,
+      "url": "https://api.github.com/repos/yongbiaoLi/GDPC/git/blobs/5c5f4980fb2614e36c8bdd92b4628e6965605188"
+    },
+    {
+      "path": "threecircles.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1632a9fce23f0733dd6dbab857365964f9ddb3c0",
+      "size": 14950,
+      "url": "https://api.github.com/repos/yongbiaoLi/GDPC/git/blobs/1632a9fce23f0733dd6dbab857365964f9ddb3c0"
+    }
+  ],
+  "truncated": false
+}

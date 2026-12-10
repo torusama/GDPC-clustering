@@ -1,0 +1,10 @@
+{
+  "experiment_id": "03",
+  "mode": "run",
+  "platform": "Google Colab",
+  "git_commit": "adcc64cf0bc433b84078b91102ba3d79181841b0",
+  "thread_limit": 1,
+  "repeats_per_configuration": 1,
+  "validation": "10 configurations, paired data, saved predictions and recomputed metrics",
+  "notebook_sha256": null
+}

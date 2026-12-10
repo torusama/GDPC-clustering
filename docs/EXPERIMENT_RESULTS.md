@@ -1,6 +1,8 @@
 # Experiment results
 
-Updated 6 December 2026. Use the selected archives and manifests below as the source of numerical results; earlier summaries in this repository may describe superseded runs.
+Updated 10 December 2026. `configs/report_evidence.json` owns the selected archives.
+Experiments 03/04 now use the finished online Colab runs downloaded and independently
+verified during the project audit. Historical files remain available for provenance.
 
 ## Experiments
 
@@ -8,16 +10,27 @@ Updated 6 December 2026. Use the selected archives and manifests below as the so
 | --- | --- | --- |
 | 01 — quality / Table 6 | `results/experiment01_review/task06-kaggle-20261204-final/` | 28 successful main configurations, four Machine configurations blocked, and eight supplemental configurations. 36 prediction files and metrics were revalidated. Ecoli and Pendigits differ from the paper's stated data; Machine labels remain unverified. |
 | 02 — runtime / Figure 9 | `results/experiment02_colab/20261206T075218409055/` | Colab CPU run `20261206T075218409055`: 50/50 measurements and 10/10 complete aggregates. GDPC is faster at all sizes, but returns one cluster at 4k and 10k, where ARI/NMI are zero. Treat this as a speed/quality trade-off under the recorded Colab setup, not a general acceleration claim. |
-| 03 — core-ratio ablation | `results/kaggle/downloads/03-v1/results/experiment/` | Ten successful single-seed configurations across Zoo and Two Moons. ARI plateaus from ratio 0.7 in these runs; this does not establish a global optimum. |
-| 04 — Iris | `results/kaggle/downloads/04-v1/results/experiment/` | Four successful single-seed fits. GDPC forms four clusters and marks eight samples as noise; the three baselines receive the known class count. |
+| 03 — core-ratio ablation | W&B run `ysv6ckc4`, downloaded under `results/colab/experiment03/` | Ten verified Colab configurations. ARI plateaus from ratio 0.7 in these inputs. This does not establish a global optimum. |
+| 04 — Iris | W&B run `fhwu0vjq`, downloaded under `results/colab/experiment04/` | Four verified Colab fits. GDPC forms four clusters and marks eight samples as noise. The baselines receive the known class count. |
 
 Experiment 01 has 28/32 completed main cells; the four blocked cells belong to Machine. The separate eight-cell supplement contains Segment-19 and Letter Recognition checks; it does not replace the paper's Segment-18 or Pendigits rows.
 
 ## Tracking and publication
 
-The shared Forge project is [`datamining-gdpc/gdpc-reproduction`](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction). Online runs [Experiment 01](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/0atxv3g3) and [Experiment 02](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/sal4eejd) are readable through the authenticated API. The selected final 01 archive and 03/04 archives are offline W&B runs (`8xdyq1qu`, `5ub62p5j`, `zp51lbrv`). Direct anonymous project access returned HTTP 403, so public visibility is unverified.
+The shared project is [`datamining-gdpc/gdpc-reproduction`](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction).
+Selected archive publications are `sp9lco5c` for 01 and `1m49rggo` for 02.
+Fresh Colab runs [03](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/ysv6ckc4)
+and [04](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/fhwu0vjq)
+are finished and online. Authenticated artifact downloads succeeded. Project
+metadata confirms the team project is private, so anonymous access is unavailable.
 
-The [Colab notebooks 01/02](../notebooks/README.md) run from the public feature branch. Both were executed through Colab CLI in read-only mode, and 02 was also measured in a separate fresh-output run. Experiments 03/04 remain offline and are scheduled for Colab conversion in the follow-up change. See [remaining work](REMAINING_WORK.md).
+The downloaded complete 03/04 artifacts include labels, exact input matrices,
+figures, analysis, source/config and ZIP. The original executed notebooks remain in
+`results/colab/submitted_notebooks/20261210/`, with original measurements and images
+preserved. Active notebooks have English text and explicit review/measurement
+modes. All four default reviews passed local Jupyter execution with HTTP requests
+and estimator fitting blocked. These review outputs add no cloud measurements. See the
+[project audit](SUBMISSION_AUDIT.md) and [run details](EXPERIMENT03_04.md).
 
 ## Reproduction notes
 

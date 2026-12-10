@@ -127,7 +127,7 @@ Tự cài đặt thuật toán dựa trên Mục 3, công thức (4)–(6) và b
 - Nếu không thể xác minh đúng một bộ dữ liệu hoặc một cấu hình, ghi trạng thái chưa tái hiện chính xác; không điền kết quả giả hoặc coi số liệu thay thế là số liệu tương đương.
 - Lưu cấu hình và kết quả trên W&B; xây dựng notebook Colab và xác minh truy cập công khai.
 
-**Đầu ra:** `notebooks/01_clustering_performance.py`, `results/clustering_performance.csv`, `results/clustering_comparison.csv`.
+**Đầu ra:** `notebooks/01_clustering_performance.ipynb`, `results/clustering_performance.csv`, `results/clustering_comparison.csv`.
 
 ### TASK 07 — Experiment 02: Tái hiện tốc độ xử lý
 
@@ -141,7 +141,7 @@ Tự cài đặt thuật toán dựa trên Mục 3, công thức (4)–(6) và b
 - Tái tạo biểu đồ Hình 9; đối chiếu xu hướng và sai lệch với bài báo. Nếu chỉ đọc được thời gian xấp xỉ từ hình, đánh dấu là số liệu ước lượng.
 - Lưu kết quả trên W&B; xây dựng notebook Colab và xác minh truy cập công khai.
 
-**Đầu ra:** `notebooks/02_runtime_comparison.py`, `results/runtime_comparison.csv`, `figures/runtime_comparison.png`.
+**Đầu ra:** `notebooks/02_runtime_comparison.ipynb`, `results/runtime_comparison.csv`, `figures/runtime_comparison.png`.
 
 ### TASK 08 — Experiment 03: Khảo sát thành phần kỹ thuật
 
@@ -157,7 +157,7 @@ Khảo sát tỷ lệ 70% dùng để xác định ngưỡng mật độ nhóm l
 - Không thay bằng khảo sát riêng `dc`, vì tác giả đã thực hiện nội dung này trong Bảng 8.
 - Lưu kết quả trên W&B; xây dựng notebook Colab và xác minh truy cập công khai.
 
-**Đầu ra:** `notebooks/03_ablation_study.py`, `results/ablation_study.csv`, `figures/ablation_study.png`.
+**Đầu ra:** `notebooks/03_ablation_study.ipynb`, `results/ablation_study.csv`, `figures/ablation_study.png`.
 
 ### TASK 09 — Experiment 04: Đánh giá trên tập dữ liệu mới
 
@@ -170,7 +170,7 @@ Khảo sát tỷ lệ 70% dùng để xác định ngưỡng mật độ nhóm l
 - Phân tích khả năng áp dụng trên dữ liệu mới và những hạn chế quan sát được.
 - Lưu kết quả trên W&B; xây dựng notebook Colab và xác minh truy cập công khai.
 
-**Đầu ra:** `notebooks/04_new_dataset.py`, `results/new_dataset.csv`, `figures/new_dataset_comparison.png`.
+**Đầu ra:** `notebooks/04_new_dataset.ipynb`, `results/new_dataset.csv`, `figures/new_dataset_comparison.png`.
 
 ### TASK 10 — Final Integration: Tích hợp và hoàn thiện dự án
 

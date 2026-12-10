@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "defaults": {
+    "random_state": 42,
+    "gdpc_core_ratio": 0.7,
+    "noise_label": -1,
+    "wandb_project": "gdpc-reproduction"
+  },
+  "experiments": {
+    "01": {
+      "title": "Clustering performance",
+      "task": "06",
+      "reference": "Table 6",
+      "datasets": [
+        "zoo",
+        "thyroid",
+        "ecoli",
+        "machine",
+        "hayes_roth",
+        "sobar_72",
+        "segment",
+        "pendigits"
+      ],
+      "algorithms": [
+        "gdpc",
+        "dpc",
+        "kmeans",
+        "fcm"
+      ],
+      "metrics": [
+        "ari",
+        "nmi",
+        "homogeneity",
+        "acc"
+      ],
+      "status": "implemented_with_documented_deviations",
+      "preprocessing": "minmax",
+      "random_state": 42,
+      "parameter_source": "team protocol; paper GDPC dc for experiment 01",
+      "baselines": {
+        "kmeans": {
+          "n_init": 10,
+          "max_iter": 300,
+          "tol": 0.0001
+        },
+        "fcm": {
+          "m": 2.0,
+          "max_iter": 300,
+          "tol": 1e-05
+        },
+        "dpc": {
+          "dc_policy": "same_as_gdpc",
+          "center_policy": "density_root_then_gamma_descending"
+        }
+      },
+      "supplemental_datasets": [
+        "segment19",
+        "letter"
+      ],
+      "author_reference_directory": "results/author_reference/task06-extended-budget-20261204"
+    },
+    "02": {
+      "title": "Runtime comparison",
+      "task": "07",
+      "reference": "Figure 9",
+      "datasets": [
+        "two_moons"
+      ],
+      "sample_sizes": [
+        2000,
+        4000,
+        6000,
+        8000,
+        10000
+      ],
+      "algorithms": [
+        "gdpc",
+        "dpc"
+      ],
+      "repeats": 5,
+      "noise": 0.05,
+      "dc": 0.1,
+      "metrics": [
+        "runtime_seconds",
+        "acc",
+        "ari",
+        "nmi"
+      ],
+      "status": "planned",
+      "preprocessing": "minmax",
+      "random_state": 42,
+      "parameter_source": "team protocol; paper GDPC dc for experiment 01",
+      "shuffle": true,
+      "warmup": 1
+    },
+    "03": {
+      "title": "Core ratio sensitivity",
+      "task": "08",
+      "datasets": [
+        "zoo",
+        "two_moons"
+      ],
+      "algorithms": [
+        "gdpc"
+      ],
+      "core_ratios": [
+        0.3,
+        0.5,
+        0.7,
+        0.9,
+        1.0
+      ],
+      "reference_ratio": 0.7,
+      "two_moons_n_samples": 2000,
+      "two_moons_noise": 0.05,
+      "two_moons_dc": 0.1,
+      "metrics": [
+        "acc",
+        "ari",
+        "nmi",
+        "homogeneity",
+        "runtime_seconds",
+        "n_clusters",
+        "n_core_groups",
+        "n_boundary_groups",
+        "n_noise"
+      ],
+      "status": "measured_on_kaggle",
+      "preprocessing": "minmax",
+      "random_state": 42,
+      "parameter_source": "team protocol; Two Moons fixed to experiment 02 settings"
+    },
+    "04": {
+      "title": "New dataset",
+      "task": "09",
+      "datasets": [
+        "iris"
+      ],
+      "algorithms": [
+        "gdpc",
+        "dpc",
+        "kmeans",
+        "fcm"
+      ],
+      "gdpc_dc_policy": "quantile_of_positive_pairwise_distances_on_minmax_X",
+      "metrics": [
+        "acc",
+        "ari",
+        "nmi",
+        "homogeneity",
+        "runtime_seconds"
+      ],
+      "status": "measured_on_kaggle",
+      "gdpc_dc_quantile": 0.02,
+      "preprocessing": "minmax",
+      "random_state": 42,
+      "parameter_source": "team protocol; fixed 2% quantile before evaluation, no label search"
+    }
+  }
+}

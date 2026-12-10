@@ -1,0 +1,143 @@
+{
+  "status": "verified",
+  "checked_at_utc": "2026-12-10T13:52:32.882658+00:00",
+  "model_fits": 0,
+  "selected_experiments": {
+    "01": {
+      "archive": "results/experiment01_review/task06-kaggle-20261204-final",
+      "rows": 40,
+      "status_counts": {
+        "success": 36,
+        "blocked": 4
+      },
+      "manifest_sha256": "521ac0d0a91d4dab7efcd60d4bb2a9824f44f0db2d31edd6cb0d7519911f051d",
+      "results_sha256": "2ca30f5c41915a96db737e4db309d545775fd2456bcf5df81eaa099c174b1fc2",
+      "predictions_verified": 36,
+      "maximum_metric_error": 1.1102230246251565e-16,
+      "prediction_sha256": {
+        "predictions/zoo_gdpc.json": "003e789bffa86c8c4f43d3ba583db4178f59c5114dddefa47dd60745156b3cc2",
+        "predictions/zoo_dpc.json": "73896569c0a7db18249b2fedf4b92aaf0d64a7bebb8d684609d6fe136c0045ad",
+        "predictions/zoo_kmeans.json": "232e1cbe7a3c20faf237e03cfe363121416802615116ed6779243a55460263e4",
+        "predictions/zoo_fcm.json": "ee8e1d861559c4f2de85ece143f17b0ef2b420eee708d144157c5cd16815f2bd",
+        "predictions/thyroid_gdpc.json": "508346d60db798faabd7ea04593a2fe7c7ceff109c8e31329edab091de274f8b",
+        "predictions/thyroid_dpc.json": "da7942fbea79c3951d4ca435cd1c8ab0c4dd4e647b4c49fed774de3910e7393f",
+        "predictions/thyroid_kmeans.json": "a7b9908322135adfc06c89380369e64c85de81d0302c476e89c419e4779e1269",
+        "predictions/thyroid_fcm.json": "5c5298856d47b03768e0adb534ceb06b646c2f9321eac892a0c1d472b464578b",
+        "predictions/ecoli_gdpc.json": "d94b9b3ef86f8c5054426bba0894a0f23b68066ed0f7968dbaab4526da2a82e3",
+        "predictions/ecoli_dpc.json": "ec8a886d133d8c7433a091c6ade50e090d3b28e2eb91561b08d9aff91dc7bc07",
+        "predictions/ecoli_kmeans.json": "714cf74573bfd1913d9dce1faf568edf0833b8fd296e97cf3a6838e130f0e4bb",
+        "predictions/ecoli_fcm.json": "bdbf65fc74f68e0bc003114a1628cf4bdfd0707642ea1154e7df24fb2e0ca1f5",
+        "predictions/hayes_roth_gdpc.json": "bb5f1d94f51ddde75bc0ef0e97529810fe1cb5b37b69d5eba99338c92c8156a4",
+        "predictions/hayes_roth_dpc.json": "d7a594d182ab3e58b1c36995d29ce30ec4ef0e694c2753a4611f53a0bb1ef922",
+        "predictions/hayes_roth_kmeans.json": "369b73277261329c6c38acb6b9ad40cd5c26589652a6529f768ad2294e9a3ec8",
+        "predictions/hayes_roth_fcm.json": "98410397f08ea915656801d535f6835ca355c72a2d8f0f7cd5c54b665e92f9aa",
+        "predictions/sobar_72_gdpc.json": "5d07ae4ad863c6e2654bdb6a237dabcb6c4abfa6c829b69669f7ab9d0c0a38df",
+        "predictions/sobar_72_dpc.json": "252d5b18c12f29d4d1325a44c6999491802b8521e9a0ceaa6dda796b887e8b8e",
+        "predictions/sobar_72_kmeans.json": "94391cae8a6f15be1e6eedffae1b5a343e2604f9bc3ce490cb75c239e3892980",
+        "predictions/sobar_72_fcm.json": "957ce85d42701842dc37e39d9960f87313375af139a5ffab8e77db8151b1496c",
+        "predictions/segment_gdpc.json": "dc2b40a01c482cd3a95a6e7db4eda16c9cce90acceec8d3bc1f02de380468e4f",
+        "predictions/segment_dpc.json": "8f7aac216ff685358795197071d87c646a9575d186ebd155fa850b4d4a2e1066",
+        "predictions/segment_kmeans.json": "0e0fa47ee8fb7f553907ceb58bca069685b90349f77e6f5506e2e7aaad0491d1",
+        "predictions/segment_fcm.json": "0e6dce18187c56dc088228d573dc6e23ed36793a46d6d185ce95fe54776d6131",
+        "predictions/pendigits_gdpc.json": "b9afa072ae2e1c80785871b88d0c6c252266c1158a9cb96a6f3110df86954c12",
+        "predictions/pendigits_dpc.json": "039937834b3e6ddda4d383372ae5743cd795f96f05fc42a8ac645322b5802b7d",
+        "predictions/pendigits_kmeans.json": "0d5b8123d6cca071da969a60557cf9f76bd869cacd161543939088c7b931bc0b",
+        "predictions/pendigits_fcm.json": "e98e70ab3e82eab513a68c6afe30af202725fa9cb5296d6828ebb0b209b06080",
+        "predictions/segment19_gdpc.json": "a467336415595ac2b09ab64e788e55a3118b2a2d82b1a4cff95cf221652c0b8d",
+        "predictions/segment19_dpc.json": "8a772914e6dc99952f26b26d55c6e13c9ed34e6837ca07466606ba72dd287e62",
+        "predictions/segment19_kmeans.json": "7c06de3801ecc602d071a689194a9b30a64626ca5aa118cc4a7f8f24f8ce3ade",
+        "predictions/segment19_fcm.json": "bf797b2f4a978ef71dc55a6fb90890bfe6d6014ac83ec297442ff6830792f74f",
+        "predictions/letter_gdpc.json": "14f864f3408fe5ea1dfa44751e858d47eb8840bf47415cb074565fca40027220",
+        "predictions/letter_dpc.json": "29a90d5d136edfd6cae68e0b0db695008333471b5d0e5ab832c063ce777d1fc0",
+        "predictions/letter_kmeans.json": "b895119d593bd94e5a7b557d57430e8154d52c8bd90f1f5c8a06ae833f3ea16c",
+        "predictions/letter_fcm.json": "1ef907c76cbf1bdc92a27833c0127520d9c349a0a36a53c5b93adf235909e050"
+      },
+      "dataset_fingerprints": {
+        "zoo": "30c50e88a616c2c9fcd70fab9cfd147fb84c92cccf795c946b2cf96ce17348b4",
+        "thyroid": "c8e24c2024466251cee9626769bd3ca9b8ec6e399be22422faa7513d5ce89657",
+        "ecoli": "7aa00d48296c74fe10dfb24f636c9988c4db2e45be49b58ad44214e5e75060b7",
+        "hayes_roth": "702eca83882269d335434ded12ff2838c1cb7a18accb0a44d0ad12a9472dae8f",
+        "sobar_72": "16154da0d2e434b3146aaec8a305e081218c618f562be3c967cba5f6b55f39bc",
+        "segment": "c54266f675f7baabaf832e8a2e2e06dd93fc4a4210243012e40fa7548bb7d25d",
+        "pendigits": "68096bfa8a1cdaddecfda6ee028f2a1ee09adbda015bee33fb2bc6ab6598e16f",
+        "segment19": "6d666c53ec3142e6e621b008763a55d43314444667310db2398541813c6f709c",
+        "letter": "04ab3aae7ec81adf00f46231d95192c08dfa54246a9021d5eb0278ba8fff5e17"
+      }
+    },
+    "03": {
+      "archive": "results/colab/experiment03/experiment-03-20261210T111721147512Z-complete-v0",
+      "rows": 10,
+      "status_counts": {
+        "success": 10
+      },
+      "manifest_sha256": "692cc4e4740ce33452bed09dd466b670cb3e5466e85f790d7b2e7e8d45367c5c",
+      "results_sha256": "bc252fd2dd1498fa042b18f69d484e8a701a72fbf5d8b98451fdb0ea4eeb2985",
+      "predictions_verified": 10,
+      "maximum_metric_error": 1.1102230246251565e-16,
+      "prediction_sha256": {
+        "predictions/zoo_gdpc_0.3.json": "4db919625cdd47c677e9814341a80c3d5882346b927ea9ec64e0c7d01fb47061",
+        "predictions/zoo_gdpc_0.5.json": "bb28ddb17a9e07a6d3fd743ef8475e839f19715635ca527d63ed04f12dd56f81",
+        "predictions/zoo_gdpc_0.7.json": "95b1be18f1cd113db150d1039d89e1e9ce58a68b53d94c12737d01a5e3d4c3d2",
+        "predictions/zoo_gdpc_0.9.json": "71970dd8d69dbb457ab1387754809748e0b6462791c042ecea36fe5a89d5c265",
+        "predictions/zoo_gdpc_1.json": "789e5ceec6ec7d981a1cb27d500145680dfa9da1055ef2d4c9e25882792f0176",
+        "predictions/two_moons_gdpc_0.3.json": "3975da18acd072ac73116b069d9549cb5bc5eb223e67ac5c76150a8b0efc3c94",
+        "predictions/two_moons_gdpc_0.5.json": "34f96929892bdc8a3721b9a2bd92eb9426b8977684f8ff95c250452a3e2cdbcf",
+        "predictions/two_moons_gdpc_0.7.json": "bf135448c21500aba836c4e3bf82427ea48f4744e1f40f5f41149138703db82d",
+        "predictions/two_moons_gdpc_0.9.json": "5738de75ef287c24f394b7c545441af1397169b37d23016ea6a86aa3fd5e1d65",
+        "predictions/two_moons_gdpc_1.json": "88eb6c73f8840adb96ab7dd33b9bf2903ecbd5051651316597afa820a9aae20d"
+      },
+      "dataset_fingerprints": {
+        "zoo": "1b40a2582a2154f6bae273edc27cc43d781794d0d26d1d5fe39483a2c3c29f70",
+        "two_moons": "66de87001a57ac9289a1a022ec36e0de1d42b4f76ae665996c7ac5df18e7861f"
+      }
+    },
+    "04": {
+      "archive": "results/colab/experiment04/experiment-04-20261210T111838668847Z-complete-v0",
+      "rows": 4,
+      "status_counts": {
+        "success": 4
+      },
+      "manifest_sha256": "c633a6b7166dffc218f22de72dd3b924af1de279d1844d2babf4f40820251b51",
+      "results_sha256": "67a37e4e8beebe7ae09a72ca4d49fa1b6710e406db599fd6396f111eaae9fd5f",
+      "predictions_verified": 4,
+      "maximum_metric_error": 0.0,
+      "prediction_sha256": {
+        "predictions/iris_gdpc_0.7.json": "f195dc6c0a527c6edecf410efa6365f6e66ef99a6131ac8c6e6952987a610623",
+        "predictions/iris_dpc_0.7.json": "f455c5f0edb527d44ebd390f02e0c2459166d74c8f167e5f019120f914e43780",
+        "predictions/iris_kmeans_0.7.json": "1bb0c82b61af4c7b09a81c18b82581c665b2e6ccade234af4a8227f3608be405",
+        "predictions/iris_fcm_0.7.json": "cdd15f857d2ae30a4b452a07cb76b35cc73c4f69b5036460d5bffe4509b2c20d"
+      },
+      "dataset_fingerprints": {
+        "iris": "a16d6ec6f5a920d1ac569e61cfabc3545b6cc9f8015fc670330b71f95d91832b"
+      }
+    },
+    "02": {
+      "archive": "results/experiment02_colab/20261206T075218409055",
+      "measurements_verified": 50,
+      "results_sha256": "ffa45dde4043c1e5b950336d4f9f31daec49238fffaadc6f88ea000e8dca68af",
+      "summary_sha256": "e410d0486141ad7d36240b9c80181fcce07afff01ff2708715b624fb2a22f4fc",
+      "validation_scope": "timing rows and summary; saved predictions are unavailable"
+    }
+  },
+  "scope_decision": {
+    "status": "resolved_by_documented_exclusion",
+    "scope": "core",
+    "coverage": {
+      "original_main_cases": 32,
+      "eligible_main_cases": 28,
+      "verified_main_successes": 28,
+      "excluded_machine_cases": 4,
+      "main_dataset_coverage": "7/8",
+      "original_case_coverage_percent": 87.5,
+      "separate_supplemental_cases": 8
+    },
+    "decision_record": "results/machine_reconstruction/scope_decision_20261210/decision.json",
+    "requires_machine_run": false,
+    "full_paper_reproduction": false
+  },
+  "scientific_limits": [
+    "machine_paper_labels",
+    "ecoli_and_pendigits_paper_shapes",
+    "author_code_pendigits_and_letter_timeouts"
+  ]
+}

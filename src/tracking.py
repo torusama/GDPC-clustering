@@ -22,6 +22,19 @@ def tracking_run(name: str, config: Mapping[str, Any], *, mode: Optional[str] = 
     if selected == "disabled":
         yield None
         return
+    if selected == "online":
+        # Fail before wandb.init can fall back to an interactive login menu.
+        # Notebook setup supplies the local .env through VS Code for Colab.
+        from pathlib import Path
+        from dotenv import dotenv_values
+
+        for key, value in dotenv_values(Path(__file__).resolve().parents[1] / ".env").items():
+            if key.startswith("WANDB_") and value and not os.getenv(key, "").strip():
+                os.environ[key] = value
+        if not os.getenv("WANDB_API_KEY", "").strip():
+            raise RuntimeError(
+                "WANDB_API_KEY is missing. Run the notebook setup to load the project's .env before online tracking."
+            )
     import wandb
 
     run = wandb.init(project=os.getenv("WANDB_PROJECT", "gdpc-reproduction"), entity=os.getenv("WANDB_ENTITY") or None, name=name, config=dict(config), mode=selected)

@@ -1,5 +1,14 @@
 # Phát work handoff
 
+**Current delivery update, 10 December 2026:** all four active notebooks default
+to archive review and passed local Jupyter Run All without credentials, HTTP
+requests or estimator fits. Selected 03/04 evidence is from completed Colab runs
+`ysv6ckc4` and `fhwu0vjq`. Their complete artifacts and original executed
+notebooks are checked in. Fresh measurement modes require an explicit selection
+and Colab. The team W&B project is private. See the [current notebook guide](../notebooks/README.md)
+and [submission audit](SUBMISSION_AUDIT.md). Older handoff notes below retain their
+historical context and do not define the current notebook defaults.
+
 Members: Võ Tấn An (24127318), Trịnh Tấn Phát (24127485).
 
 ## Current implementation and evidence
@@ -17,7 +26,7 @@ The shared Forge W&B project is [`datamining-gdpc/gdpc-reproduction`](https://fo
 
 Colab notebooks 01/02 read saved results by default. A fresh run requires `GDPC_RUN_EXPERIMENT=1`; set `GDPC_RESULTS_DIR` to a new, empty output directory so existing evidence is preserved. `GDPC_REUSE_ARCHIVE` selects another saved archive. W&B can be disabled or set to offline through `WANDB_MODE`.
 
-The updated [01](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.ipynb) and [02](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/02_runtime_comparison.ipynb) notebooks run on Google Colab. Colab CLI completed 01/02 read-only Run All; it also ran the full 02 measurement batch. Converting the 03/04 notebooks is part of the follow-up change.
+The updated [01](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/main/notebooks/01_clustering_performance.ipynb) and [02](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/main/notebooks/02_runtime_comparison.ipynb) notebooks run on Google Colab. Colab CLI completed 01/02 read-only Run All; it also ran the full 02 measurement batch. Converting the 03/04 notebooks is part of the follow-up change.
 
 ## Report and remaining limits
 

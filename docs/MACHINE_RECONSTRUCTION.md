@@ -1,5 +1,31 @@
 # Machine: paper công bố gì và cách tái dựng có cơ sở
 
+## Final decision — 10 December 2026
+
+Machine is **excluded from the labeled main reproduction under the core-scope
+option**, rather than left as a pending run. This decision is recorded in
+[reproduction_scope.json](../configs/reproduction_scope.json) and the
+[primary-source decision record](../results/machine_reconstruction/scope_decision_20261210/decision.json).
+
+The paper's 209/7/8 shape does not specify an eight-class target vector. UCI's
+source documentation explicitly describes PRP as continuously valued. A fresh
+check of the author repository at tree `28b118fdb85e9f72782cf83669fba4602bfd5020`
+finds the release code and four synthetic datasets, with no processed Machine
+labels. The PRP interval hypothesis below has already been executed and all ten
+prediction sets verified. It cannot identify the paper's missing mapping.
+
+The report therefore evaluates 28/28 eligible main cases on seven datasets,
+covering 28/32 originally planned cases (87.5%). The four excluded entries remain
+visible with no invented external scores. Supplemental Letter/Segment cases do
+not increase this coverage. No additional Machine Colab run or label-threshold
+search is required. Exact Machine reproduction can reopen only if the original
+target labels or an explicit author mapping becomes available.
+
+This closes the handling decision without claiming the missing scientific fact
+has been recovered. The report presents the investigation, its failure to
+establish equivalence, and the consequences for the scope and conclusions.
+The dated sections below are retained as the investigation history.
+
 ## Kết luận ngày 04/12/2026
 
 Đã tìm được **quy tắc tám khoảng PRP được UCI công bố**, tạo một nhánh Machine chạy được với nhãn được định nghĩa rõ. Nhánh `7d` có đúng 209 mẫu, bảy đặc trưng và tám khoảng nhãn, khớp ba con số trong Bảng 5. Tuy nhiên paper không xác nhận đã dùng quy tắc này; chạy hàm tác giả với giả thuyết đó chưa khớp Bảng 6. Vì vậy đây là **kiểm chứng giả thuyết tái dựng**, chưa phải khôi phục được bộ nhãn/preprocessing gốc của paper.
@@ -69,7 +95,7 @@ Nhánh 6d cho GDPC nhóm và hàm tác giả cùng điểm đánh giá với 7d 
 
 Hàng Machine chính tiếp tục ghi **chưa xác minh nhãn/preprocessing paper**, không đổi các ô thiếu thành 0. Bảng phụ này cung cấp kết quả thật có thể tái lập, thay vì để phần xử lý Machine chỉ có một ghi chú blocked. Những thực nghiệm còn lại và Iris không cần đợi vấn đề Machine để hoàn thiện.
 
-Phụ lục đã được ghép vào [HTML Experiment 01 hiện hành](../results/experiment01_review/task06-available-results-20261204/report.html) và notebook 01; session đã được xuất lại từ CSV. Finalizer sẽ nhận diện archive này để đính kèm nguyên bản vào review sau khi các job Kaggle kết thúc. Kết quả fit chính không thay đổi. Có thể chỉ định archive khác bằng `--machine-review`; công cụ từ chối thay thế một snapshot phụ lục khác đã có trong cùng review.
+Phụ lục đã được ghép vào [HTML Experiment 01 hiện hành](../results/experiment01_review/task06-kaggle-20261204-final/report.html) và notebook 01; session đã được xuất lại từ CSV. Finalizer sẽ nhận diện archive này để đính kèm nguyên bản vào review sau khi các job Kaggle kết thúc. Kết quả fit chính không thay đổi. Có thể chỉ định archive khác bằng `--machine-review`; công cụ từ chối thay thế một snapshot phụ lục khác đã có trong cùng review.
 
 W&B đã lưu **offline run `qou6ftai`** gồm bảng 10 lượt, nhãn dự đoán, raw, metadata và source snapshot; chỉ ghi lại phép đo đã có, không fit thêm. [Biên nhận tracking](../results/machine_reconstruction/prp-uci-ranges-20261204-tracking.json). Chưa đồng bộ lên project công khai.
 

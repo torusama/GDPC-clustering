@@ -1,0 +1,16 @@
+{
+  "name": "gdpc-env-bridge",
+  "displayName": "GDPC local .env for Colab",
+  "description": "Load this project's local W&B settings when its notebooks run on Colab in VS Code.",
+  "version": "0.2.0",
+  "publisher": "gdpc-local",
+  "engines": {"vscode": "^1.99.0"},
+  "categories": ["Notebooks"],
+  "activationEvents": ["onNotebook:jupyter-notebook"],
+  "extensionKind": ["ui"],
+  "extensionDependencies": ["google.colab"],
+  "main": "./extension.js",
+  "capabilities": {"untrustedWorkspaces": {"supported": false}},
+  "scripts": {"test": "node --test bridge.test.js"},
+  "dependencies": {"dotenv": "^16.6.1"}
+}

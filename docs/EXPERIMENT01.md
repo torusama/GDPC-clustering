@@ -10,15 +10,15 @@ Run cuối: **20261204T085555358899**, ngày 04/12/2026, W&B offline **8xdyq1qu*
 
 - [Báo cáo HTML hiện hành, có timeout Kaggle và phụ lục Machine PRP](../results/experiment01_review/task06-kaggle-20261204-final/report.html)
 - [Machine: nguồn tám khoảng PRP, kết quả hai schema và giới hạn](MACHINE_RECONSTRUCTION.md)
-- [Báo cáo snapshot gốc của 36 lượt nhóm](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/report.html)
-- [Notebook Experiment 01 trên Colab](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.ipynb)
-- [28 lượt chính và 4 lượt bị chặn](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/main_results.csv)
-- [8 lượt bổ sung: Segment19 và Letter](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/supplemental_results.csv)
-- [Bảng điểm paper/chạy lại/sai lệch](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/table6_comparison.csv)
+- [Báo cáo snapshot gốc của 36 lượt nhóm](../results/experiment01_review/task06-kaggle-20261204-final/report.html)
+- [Notebook Experiment 01 trên Colab](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/main/notebooks/01_clustering_performance.ipynb)
+- [28 lượt chính và 4 lượt bị chặn](../results/experiment01_review/task06-kaggle-20261204-final/main_results.csv)
+- [8 lượt bổ sung: Segment19 và Letter](../results/experiment01_review/task06-kaggle-20261204-final/supplemental_results.csv)
+- [Bảng điểm paper/chạy lại/sai lệch](../results/experiment01_review/task06-kaggle-20261204-final/table6_comparison.csv)
 - [Ba nguồn: paper / chạy code tác giả / code nhóm](../results/experiment01_review/task06-kaggle-20261204-final/author_comparison.csv)
-- [Kiểm tra dữ liệu và provenance](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/dataset_audit.csv)
-- [Phân tích tự sinh từ kết quả đo](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/analysis.md)
-- [Bằng chứng xác minh cuối](../results/experiment01_extension/task06-final-20261204/runs/20261204T085555358899/validation.json)
+- [Kiểm tra dữ liệu và provenance](../results/experiment01_review/task06-kaggle-20261204-final/dataset_audit.csv)
+- [Phân tích tự sinh từ kết quả đo](../results/experiment01_review/task06-kaggle-20261204-final/analysis.md)
+- [Bằng chứng xác minh cuối](../results/experiment01_review/task06-kaggle-20261204-final/validation.json)
 - [Điều tra nguồn dữ liệu và mã tác giả](TASK06_INVESTIGATION.md)
 
 ## Dữ liệu đã xử lý
@@ -80,7 +80,7 @@ Lượt đầu implementation GDPC cũ đang xử lý Letter sau 852,91 giây đ
 
 ## Google Colab
 
-Open the [Experiment 01 notebook in Colab](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.ipynb) and choose **Run all**. The default path reads the selected archive without refitting or W&B login. Colab CLI ran the notebook's full read-only path successfully; saved results are under `results/experiment01_review/task06-kaggle-20261204-final/`.
+Open the [Experiment 01 notebook in Colab](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/main/notebooks/01_clustering_performance.ipynb) and choose **Run all**. The default path reads the selected archive without refitting or W&B login. Colab CLI ran the notebook's full read-only path successfully; saved results are under `results/experiment01_review/task06-kaggle-20261204-final/`.
 
 To collect a new batch, explicitly set `GDPC_RUN_EXPERIMENT=1` and provide a new `GDPC_RESULTS_DIR`. Keep `WANDB_MODE=disabled` for a credential-free run. The existing result archive remains immutable.
 
@@ -90,7 +90,7 @@ To collect a new batch, explicitly set `GDPC_RUN_EXPERIMENT=1` and provide a new
 
 The shared Forge project is [`datamining-gdpc/gdpc-reproduction`](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction). The historical online Experiment 01 run is [0atxv3g3](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/0atxv3g3); the selected final archive is offline run `8xdyq1qu`. The 03/04 runs are also offline. Online access was verified through the authenticated API; direct anonymous access returned HTTP 403. Keep `.env` local and do not add its API key to GitHub secrets unless a workflow needs it.
 
-The public [01](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/01_clustering_performance.ipynb) and [02](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/feat/implement-phat-assigned-work/notebooks/02_runtime_comparison.ipynb) Colab notebooks were run through Colab CLI. The selected Experiment 02 measurement is recorded separately at `results/experiment02_colab/20261206T075218409055/`. The user will upload the report source to Overleaf. See [current experiment status](experiments.md).
+The public [01](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/main/notebooks/01_clustering_performance.ipynb) and [02](https://colab.research.google.com/github/torusama/GDPC-clustering/blob/main/notebooks/02_runtime_comparison.ipynb) Colab notebooks were run through Colab CLI. The selected Experiment 02 measurement is recorded separately at `results/experiment02_colab/20261206T075218409055/`. The user will upload the report source to Overleaf. See [current experiment status](experiments.md).
 
 - Bộ test và session Run All được kiểm tra lại cho phiên bản hiện tại; kết quả kiểm tra mới nhất xem [bằng chứng bàn giao](../results/experiment01_review/task06-kaggle-20261204-final/validation_handoff.json).
 - Tính lại bốn metric từ đủ **36 file nhãn**: khớp CSV trong 1e-12; fingerprints và source hashes khớp.

@@ -1,0 +1,75 @@
+{
+  "status": "resolved_by_documented_exclusion",
+  "decided_at_utc": "2026-12-10T13:48:29.567686+00:00",
+  "reproduction_scope": "core",
+  "dataset": "machine",
+  "decision": "Exclude Machine from the labeled main reproduction. Do not request another label-based run.",
+  "reason": "The paper reports 209 samples, 7 dimensions and 8 clusters but does not provide the target-label vector or mapping. UCI supplies a continuous regression target. The current public author repository supplies code and synthetic data, not the processed Machine labels.",
+  "paper_pages": [
+    7,
+    9,
+    12,
+    13
+  ],
+  "sources": {
+    "paper": {
+      "path": "paper/paper.pdf",
+      "sha256": "ca8bc1c94082824cee1b24d49e3182c915d28b7e01d9a2e1c4292f3b28c2002f"
+    },
+    "uci": {
+      "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/cpu-performance/machine.names",
+      "sha256": "2f374e30eb5d8cc144746f9c534e17f7c2b7b195ce89deba9d4ebd1ab1364c54"
+    },
+    "author_repository": {
+      "url": "https://github.com/yongbiaoLi/GDPC",
+      "tree_sha": "28b118fdb85e9f72782cf83669fba4602bfd5020",
+      "paths": [
+        "Compound.txt",
+        "GDPC.pdf",
+        "GDPC_release.py",
+        "README.md",
+        "Spiral.txt",
+        "lineblobs.txt",
+        "threecircles.txt"
+      ]
+    }
+  },
+  "investigated_alternative": {
+    "archive": "results/machine_reconstruction/prp-uci-ranges-20261204",
+    "label_rule": "Eight PRP histogram intervals listed by UCI",
+    "feature_variants": [
+      "six hardware features",
+      "six hardware features plus ERP"
+    ],
+    "verification": {
+      "prediction_sets_verified": 10,
+      "paper_labels_verified": false
+    },
+    "gdpc_7d": {
+      "acc": 0.6172248803827751,
+      "ari": 0.2392918389218804,
+      "nmi": 0.3124103438585336,
+      "homogeneity": 0.2215507579997902
+    },
+    "paper_label_equivalence": "not established",
+    "interpretation": "A source-defined exploratory partition only. Metric disagreement cannot identify the missing paper labels. ERP can act as a performance proxy."
+  },
+  "coverage": {
+    "original_main_cases": 32,
+    "eligible_main_cases": 28,
+    "verified_main_successes": 28,
+    "excluded_machine_cases": 4,
+    "main_dataset_coverage": "7/8",
+    "original_case_coverage_percent": 87.5,
+    "separate_supplemental_cases": 8
+  },
+  "reporting_policy": [
+    "Keep the four original blocked rows in immutable measurement archives.",
+    "Present them as not evaluated under the documented scope decision.",
+    "Do not calculate Machine paper-relative errors or include it in aggregate method rankings.",
+    "Use Table 6 quality comparison, Figure 9 runtime experiment, ablation and Iris as the declared core scope.",
+    "Do not claim full reproduction or infer class labels from desired metric values."
+  ],
+  "reopen_only_if": "The original processed target-label vector or an explicit author label construction becomes available.",
+  "requires_user_colab_run": false
+}

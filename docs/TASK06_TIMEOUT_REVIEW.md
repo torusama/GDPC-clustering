@@ -4,7 +4,7 @@
 
 **Trạng thái hiện hành (04/12/2026):** người dùng yêu cầu để các phép chạy còn lại làm sau. Không còn tiến trình benchmark/finalizer khi kiểm tra. Zoo, Thyroid, Ecoli, Hayes-Roth, Sobar-72, Segment và Segment19 đã thành công. Pendigits chỉ có tiến trình dở dang (log cuối khoảng 30 phút ở clustering), chưa có JSON kết quả; Letter chưa chạy tới trong batch tuần tự. Không đủ bằng chứng xác định vì sao tiến trình dừng. Machine vẫn blocked.
 
-[Báo cáo mới từ 7 kết quả có sẵn](../results/experiment01_review/task06-available-results-20261204/report.html) cập nhật bảng ba nguồn và audit metric. Đầu ra này là review một phần, chưa phải review cuối đủ các lượt tác giả. `review_pipeline.json` ghi `deferred_by_user`; bản trạng thái chờ cũ được giữ bên cạnh. [Lệnh tiếp tục và checklist](REMAINING_WORK.md).
+[Báo cáo mới từ 7 kết quả có sẵn](../results/experiment01_review/task06-kaggle-20261204-final/report.html) cập nhật bảng ba nguồn và audit metric. Đầu ra này là review một phần, chưa phải review cuối đủ các lượt tác giả. `review_pipeline.json` ghi `deferred_by_user`; bản trạng thái chờ cũ được giữ bên cạnh. [Lệnh tiếp tục và checklist](REMAINING_WORK.md).
 
 Lượt bổ sung này không thay thuật toán hoặc dữ liệu, không fit lại 36 lượt nhóm đã hợp lệ. Mục tiêu là chạy tiếp bốn lượt **hàm GDPC gốc** đã bị dừng ở 90 giây và cập nhật bảng ba nguồn từ kết quả mới. Kết quả cũ giữ nguyên.
 

@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Experiment 02 measured runtime and quality from five repeats.}
+\label{tab:runtime-summary}
+\begin{lrbox}{\reporttablebox}
+\begin{tabular}{lrcccc}
+\toprule
+Method & $n$ & Mean $\pm$ SD (s) & ARI & NMI & Clusters\\
+DPC & 2,000 & 0.0995 $\pm$ 0.0342 & 1.000 & 1.000 & 2\\
+GDPC & 2,000 & 0.0550 $\pm$ 0.0175 & 0.998 & 0.994 & 2\\
+DPC & 4,000 & 0.1979 $\pm$ 0.0092 & 1.000 & 1.000 & 2\\
+GDPC & 4,000 & 0.0798 $\pm$ 0.0032 & 0.000 & 0.000 & 1\\
+DPC & 6,000 & 0.3619 $\pm$ 0.0025 & 1.000 & 1.000 & 2\\
+GDPC & 6,000 & 0.1323 $\pm$ 0.0122 & 0.983 & 0.965 & 2\\
+DPC & 8,000 & 0.5921 $\pm$ 0.0125 & 1.000 & 1.000 & 2\\
+GDPC & 8,000 & 0.1624 $\pm$ 0.0076 & 0.991 & 0.979 & 2\\
+DPC & 10,000 & 0.9586 $\pm$ 0.2220 & 1.000 & 1.000 & 2\\
+GDPC & 10,000 & 0.2277 $\pm$ 0.0634 & 0.000 & 0.000 & 1\\
+\bottomrule
+\end{tabular}\end{lrbox}
+\ifdim\wd\reporttablebox>\textwidth\resizebox{\textwidth}{!}{\usebox{\reporttablebox}}\else\usebox{\reporttablebox}\fi
+\end{table*}

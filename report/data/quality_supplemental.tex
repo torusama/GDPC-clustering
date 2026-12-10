@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Supplementary Experiment 01 branches, separate from the eight-dataset paper matrix.}
+\label{tab:quality-supplemental}
+\begin{lrbox}{\reporttablebox}
+\begin{tabular}{llrrrrl}
+\toprule
+Dataset & Method & ACC & ARI & NMI & Homogeneity & Clusters / noise\\
+letter & DPC & 0.288 & 0.137 & 0.443 & 0.401 & 26/0\\
+letter & FCM & 0.058 & 0.003 & 0.013 & 0.009 & 8/0\\
+letter & GDPC & 0.071 & 0.001 & 0.090 & 0.051 & 64/441\\
+letter & K-Means & 0.249 & 0.127 & 0.359 & 0.354 & 26/0\\
+Segment-19 & DPC & 0.637 & 0.461 & 0.594 & 0.562 & 7/0\\
+Segment-19 & FCM & 0.675 & 0.506 & 0.610 & 0.610 & 7/0\\
+Segment-19 & GDPC & 0.491 & 0.420 & 0.617 & 0.792 & 96/301\\
+Segment-19 & K-Means & 0.666 & 0.504 & 0.612 & 0.611 & 7/0\\
+\bottomrule
+\end{tabular}\end{lrbox}
+\ifdim\wd\reporttablebox>\textwidth\resizebox{\textwidth}{!}{\usebox{\reporttablebox}}\else\usebox{\reporttablebox}\fi
+\end{table*}

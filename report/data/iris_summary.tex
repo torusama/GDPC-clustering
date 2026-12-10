@@ -1,0 +1,18 @@
+\par\smallskip\noindent\begin{minipage}{\columnwidth}\centering\footnotesize
+\refstepcounter{table}
+\label{tab:iris}
+TABLE \Roman{table}\par
+Experiment 04 on min--max scaled Iris; one fit per method on Google Colab.\par
+\small\setlength{\tabcolsep}{4pt}
+\begin{lrbox}{\reporttablebox}
+\begin{tabular}{lrrrrrl}
+\toprule
+Method & ACC & ARI & NMI & Homogeneity & Fit (s) & Clusters / noise\\
+DPC & 0.853 & 0.663 & 0.754 & 0.731 & 0.0040 & 3/0\\
+FCM & 0.893 & 0.729 & 0.743 & 0.740 & 0.0036 & 3/0\\
+GDPC & 0.667 & 0.525 & 0.623 & 0.598 & 0.0054 & 4/8\\
+K-Means & 0.887 & 0.716 & 0.742 & 0.736 & 0.0251 & 3/0\\
+\bottomrule
+\end{tabular}\end{lrbox}
+\ifdim\wd\reporttablebox>\columnwidth\resizebox{\columnwidth}{!}{\usebox{\reporttablebox}}\else\usebox{\reporttablebox}\fi
+\end{minipage}\par\smallskip

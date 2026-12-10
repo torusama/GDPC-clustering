@@ -1,43 +1,49 @@
-# Cài đặt và chạy
+# Setup and execution
 
-Cấu hình dữ liệu và thực nghiệm nằm trong `configs/`. Môi trường đã chạy được ghi tại [results/environment-freeze.txt](../results/environment-freeze.txt).
+## Local development
 
-## Linux/macOS
+Use Python 3.11 or 3.12 and install the development dependencies in an isolated
+environment:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python -m venv .venv
 python -m pip install -r requirements.txt
 python -m pip install -e . --no-deps
 python -m pytest -q
 ```
 
-## Windows PowerShell
+Activate `.venv` first, or invoke its Python executable explicitly. On Windows it
+is `.venv/Scripts/python.exe`. On Linux/macOS it is `.venv/bin/python`.
+Tests use temporary fixtures or retained evidence and do not require the team's
+private `.env`, cached raw downloads or a W&B login.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip install -e . --no-deps
-.\.venv\Scripts\python.exe -m pytest -q
+## Colab notebooks
+
+Open the [notebook index](../notebooks/README.md) and choose a Google Colab kernel.
+All four notebooks default to `RUN_MODE = "archive"` with tracking disabled.
+Run All reviews selected evidence without credentials or external dataset downloads.
+Set `RUN_MODE = "run"` in the first cell for new measurements on a Colab CPU
+kernel. Select `TRACKING_MODE = "online"` to publish to your own W&B project.
+Disabled tracking requires no key. See the [notebook guide](../notebooks/README.md).
+The full quality comparison can be slow because it includes large datasets.
+The default archive paths were executed end to end in local Jupyter with HTTP
+requests and estimator fitting blocked. This does not certify a new cloud run.
+
+## Verify saved results
+
+```bash
+python -m benchmarks.verify_evidence --output tmp/evidence-validation.json
+python report/build_tables.py
 ```
 
-## Google Colab
+These checks use selected saved predictions and exact inputs, without fitting
+models. `configs/report_evidence.json` owns the selection. Source dataset URLs
+and preprocessing choices are recorded by the loaders and manifests. Generated
+raw/processed caches remain local. See the [data guide](../data/README.md).
 
-Mở notebook 01/02 từ [chỉ mục notebooks](../notebooks/README.md) rồi chọn **Run all**. Mặc định chúng đọc archive đã lưu, không fit lại và không cần W&B credentials. Thực nghiệm 02 mới nhất chạy bằng Colab CLI; archive và môi trường được ghi tại [docs/EXPERIMENT02.md](EXPERIMENT02.md). Notebook 03/04 sẽ được chuyển sang Colab trong change bàn giao tiếp theo.
+The root [Report.pdf](../Report.pdf) is the reviewed IEEE report. Its source is
+in [report/](../report/README.md). Building the PDF requires Tectonic or another
+compatible XeLaTeX toolchain, but running Python does not.
 
-## Batch và tracking
-
-Ví dụ chạy một phần Experiment 01 khi có dataset chưa xác minh:
-
-```python
-from src.experiment_workflows import run_experiment
-
-results = run_experiment("01", allow_partial=True)
-# Experiment 02: run_experiment("02")
-```
-
-Tracking mặc định disabled, không cần tài khoản. Dùng `mode="offline"` để lưu W&B cục bộ, hoặc `mode="online"` sau khi có tài khoản/project và đăng nhập bằng `wandb login`. Notebook đọc biến môi trường `WANDB_MODE`; `GDPC_RESULTS_DIR` cho phép chuyển đầu ra sang thư mục riêng. Không commit khóa API.
-
-Đầu ra gồm CSV, provenance và hình trong archive được chọn. Dòng bị chặn/lỗi giữ trạng thái và lý do, không có kết quả số giả. Xem [giao thức](experimental_protocol.md), [nguồn dữ liệu](../data/README.md) và [bàn giao](HANDOFF.md) trước khi chạy kết quả chính thức.
-
-Hướng dẫn phát triển và API dùng chung: [BASE.md](BASE.md). Việc chạy mã nguồn Python không yêu cầu cài công cụ build LaTeX; báo cáo được build trên Overleaf.
+Before publication, follow [the GitHub checklist](GITHUB_PACKAGING.md). Public
+repository and W&B links must be checked without using the team's credentials.

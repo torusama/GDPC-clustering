@@ -1,0 +1,20 @@
+{
+  "scope": "core",
+  "main_excluded_datasets": {
+    "machine": {
+      "status": "resolved_by_documented_exclusion",
+      "decision_record": "results/machine_reconstruction/scope_decision_20261210/decision.json",
+      "reason": "Missing paper classification target for an official regression dataset",
+      "requires_rerun": false
+    }
+  },
+  "main_coverage": {
+    "original_main_cases": 32,
+    "eligible_main_cases": 28,
+    "verified_main_successes": 28,
+    "excluded_machine_cases": 4,
+    "main_dataset_coverage": "7/8",
+    "original_case_coverage_percent": 87.5,
+    "separate_supplemental_cases": 8
+  }
+}

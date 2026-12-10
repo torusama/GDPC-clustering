@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Paper and observed shapes for the main quality experiment.}
+\label{tab:dataset-audit}
+\begin{lrbox}{\reporttablebox}
+\begin{tabular}{lrrl}
+\toprule
+Dataset & Paper shape & Observed shape & Match status\\
+ecoli & 336$\times$8 & 336$\times$7 & reproduction\_with\_deviation\\
+Hayes-Roth & 132$\times$4 & 132$\times$4 & shape\_matched\\
+machine & 209$\times$7 & 209$\times$8 & unresolved\\
+pendigits & 20000$\times$16 & 10992$\times$16 & reproduction\_with\_deviation\\
+segment & 2310$\times$18 & 2310$\times$18 & shape\_matched\\
+Sobar-72 & 72$\times$19 & 72$\times$19 & shape\_matched\\
+New Thyroid & 215$\times$5 & 215$\times$5 & shape\_matched\\
+zoo & 101$\times$16 & 101$\times$16 & shape\_matched\\
+\bottomrule
+\end{tabular}\end{lrbox}
+\ifdim\wd\reporttablebox>\textwidth\resizebox{\textwidth}{!}{\usebox{\reporttablebox}}\else\usebox{\reporttablebox}\fi
+\end{table*}

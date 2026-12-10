@@ -15,9 +15,22 @@ from benchmarks.prepare_kaggle import payload_files
 from benchmarks import kaggle_run
 
 
-def test_payload_is_allowlisted_and_contains_no_environment_or_outputs():
-    root = Path(__file__).resolve().parents[1]
+def test_payload_is_allowlisted_and_contains_no_environment_or_outputs(tmp_path):
+    # Exercise the actual allowlist without depending on ignored developer caches.
+    root = tmp_path
+    expected = [
+        'src/supplemental_experiments.py', 'benchmarks/kaggle_run.py',
+        'tests/test_payload.py', 'configs/experiments.json', 'pyproject.toml', 'requirements.txt',
+        'benchmarks/legacy_marimo/03_ablation_study.py', 'benchmarks/legacy_marimo/04_new_dataset.py',
+        'tmp/task06-research/GDPC_release.py', 'tmp/task06-research/perpy-0.1.14.tar.gz',
+        'data/raw/zoo/source', 'data/raw/pendigits/pendigits.tra.json', 'data/raw/letter/source',
+    ]
+    for filename in expected + ['.env', 'results/private.json', 'tmp/unrelated.txt']:
+        path = root / filename
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('fixture')
     files = [path.relative_to(root).as_posix() for path in payload_files(root)]
+    assert set(files) == set(expected)
     assert 'tmp/task06-research/GDPC_release.py' in files
     assert 'data/raw/pendigits/pendigits.tra.json' in files
     assert 'src/supplemental_experiments.py' in files

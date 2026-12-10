@@ -58,7 +58,7 @@ def main():
         [sys.executable,'-X','utf8','-m','benchmarks.refresh_author_comparison',
          '--authors',str(args.authors),'--team-archive',str(args.team_archive),'--output',str(args.output)],
         [sys.executable,'-X','utf8','-m','marimo','export','session',
-         'notebooks/01_clustering_performance.py','--force-overwrite','--no-continue-on-error'],
+         'benchmarks/legacy_marimo/01_clustering_performance.py','--force-overwrite','--no-continue-on-error'],
         [sys.executable,'-X','utf8','-m','benchmarks.export_performance_report',str(args.output)],
     ]
     if machine_review is not None:

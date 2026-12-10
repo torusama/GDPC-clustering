@@ -1,0 +1,331 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,url,array}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\setmainfont{Times New Roman}
+\newsavebox{\reporttablebox}
+\title{An Evidence-Based Reproduction of Group Density Peak Clustering}
+\author{\IEEEauthorblockN{Võ Tấn An (24127318) \and Trịnh Tấn Phát (24127485)}\IEEEauthorblockA{Data Mining Course}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{data/abstract_results.tex}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Density peak clustering, group density peak clustering, reproducibility, clustering evaluation, ablation study
+\end{IEEEkeywords}
+
+\section{Introduction}
+Clustering seeks structure in feature vectors without using class labels during model fitting. Density peak clustering (DPC) identifies candidate centers from local density and distance from denser observations. Group density peak clustering (GDPC) introduces a grouping stage intended to reduce the number of objects considered during later steps, then expands core groups and assigns boundary groups \cite{dpc,gdpc}. This design makes the choice of distance threshold, sample order, grouping representative, and boundary rule consequential: two implementations can follow the same high-level description and still produce different partitions.
+
+The study has two aims. First, we implement the GDPC procedure described in the paper and make its interpretation choices explicit. Second, we examine the available evidence against the paper's quality table and runtime figure, then add a core-ratio ablation and a new-data experiment. We treat reproducibility as a chain of evidence. Each measured value should be connected to a result record, configuration, source-data fingerprint, software environment, and notebook. Missing or uncertain values remain missing; values printed in the paper are not copied into the team's measurement fields.
+
+The comparison includes three baselines with different information requirements. K-Means minimizes squared within-cluster distances and receives a cluster count \cite{kmeans}. Fuzzy C-Means (FCM) optimizes soft memberships and is converted to hard labels for evaluation \cite{fcm}. DPC also receives a cluster count in our implementation, with an explicit deterministic rule for ties and parent propagation. GDPC receives neither the reference labels nor a requested cluster count. Therefore, comparisons involving the baselines are conditional on this additional information and are not fully symmetric.
+
+The paper motivates GDPC by contrasting these earlier approaches. It describes K-Means and FCM as less effective on nonspherical clusters, while DPC handles such shapes but requires manual center selection and quadratic distance work. GDPC's stated contribution is to group observations, identify core regions, and choose centers automatically to reduce that work. These are the paper's motivations; our experiments evaluate the documented implementation and do not assume that every dataset or setting benefits from the proposed method.
+
+The work is divided between two members. The task tracker assigns the data pipeline, GDPC, baselines/evaluation, Experiment 02, and report to Phát. It assigns the project base, DPC, Experiments 01, 03, and 04, and final integration to An. These are assigned responsibilities; archived executions retain their recorded provenance. The present integration review reran Experiments 03--04 and independently checked the saved predictions used for Experiment 01. The reported member identifiers were supplied by the team. We do not assign percentages of contribution because no such accounting was provided.
+
+The main findings have three boundaries. Several Table 5 datasets differ in identity or feature representation from the paper. Runtime must be interpreted together with external quality and the number of predicted clusters. Finally, the supplemental designs each use one seed and one fit per configuration. The following sections state these boundaries with each result instead of treating one favorable metric as a general conclusion.
+
+\section{Method and Implementation}
+\subsection{Data contract and preprocessing}
+Let $X=(x_1,\ldots,x_n)$ be an ordered matrix of $n$ feature vectors in $\mathbb{R}^d$ and let $y$ denote reference labels when they exist. Fitting receives $X$ only; labels are used after fitting to calculate external metrics. Identifier and target columns are separated from features. Loaders preserve sample order and duplicates, check finite numeric values, and record the source files, partitions, selected columns, shapes, and SHA-256 fingerprints.
+
+We apply per-feature min--max scaling as a documented team choice because the paper does not fully specify preprocessing for every dataset. For feature $j$,
+\begin{equation}
+ x'_{ij}=\begin{cases}
+ \dfrac{x_{ij}-\min_k x_{kj}}{\max_k x_{kj}-\min_k x_{kj}}, & \text{if }\max_k x_{kj}>\min_k x_{kj},\\
+ 0, & \text{otherwise}.
+ \end{cases}
+ \label{eq:minmax}
+\end{equation}
+Equation~\ref{eq:minmax} maps each nonconstant feature to $[0,1]$ and maps a constant feature to zero. Here $x_{ij}$ is the value for sample $i$ and feature $j$, $x'_{ij}$ is its scaled value, and the extrema are taken over all samples. The same transformed matrix is supplied to all methods within a comparison. We do not impute missing values or drop samples to improve a score. A constant feature may be removed only where the paper's feature count requires a separate, explicitly documented branch; both feature representations remain available for sensitivity analysis.
+
+\subsection{GDPC pipeline}
+The implementation follows the paper's sequence of grouping, density calculation, core selection, core expansion, and boundary/noise assignment. It uses Euclidean distance in the prepared feature space. The distance cutoff $d_c$ and core ratio $r$ are set in the experiment configuration, not optimized against $y$.
+
+Each sample is visited in input order. It joins the earliest group whose key sample is at distance strictly less than $d_c$; otherwise it starts a new group. A group's density is its population minus one. Zero-density groups are excluded from the core-ratio quantile. Positive densities are sorted in descending order. If they contain $m$ entries, the selected density threshold is entry $\lceil rm\rceil-1$ under zero-based indexing. Groups at or above the threshold are core groups; all other groups, including singletons, are counted in the boundary diagnostic. Ties can make the core proportion exceed $r$. Increasing $r$ can only lower or preserve this threshold and increase or preserve the core set. The separate cutoff $d_c$ remains fixed. If there are no positive-density groups, all samples are noise.
+
+Core expansion processes groups in descending density order. A remaining group's key can join a cluster when its distance to any assigned core sample is at most $2d_c$. After an assignment, the remaining groups are reconsidered. If none is eligible, the first remaining group starts a cluster and its key becomes a center. When multiple clusters qualify, the earliest-created cluster is selected. This ordered procedure does not merge previously formed clusters just because a later group touches both, and it does not replace key-to-member checks with connectivity between keys.
+
+Boundary groups are assigned to a cluster if their key is strictly within $2d_c$ of a core sample. Assigned boundary samples do not participate in core expansion. An unassigned positive-density boundary group falls back to its nearest center; ties select the earliest-created cluster. A remaining singleton is labeled noise with $-1$. These choices implement a deterministic interpretation of the procedural description. The paper's illustrative example does not provide numerical coordinates and contains an inconsistent sample index, so a separate structural fixture checks a 10/10/2 distribution without claiming to recover the original coordinates.
+
+If $g$ groups are formed, grouping costs $O(ngd)$ and sorting their densities costs $O(g\log g)$. The current restart-after-assignment core loop can require $O(n^3d)$ distance work. It repeatedly checks unassigned keys against all samples already assigned to core clusters. A disconnected-groups probe with $g$ duplicate pairs and cutoff below the intergroup gap performs $g(g-1)(g+1)/3$ such distance comparisons. Counts at $n=20,40,80$ are 330, 2660 and 21320. This is an operation-count check rather than a Colab runtime measurement. Boundary assignment costs at most $O(ngd)$ core comparisons. Rowwise distance evaluation controls temporary memory but does not change these worst-case work counts. The report therefore makes no general subquadratic speed claim.
+
+\subsection{Mathematical description and data flow}
+Let $G_j$ be group $j$, let $q_j$ be the input index of its first sample, and let $g$ denote the current number of groups. At sample $i$, the grouping rule is
+\begin{equation}
+ a(i)=\min\{j:\lVert x_i-x_{q_j}\rVert<d_c\}.
+ \label{eq:group-assignment}
+\end{equation}
+When the set in Equation~\ref{eq:group-assignment} is empty, create a new group with key $q_{g+1}=i$. Otherwise append the sample to $G_{a(i)}$. The minimum selects the earliest-created eligible group. Thus the procedure is deterministic for a fixed matrix and input order, but is not invariant to arbitrary sample permutations. A grouping key remains a data sample rather than becoming the mean of its group.
+
+Write $\rho_j=|G_j|-1$ for group density. Let $f_1\geq\cdots\geq f_m>0$ be the sorted positive densities, where $m$ is their number. For $r\in(0,1]$,
+\begin{equation}
+ \tau(r)=f_{\lceil rm\rceil},\qquad
+ \mathcal K(r)=\{j:\rho_j\geq\tau(r)\}.
+ \label{eq:core-rule}
+\end{equation}
+Equation~\ref{eq:core-rule} uses one-based mathematical indexing. The code uses index $\lceil rm\rceil-1$. If $m=0$, no core group exists and every sample is noise. With positive densities, ties can place more than fraction $r$ of the groups in $\mathcal K(r)$. Singletons have zero density and never become core through the 100\% setting.
+
+For an existing core cluster $C_k$, which denotes its assigned sample indices, a remaining core group is eligible when
+\begin{equation}
+ E(j,k)=\mathbb 1\!\left[\min_{i\in C_k}\lVert x_{q_j}-x_i\rVert\leq2d_c\right]=1.
+ \label{eq:core-expansion}
+\end{equation}
+The implementation tests keys against members in Equation~\ref{eq:core-expansion}, not just against other keys or centroids. The first eligible remaining group joins the earliest-created eligible cluster. Restarting the search lets newly included members support later assignments. When none is eligible, the first remaining core group starts a new cluster. A later group touching two clusters does not merge their prior assignments. These procedural details distinguish the implementation from an unrestricted connected-components construction.
+
+For a boundary group, use the strict distance test $\min_{i\in C_k}\lVert x_{q_j}-x_i\rVert<2d_c$, unlike the inclusive core test in Equation~\ref{eq:core-expansion}. If it is not eligible and has positive density, assign its members using the nearest stored center
+\begin{equation}
+ k^*(j)=\underset{k}{\operatorname{argmin}}\ \lVert x_{q_j}-c_k\rVert,
+ \label{eq:boundary-fallback}
+\end{equation}
+where $c_k$ is the key sample that started cluster $k$, and ties favor the earliest-created cluster. A singleton without a core neighbor is noise. Boundary members do not extend core clusters during later eligibility checks. Predicted label $-1$ denotes noise and is retained during evaluation.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3mm, every node/.style={draw,rounded corners,align=center,font=\footnotesize,text width=0.88\columnwidth,inner sep=3pt}, >={Latex}]
+\node (input) {Verify source schema and prepare ordered $X$};
+\node (groups) [below=of input] {Create groups using the first eligible key};
+\node (core) [below=of groups] {Compute $\rho_j$, threshold $\tau(r)$ and core set};
+\node (expand) [below=of core] {Expand core clusters using key-to-member distances};
+\node (boundary) [below=of expand] {Assign boundary groups and retain noise};
+\node (evaluate) [below=of boundary] {Evaluate against $y$ and save labels, metrics and provenance};
+\draw[->] (input)--(groups);
+\draw[->] (groups)--(core);
+\draw[->] (core)--(expand);
+\draw[->] (expand)--(boundary);
+\draw[->] (boundary)--(evaluate);
+\end{tikzpicture}
+\caption{Team-drawn implementation pipeline. Reference labels enter only the final evaluation stage.}
+\label{fig:pipeline}
+\end{figure}
+Figure~\ref{fig:pipeline} separates feature-only fitting from evaluation. It also identifies useful checkpoints: the group partition, density list, core set, cluster centers and final labels. Each checkpoint is checked independently in structural fixtures. Agreement of final scores alone cannot establish that these intermediate steps or the input matrices agree.
+
+\subsection{Properties and complexity boundaries}
+For fixed group densities and $r_1\leq r_2$, the index $\lceil r_1m\rceil$ cannot exceed $\lceil r_2m\rceil$. Since $f$ is nonincreasing, $\tau(r_1)\geq\tau(r_2)$ and $\mathcal K(r_1)\subseteq\mathcal K(r_2)$. This establishes monotonicity of the selected core set under the implemented rule. It does not establish monotonicity of ARI, NMI, ACC or the number of final clusters. Expansion order and boundary assignment intervene after core selection. The ablation therefore measures final predictions rather than treating a larger core set as a proof of better clustering.
+
+The measured GDPC source calls the distance routine with one key row against the current core samples. Each call therefore returns a vector of length at most $n$ rather than an $n\times n$ matrix. Its distance workspace is $O(n)$, with an additional $O(nd)$ feature copy in the current expansion loop. The original matrix takes $O(nd)$ and group membership, labels and indices take $O(n+g)$. Rowwise DPC still needs $O(n^2d)$ distance work, but does not retain a complete quadratic distance matrix. With $T$ configured iterations and $k$ known centers, Lloyd-style K-Means and FCM have a per-run distance-update cost of $O(Tnkd)$, while FCM additionally stores $O(nk)$ memberships. These bounds explain why reduced group counts can help without implying that this particular GDPC loop is always asymptotically faster than DPC.
+
+\subsection{DPC and other baselines}
+The independent DPC implementation uses cutoff density with strict $d<d_c$ and excludes each sample's own index while retaining distinct duplicate samples. Samples are ordered by decreasing density and then input index. For each nonroot sample, the parent is the nearest earlier sample in that total order. The root is the first sample in the order; its separation is the largest distance to any sample. Center ranking keeps the root first and ranks remaining samples by $\gamma_i=\rho_i\delta_i$, density, and input index. Labels propagate from parents. The number of centers is supplied as $k$.
+
+This DPC baseline documents two choices that differ from a strict higher-density interpretation: equal-density samples can be predecessors under the total order, and the root is forced as a center. It assigns every sample and does not perform halo/noise detection. These are implementation policies, not claims about the paper's default behavior. The implementation offers rowwise and full distance modes; the full mode supports mathematical checks while rowwise mode avoids persistent quadratic storage.
+
+K-Means uses k-means++ initialization, ten restarts, at most 300 iterations, tolerance $10^{-4}$, and seed 42. FCM uses fuzzifier $m_f=2$, at most 300 iterations, tolerance $10^{-5}$, and the same seed. For memberships $u_{ic}$ and centers $v_c$, its objective is
+\begin{equation}
+ J=\sum_{i=1}^{n}\sum_{c=1}^{k} u_{ic}^{m_f}\lVert x_i-v_c\rVert^2,
+ \quad u_{ic}\geq0,\quad\sum_{c=1}^{k}u_{ic}=1.
+ \label{eq:fcm-objective}
+\end{equation}
+In Equation~\ref{eq:fcm-objective}, $u_{ic}$ is the membership of sample $i$ in cluster $c$, $v_c$ is that cluster's center, $m_f=2$ is the fuzzifier, and $k$ is the supplied cluster count. When a sample coincides with one or more centers, membership is distributed among the coincident centers. The largest membership produces the hard label; iteration count and convergence state are retained.
+
+\subsection{Evaluation and result provenance}
+Accuracy (ACC) is calculated after one-to-one Hungarian matching between nonnoise predicted clusters and reference classes. Every sample remains in the denominator; predicted noise and unmatched clusters count as errors. ARI \cite{ari}, arithmetic-average NMI \cite{nmi}, and homogeneity \cite{homogeneity} include every sample and treat noise as a distinct predicted group. A reference value of zero has no relative-error percentage, but its absolute error remains reportable. A missing or ambiguous paper value is not converted to zero.
+
+The runtime timer covers estimator fitting, including internal distance computation and automatic center selection. It excludes data download, preprocessing, evaluation, figure creation, and tracking. Experiments save records and manifests containing effective settings, dataset fingerprints, runtime environment, status, and reasons for blocked or failed cases. The report tables are generated from selected CSV archives by \texttt{report/build\_tables.py}; the locked source paths and hashes are listed in \texttt{report/evidence.json}.
+
+\section{Critical Analysis}
+\subsection{Strengths supported by evidence}
+First, automatic center discovery removes a required cluster-count input. At the declared 70\% setting, the supplemental results produce seven Zoo clusters and two Two Moons clusters without supplying their reference class counts. This is useful when $k$ is unavailable, while the Iris result demonstrates that automatic discovery does not guarantee the correct count.
+
+Second, group representation can reduce the number of objects used for density ordering and core decisions. The 70\% ablation contains 54 groups for 101 Zoo samples and 28 groups for 2,000 Two Moons samples. This is a concrete representation reduction, not a claim that every downstream distance calculation operates only on groups. Member-level expansion remains necessary, and the current loop has the cubic worst case described above.
+
+Third, local density connectivity can recover nonspherical structure that a centroid partition need not represent. Under the fixed Two Moons configuration, the 70\% result has two clusters and ARI approximately 0.998. The evidence supports this capability for the measured input, not universal superiority on arbitrary curved or noisy data. The poor Iris comparison and the runtime experiment's quality collapses are counterevidence to a blanket advantage.
+
+Recording intermediate group diagnostics and retaining failed cases make these method-level strengths testable. They improve auditability but are not substitutes for independent scientific evidence. Deterministic tie rules improve repeatability without resolving undocumented author choices.
+
+\subsection{Limitations and assumptions}
+The method assumes Euclidean distances are meaningful after feature preparation and that min--max scaling gives features a useful common range. This is not guaranteed for heterogeneous categorical and continuous measurements. The ordered representative rule also makes input order consequential. The core ratio can change group classification discontinuously when densities tie or the selected quantile changes.
+
+The empirical evidence has additional limits. Experiments 03 and 04 use one seed and one fit per configuration. Small timing differences in these experiments do not establish a speed ranking. The baselines receive a known class count while GDPC does not. Every timing statement refers to the environment in its selected manifest; the common Colab migration is tracked separately below.
+
+Dataset identity is another source of uncertainty. Ecoli has seven official numeric features after removing its identifier, while Table 5 reports eight. Pendigits has 10,992 observations and ten classes in the selected official source, rather than 20,000 and 26. Segment uses the combined train/test partitions and an 18-feature representation after removing a constant feature. Machine's eight paper classes have not been verified. These choices support controlled investigation but do not establish exact reproduction of Table 5 preprocessing.
+
+\subsection{Future directions}
+One extension is a label-free stability analysis over nearby thresholds and sample permutations. It should compare partition stability, group counts, and noise rates without selecting settings by reference labels. A second extension is a matched implementation benchmark on a single frozen source revision, environment, and data fingerprint, with multiple independent input seeds and process-level memory measurements. These studies would test sensitivity and runtime scaling more directly than adding another point estimate.
+
+\section{Experimental Reproduction}
+\subsection{Evidence selection and dataset audit}
+\input{data/selected_evidence.tex}
+\input{data/machine_scope.tex}
+
+\input{data/dataset_audit.tex}
+
+Table~\ref{tab:dataset-audit} places the paper's reported shapes beside the verified source shapes used in this study.
+
+The main quality matrix contains 32 expected configurations: 28 completed and four blocked. Zoo, New Thyroid, Hayes--Roth, and Sobar-72 have observed shapes matching Table 5. Ecoli and Pendigits are retained with documented deviations. Segment's 18-feature run is reported separately from the 19-feature sensitivity branch. Machine remains blocked because its paper label construction is unknown. Letter Recognition is a supplemental hypothesis check and is never renamed as Pendigits.
+
+\subsection{Experiment 01: quality and Table 6 comparison}
+The main matrix uses GDPC, DPC, K-Means, and FCM. GDPC receives the paper's listed threshold and core ratio 0.7; DPC receives the same threshold as a team-controlled comparison. Baselines receive the verified class count. All methods use the same prepared feature matrix per dataset. The full result table includes ACC, ARI, NMI, homogeneity, cluster/noise counts, and explicit blocked entries.
+
+\input{data/quality_main.tex}
+
+Table~\ref{tab:quality-main} reports the four-method results, including blocked Machine rows.
+
+The additional Segment-19 branch changes only the constant-feature handling relative to Segment-18. It yields the same predicted labels in all four algorithms in the archived check, but is not the Table 5 representation. The Letter branch evaluates the idea that the paper may have used Letter Recognition instead of Pendigits. It remains a separate hypothesis: similarity of nominal dimensions is not evidence of identity, and its measured GDPC result does not match the Pendigits row closely enough to confirm the hypothesis.
+
+\input{data/quality_supplemental.tex}
+
+The separate Segment-19 and Letter results are listed in Table~\ref{tab:quality-supplemental}; neither branch replaces a main paper dataset.
+
+\input{data/findings_quality.tex}
+
+\input{data/table6_gdpc.tex}
+
+Table~\ref{tab:table6-gdpc} summarizes the GDPC-to-paper metric comparison and preserves unavailable or unconfirmed cells.
+\input{data/relative_errors.tex}
+Table~\ref{tab:relative-errors} reports relative deviations for every main dataset--method row and all three metrics with paper references. For reproduced score $s$ and reported score $p\ne0$, the absolute relative deviation is
+\begin{equation}
+ e_{\mathrm{rel}}=100\,\frac{|s-p|}{|p|}\%.
+ \label{eq:relative-error}
+\end{equation}
+Equation~\ref{eq:relative-error} can be large when the reference is close to zero, so the original scores and absolute differences remain in the downloadable tables. Missing, zero-denominator and ambiguous references remain undefined. ACC has no paper reference and is reported only as a measured metric. Ecoli, Segment and Pendigits comparisons retain their dataset-definition qualifications even when a relative error is numerically available.
+
+The Table 6 artifact retains measured values, raw printed references and absolute/relative errors. ACC has no paper reference. The Ecoli/FCM NMI source cell is printed as \texttt{054486}; no decimal point is inferred.
+
+\input{data/findings_authors.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{data/quality_comparison.png}
+\caption{Quality metrics calculated from the selected Experiment 01 archive.}
+\label{fig:quality}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{data/paper_comparison.png}
+\caption{Measured GDPC values and available Table 6 references. Missing and ambiguous cells remain distinct.}
+\label{fig:paper-comparison}
+\end{figure}
+
+Figures~\ref{fig:quality} and~\ref{fig:paper-comparison} visualize the selected Experiment 01 metrics and their available Table 6 references.
+
+\subsection{Experiment 02: runtime and partition quality}
+The benchmark fixes Two Moons noise at 0.05, seed 42, shuffling enabled, min--max preprocessing, $d_c=0.1$, GDPC core ratio 0.7, and DPC $k=2$. One warm-up per method is excluded; algorithm order alternates across five measured repeats at each sample size. These are group settings, not recovered Figure 9 parameters. Figure 9 has no exact tabular bar values, so the paper comparison is qualitative.
+
+\input{data/runtime_summary.tex}
+
+The paired timing and quality values are tabulated in Table~\ref{tab:runtime-summary}.
+
+\input{data/findings_runtime.tex}
+
+The timing environment and package versions are recorded in the selected Colab manifest. The earlier selected batch used a Standard CPU runtime with two logical CPUs and 13.6 GB RAM; a fresh batch must retain its own hardware and package record. The selected source revision, dataset, sample order, and fit parameters are recorded with the archive. Tracking was disabled. This cloud run should not be compared directly with the earlier local run or the authors' machine.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{data/runtime_comparison.png}
+\caption{Paired Experiment 02 runtime means and sample standard deviations. Quality results are summarized in Table~\ref{tab:runtime-summary}.}
+\label{fig:runtime}
+\end{figure}
+
+Figure~\ref{fig:runtime} shows the mean runtime and sample standard deviation for each method and sample size.
+
+\subsection{Experiment 03: core-ratio ablation}
+The ablation varies $r$ over 0.3, 0.5, 0.7, 0.9, and 1.0 on Zoo and 2,000-sample Two Moons. Within each dataset, the feature matrix, $d_c$, seed 42, and order are fixed. The 0.7 setting is the declared reference. Each configuration is a single fit in the environment recorded by its selected manifest, so the observations describe sensitivity in this run rather than between-seed variability. The table includes measured fit time; these times are not compared directly with the archived Colab runtime experiment.
+
+\input{data/ablation_summary.tex}
+
+Table~\ref{tab:ablation} lists every tested ratio with its external metrics, cluster/noise count, and core/boundary group count.
+
+\input{data/findings_ablation.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{data/ablation_study.png}
+\caption{Core-ratio results on Zoo and Two Moons. The vertical reference is $r=0.7$.}
+\label{fig:ablation}
+\end{figure}
+
+Figure~\ref{fig:ablation} visualizes the score and group-count changes across the five ratios.
+
+\subsection{Experiment 04: Iris}
+Iris has 150 observations, four features, and three classes. Features are min--max scaled. The GDPC/DPC distance threshold is the 2nd percentile of positive pairwise Euclidean distances, $d_c=0.0986885721$, chosen before metric evaluation by a function that receives only $X$. PCA is used only for visualization. DPC, K-Means, and FCM receive $k=3$; GDPC does not.
+
+\input{data/iris_summary.tex}
+
+The measured Iris metrics, single-fit times, and cluster counts are reported in Table~\ref{tab:iris}.
+
+\input{data/findings_iris.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{data/iris_comparison.png}
+\caption{Four external metrics for the Iris comparison.}
+\label{fig:iris-metrics}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{data/iris_pca.png}
+\caption{PCA visualization of the four-dimensional fitted data; the projection does not alter fitting or evaluation.}
+\label{fig:iris-pca}
+\end{figure}
+
+Figures~\ref{fig:iris-metrics} and~\ref{fig:iris-pca} show the metric comparison and the post-fit PCA visualization, respectively.
+
+\subsection{Cross-experiment interpretation and reproducibility status}
+Across the four experiments, the evidence answers different questions. Experiment 01 measures one quality result per method/dataset and compares available metrics with Table 6. Experiment 02 repeats the same fixed input at five sizes to estimate within-run timing variability. Experiment 03 varies one GDPC parameter on two datasets; Experiment 04 evaluates a new dataset with a threshold rule that does not use labels. The latter studies should not be merged into the paper's original Table 6 or Figure 9 results.
+
+The evidence index records selected archives, configuration, environment, input/prediction fingerprints and tracking status. Historical W\&B archive publications remain historical links; they are not evidence that a newly prepared notebook has run or that a fresh Colab measurement has been uploaded.
+
+Known gaps are retained. Machine has no verified mapping to the paper's eight classes. Ecoli and Pendigits use different recorded source representations. Long author-code comparisons require bounded runs with retained progress. These uncertainties are not filled with guessed labels, inferred scores or renamed datasets.
+
+\subsection{Validity and reproducibility audit}
+The strongest internal-validity risk is that several procedural details are not uniquely determined by the paper. GDPC grouping depends on input order and the representative key sample; the implementation uses the first eligible group under a strict $d<d_c$ comparison. The core threshold uses an explicitly defined quantile index over positive group densities. Expansion compares a remaining group's key with core samples in an existing cluster and restarts after each assignment. These choices are deterministic and documented, but they remain interpretations of an incomplete procedure. The structural fixture tests the stated 10/10/2 density pattern; it cannot establish that the paper's missing coordinates would produce the same clusters. DPC also has explicit tie and root policies. The comparison therefore evaluates these named implementations rather than claiming bit-for-bit equivalence with unspecified author code.
+
+Construct validity is bounded by the metrics and timer that were selected. ACC uses one-to-one matching of predicted clusters and reference classes; ARI, arithmetic-average NMI, and homogeneity summarize different aspects of partition agreement. All are external metrics, so they assess correspondence with known labels rather than discovery of an objectively correct clustering. GDPC is fit without labels or a requested cluster count, whereas DPC and the other baselines receive $k$. This asymmetry is deliberate and recorded. The runtime timer measures estimator fitting only. It excludes input generation, scaling, evaluation, tracking, and report output, and the selected experiment does not report memory use. A faster fit in this protocol is not evidence of lower end-to-end cost.
+
+The benchmark supplies identical ordered inputs to each method, uses fresh models, excludes one warm-up, alternates method order and measures five repeats. It still represents one runtime and package environment. Its mean-time ratios describe estimator fitting and must be assessed with partition quality; they do not establish statistical significance or acceleration at matched solution quality.
+
+Dataset identity is a separate threat to external validity. Ecoli and Pendigits have source shapes that differ from the paper's reported representations, while Machine's eight-class target mapping remains unresolved. The main matrix retains those facts as statuses and blocked entries. Segment-19 and Letter Recognition are supplemental investigations, not replacements for the paper's Segment and Pendigits rows. Similar dimensions or a plausible score cannot prove that two sources are the same dataset. Reporting these branches separately prevents a convenient source substitution from appearing to validate the original experiment. Results may also change under other preprocessing choices; min--max scaling is a shared team decision where the original setup is incomplete.
+
+The supplemental experiments answer narrower questions. The core-ratio sweep holds other settings fixed on two datasets. A score plateau in one sweep does not establish a globally optimal threshold, and the single seed does not quantify between-seed variation. The Iris study likewise uses one threshold, one seed, and one fit per method. Its feature-only threshold rule avoids choosing $d_c$ from class labels, but baselines still receive the known $k=3$. The selected Iris finding above describes this input; it does not establish how often the outcome occurs across samples or how another unsupervised threshold criterion would behave.
+
+An earlier Windows verification matched the Kaggle 03/04 label vectors and metrics, but its regenerated Two Moons fingerprint differed despite the same generator settings. Metric agreement is therefore insufficient to establish byte-identical inputs across hosts. The new Colab batch saves exact feature/target snapshots so its results can be validated without regenerating a platform-dependent input.
+
+The evidence trail improves repeatability without removing these scientific limits. Experiment 01 validation recomputes the saved quality metrics, while Experiment 02 preserves its Colab timing records. All four notebooks default to archive review without credentials or fitting. New measurements require an explicit run mode on Colab and write new directories. Online tracking can use a reviewer's own account. The completed 03/04 notebooks are preserved separately with their original outputs, and both W\&B artifacts have been downloaded and checked against exact input matrices. The active notebooks add English instructions and explicit review/measurement modes. Their default paths passed local Jupyter execution with HTTP requests and estimator fitting blocked. This validates archive review, not a new cloud measurement. The evidence registry identifies the original executed-source snapshots. The repository PDF is built from these selected archives. An Overleaf export is optional to this local build and has not been performed.
+
+\subsection{Resolving missing evidence and migrating to Colab}
+\input{data/migration_status.tex}
+
+Each migrated task has its own Colab notebook and its own verified source/raw-data archive. Experiment 03 reruns only the ten ablation settings; Experiment 04 reruns only the four Iris methods. Pendigits/Letter author comparisons and the Machine hypothesis are separate Experiment 01 supplements. Experiment 02 retains its existing Colab timing archive. No notebook implicitly relaunches the whole project. Each task records its own runtime and package environment; the notebooks do not assume identical hardware across independent sessions. Numeric-library thread counts are constrained to one and are recorded with the environment. Every experiment writes a separate output directory; existing measurements are not overwritten. Exact ordered feature/target matrices are saved with their dataset fingerprints. This addresses cross-host regeneration differences without accepting a changed fingerprint as if it were the original input.
+
+The completed 03/04 notebooks upload a ZIP together with plots, labels, inputs and analysis to the existing online W\&B run. A failed final upload can be retried without repeating fitting. The retained author-reference records for Pendigits and Letter timed out. A timeout remains unavailable reference evidence. A Colab disconnect can interrupt a long run. Moving to another CPU host does not remove a slow algorithmic path or guarantee completion within a quota.
+
+Inspection of the pinned original functions reveals specific semantic differences, verified by minimal source-execution tests. In the nearest-center fallback, only the boundary group's key receives a new label, so other members can retain the positive sentinel equal to the number of centers. The fallback reads \texttt{r[nest\_c]}, which indexes a sample label rather than the label of the selected center sample. A two-cluster counterexample sends the boundary key to the wrong center label. In addition, \texttt{temp\_r = r} aliases the label list, allowing newly assigned boundary labels to affect later searches. The reference function never implements the team's explicit $-1$ noise convention. These observations explain why original-function output is a separate comparison, not an unquestioned target. They do not establish the cause of every discrepancy with the paper.
+
+The original inner distance loop also repeatedly evaluates \texttt{x[c[k]][i]}. NumPy advanced indexing materializes the current cluster selection inside that loop. Repeated copies and scalar Python distance calls can make a large reference run expensive. Avoiding these intermediate copies is a possible future optimization of reference execution, but no optimized reference timing is included in the selected evidence. The report does not claim that moving a timed-out source run to another machine guarantees completion.
+
+Machine requires a scientific resolution as well as an execution change. UCI's PRP ranges define reproducible labels for a separate hypothesis, but do not establish the paper's target rule. We retain both six-hardware-feature and seven-feature-with-ERP branches, with PRP excluded from the inputs. ERP is itself an estimated performance field, so its inclusion is a potential target-proxy concern. The comparison in Table~\ref{tab:machine-hypothesis} uses source-defined labels and stays outside the main quality matrix. Selecting thresholds or a label mapping because they match the paper's scores would not verify that mapping.
+
+\input{data/machine_hypothesis.tex}
+
+Returned Colab evidence is validated before the selection registry changes: archive paths, source hashes against the shipped notebook, expected grids, measured settings, input fingerprints, prediction-derived metrics and timing summaries must agree. Main Machine rows remain blocked even when the hypothesis runs successfully. A failed candidate cannot replace the selected report snapshot. A valid per-task import updates only that task; other experiment selections and measured environment labels remain unchanged. Report tables, abstract, numerical findings and conclusion are generated from the same selected CSVs, preventing a new table from being accompanied by a paragraph describing an earlier run.
+
+The team's updated delivery instruction uses separate Jupyter notebooks on Colab. The original assignment copy mentions Marimo/Molab, so this platform substitution is disclosed rather than silently described as satisfying both formats. Legacy Marimo files are historical material. Public access is a distinct submission requirement: an authenticated metadata check confirms that the team W\&B project is private. An unauthenticated query returned no project data. Repository evidence remains reviewable without team credentials, but anonymous W\&B access is unavailable and remains a submission limitation. New online runs require an account with write access to the chosen entity.
+
+\section{Conclusion}
+\input{data/findings_conclusion.tex}
+
+These findings are bounded by one-seed supplemental experiments, baseline access to $k$, dataset deviations, and one Colab CPU environment. Exact paper reproduction is not established for all datasets or undocumented preprocessing rules. The evidence index and generated report tables make the reported values traceable. The local PDF is a review copy; the team must still confirm the final submission platform and review any subsequent Overleaf export.
+
+\clearpage
+\begin{thebibliography}{10}
+\bibitem{gdpc} Z. Wang, Y. Li, H. Du, and X. Wei, ``A Fast Density Peak Clustering Method with Autoselect Cluster Centers,'' \emph{Mobile Information Systems}, 2022, Art. 4176101.
+\bibitem{dpc} A. Rodriguez and A. Laio, ``Clustering by fast search and find of density peaks,'' \emph{Science}, vol. 344, no. 6191, pp. 1492--1496, 2014.
+\bibitem{kmeans} J. MacQueen, ``Some methods for classification and analysis of multivariate observations,'' in \emph{Proc. Fifth Berkeley Symp. on Mathematical Statistics and Probability}, vol. 1, 1967, pp. 281--297.
+\bibitem{fcm} J. C. Bezdek, R. Ehrlich, and W. Full, ``FCM: The fuzzy c-means clustering algorithm,'' \emph{Computers \& Geosciences}, vol. 10, no. 2--3, pp. 191--203, 1984.
+\bibitem{ari} L. Hubert and P. Arabie, ``Comparing partitions,'' \emph{Journal of Classification}, vol. 2, pp. 193--218, 1985.
+\bibitem{nmi} N. X. Vinh, J. Epps, and J. Bailey, ``Information theoretic measures for clusterings comparison: Variants, properties, normalization and correction for chance,'' \emph{Journal of Machine Learning Research}, vol. 11, pp. 2837--2854, 2010.
+\bibitem{homogeneity} A. Rosenberg and J. Hirschberg, ``V-measure: A conditional entropy-based external cluster evaluation measure,'' in \emph{Proc. EMNLP-CoNLL}, 2007, pp. 410--420.
+\bibitem{silhouette} P. J. Rousseeuw, ``Silhouettes: A graphical aid to the interpretation and validation of cluster analysis,'' \emph{Journal of Computational and Applied Mathematics}, vol. 20, pp. 53--65, 1987.
+\bibitem{sklearn} F. Pedregosa et al., ``Scikit-learn: Machine learning in Python,'' \emph{Journal of Machine Learning Research}, vol. 12, pp. 2825--2830, 2011.
+\bibitem{uci} D. Dua and C. Graff, ``UCI Machine Learning Repository,'' University of California, Irvine, School of Information and Computer Sciences, 2017.
+\end{thebibliography}
+\end{document}

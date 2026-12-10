@@ -22,7 +22,7 @@ def payload_files(root):
         files.extend((root/directory).glob('*.py'))
     files.extend((root/'configs').glob('*.json'))
     files.extend(root/name for name in ['pyproject.toml', 'requirements.txt',
-        'notebooks/03_ablation_study.py', 'notebooks/04_new_dataset.py',
+        'benchmarks/legacy_marimo/03_ablation_study.py', 'benchmarks/legacy_marimo/04_new_dataset.py',
         'tmp/task06-research/GDPC_release.py', 'tmp/task06-research/perpy-0.1.14.tar.gz'])
     for dataset in ('zoo', 'pendigits', 'letter'):
         files.extend(path for path in (root/'data/raw'/dataset).iterdir()

@@ -50,8 +50,8 @@ GDPC-Reproduction/
 ├── notebooks/
 │   ├── 01_clustering_performance.py # Tái hiện Bảng 6
 │   ├── 02_runtime_comparison.py     # Tái hiện Hình 9
-│   ├── 03_ablation_study.py         # Khảo sát tỷ lệ xác định nhóm lõi
-│   └── 04_new_dataset.py            # Thực nghiệm trên Iris
+│   ├── 03_ablation_study.ipynb         # Khảo sát tỷ lệ xác định nhóm lõi
+│   └── 04_new_dataset.ipynb            # Thực nghiệm trên Iris
 ├── tests/                           # Kiểm thử thuật toán và dữ liệu
 ├── results/                         # Số liệu thực nghiệm và đối chiếu
 └── figures/                         # Biểu đồ do nhóm tự tạo

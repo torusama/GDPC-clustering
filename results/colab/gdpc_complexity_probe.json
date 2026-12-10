@@ -1,0 +1,24 @@
+{
+  "scope": "operation counts only, not a runtime benchmark",
+  "rows": [
+    {
+      "n_samples": 20,
+      "groups": 10,
+      "core_distance_pairs": 330,
+      "expected_pairs": 330
+    },
+    {
+      "n_samples": 40,
+      "groups": 20,
+      "core_distance_pairs": 2660,
+      "expected_pairs": 2660
+    },
+    {
+      "n_samples": 80,
+      "groups": 40,
+      "core_distance_pairs": 21320,
+      "expected_pairs": 21320
+    }
+  ],
+  "finding": "Cubic worst-case repeated core-distance work in the preserved measured source."
+}

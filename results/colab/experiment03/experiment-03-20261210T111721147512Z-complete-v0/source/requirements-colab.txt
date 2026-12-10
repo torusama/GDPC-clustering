@@ -1,0 +1,9 @@
+# Runtime dependencies for the Google Colab experiment notebooks.
+numpy>=1.26,<3
+scipy>=1.11,<2
+scikit-learn>=1.4,<2
+matplotlib>=3.8,<4
+pandas>=2.1,<3
+psutil>=5.9,<8
+threadpoolctl>=3,<4
+wandb>=0.19,<1

@@ -1,8 +1,19 @@
 # Experiment 03/04 — Kết quả Kaggle CPU, 04/12/2026
 
+**Current selection — 10 December 2026:** the report now uses the completed Colab
+runs [03](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/ysv6ckc4)
+and [04](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/fhwu0vjq).
+Their complete artifacts were downloaded. All 14 configurations, exact input
+fingerprints, prediction labels and external metrics passed independent validation.
+See `configs/report_evidence.json`, `report/evidence.json` and
+[the submission audit](SUBMISSION_AUDIT.md). The older Kaggle figures and timings
+below are historical evidence and are not the selected supplemental measurements.
+Active notebook wording and comments are now English. The original executed
+notebooks remain separately archived, with measured values and images preserved.
+
 Đã hoàn tất 10 cấu hình ablation và 4 thuật toán trên Iris. Chạy bằng snapshot working tree, seed 42, min–max; giữ nguyên thuật toán nhóm. Đã tải đủ CSV, nhãn, hình, manifest, source snapshot, session/HTML Marimo và W&B offline. Kiểm tra lại toàn bộ metric từ nhãn đã lưu, số cụm/noise và hash nguồn/dữ liệu đều đạt; xem [validation](../results/kaggle/validation_supplemental.json).
 
-TA đã xác nhận chuyển từ Molab sang Google Colab. Kết quả 03/04 vẫn được giữ nguyên; việc chuyển hai notebook này sang Colab và xác minh Run All nằm trong change bàn giao tiếp theo.
+Notebook 03/04 đã có bản Jupyter/Colab `.ipynb`; xem cách chạy ở cuối tài liệu. Kết quả Kaggle dưới đây vẫn được giữ nguyên.
 
 Môi trường đo: Kaggle CPU, 4 CPU logic, RAM 33.658.155.008 bytes (khoảng 31,35 GiB), Python 3.13.18; NumPy 2.2.1, SciPy 1.17.1, sklearn 1.8.0. BLAS/OpenMP một thread. Runtime là một phép đo fit cho mỗi cấu hình; không diễn giải chênh lệch nhỏ như benchmark tốc độ hoặc gộp với runtime Windows.
 
@@ -52,6 +63,20 @@ Phân cụm trên 150×4 đặc trưng đã min–max. Quy tắc dc cố định
 
 GDPC có điểm thấp hơn các baseline trong lượt này, tạo bốn cụm và tám điểm noise; quy tắc chọn dc không dùng nhãn chưa bảo đảm khôi phục ba loài Iris. Baseline có thêm thông tin k nên không coi đây là so sánh hoàn toàn ngang điều kiện. Không đổi dc theo điểm sau khi đo để làm đẹp kết quả. PCA có thể che cấu trúc ở các chiều bị bỏ khi vẽ; không dùng hình chiếu làm bằng chứng duy nhất về chất lượng. W&B offline run: `zp51lbrv`; chưa đồng bộ lên project công khai.
 
-## Chạy lại và mở notebook
+## Review or measure again
 
-Giữ archive cũ; lượt fit mới phải dùng thư mục mới. Các kết quả đã đo có thể xem tại CSV/HTML ở trên. Notebook 03/04 sẽ được chuyển sang Colab và xác minh chế độ chỉ đọc trong change bàn giao tiếp theo. Colab conversion và W&B public sync vẫn là bước xuất bản còn lại.
+Open [03](../notebooks/03_ablation_study.ipynb) or
+[04](../notebooks/04_new_dataset.ipynb). Both default to archive review of the
+selected **Colab** artifacts. No W&B key, external dataset download or fitting
+is required. This never loads the older Kaggle measurements shown above.
+
+Set `RUN_MODE = "run"` in the first cell to measure again on a Colab CPU runtime.
+Choose disabled/offline tracking, or online tracking with credentials for your
+own writable entity. Each measurement creates a new output directory. Online
+runs upload complete validated evidence in the final cell. That cell may be
+retried independently after an upload failure.
+
+All four current archive paths passed local Jupyter execution with HTTP and
+estimator fitting blocked. Original executed Colab 03/04 notebooks remain
+separately archived. This local review receipt does not certify a new cloud run.
+See the [notebook guide](../notebooks/README.md).

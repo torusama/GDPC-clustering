@@ -1,0 +1,44 @@
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Absolute relative deviations from Table 6. Undefined, blocked and ambiguous references remain blank. Dataset-definition deviations still apply.}
+\label{tab:relative-errors}
+\begin{lrbox}{\reporttablebox}
+\begin{tabular}{llrrr}
+\toprule
+Dataset & Method & ARI error (\%) & NMI error (\%) & Homogeneity error (\%)\\
+zoo & gdpc & 6.35 & 2.50 & 7.15\\
+zoo & dpc & 34.13 & 58.09 & 114.25\\
+zoo & kmeans & 96.92 & 35.33 & 41.54\\
+zoo & fcm & 75.66 & 28.42 & 28.10\\
+thyroid & gdpc & 10.22 & 8.31 & 5.55\\
+thyroid & dpc & 90.81 & 59.41 & 56.54\\
+thyroid & kmeans & 14.84 & 51.03 & 29.64\\
+thyroid & fcm & 56.96 & 92.61 & 60.73\\
+ecoli & gdpc & 8.00 & 9.55 & 0.84\\
+ecoli & dpc & 8.77 & 10.02 & 6.57\\
+ecoli & kmeans & 2.82 & 0.61 & 0.37\\
+ecoli & fcm & 3.64 & -- & 0.50\\
+machine & gdpc & -- & -- & --\\
+machine & dpc & -- & -- & --\\
+machine & kmeans & -- & -- & --\\
+machine & fcm & -- & -- & --\\
+hayes\_roth & gdpc & 305.12 & 32.13 & 22.55\\
+hayes\_roth & dpc & 93.54 & 90.20 & 87.15\\
+hayes\_roth & kmeans & 84.31 & 41.82 & 38.88\\
+hayes\_roth & fcm & 29.92 & -- & --\\
+sobar\_72 & gdpc & 58.72 & 24.19 & 24.92\\
+sobar\_72 & dpc & 65.60 & 95.77 & 94.56\\
+sobar\_72 & kmeans & 22.63 & 17.16 & 16.16\\
+sobar\_72 & fcm & 86.09 & 84.23 & 84.10\\
+segment & gdpc & 2.46 & 6.33 & 4.58\\
+segment & dpc & 91.88 & 12.93 & 40.24\\
+segment & kmeans & 38.78 & 32.73 & 38.34\\
+segment & fcm & 0.00 & 0.00 & 0.00\\
+pendigits & gdpc & 15.59 & 10.57 & 3.42\\
+pendigits & dpc & 2.49 & 4.18 & 1.76\\
+pendigits & kmeans & 68.32 & 30.45 & 31.25\\
+pendigits & fcm & 19.75 & 10.15 & 15.43\\
+\bottomrule
+\end{tabular}\end{lrbox}
+\ifdim\wd\reporttablebox>\textwidth\resizebox{\textwidth}{!}{\usebox{\reporttablebox}}\else\usebox{\reporttablebox}\fi
+\end{table*}

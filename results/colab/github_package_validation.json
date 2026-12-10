@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "scope": "Prospective file-set validation, not final submission approval",
+  "file_count": 707,
+  "total_bytes": 45177988,
+  "missing": [],
+  "prohibited": [],
+  "credential_matches": [],
+  "over_github_100_mib_limit": [],
+  "broken_entry_links": [],
+  "remote_publication": "not performed",
+  "internal_task_spreadsheet_required": false,
+  "remaining_handoff_checks": [
+    "Anonymous W&B visibility: project is private",
+    "Fresh Colab execution of the revised optional measurement setup is not certified",
+    "Commit and publish the reviewed local version"
+  ],
+  "isolated_copy": true,
+  "checks": [
+    {
+      "command": [
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "stdout_tail": "........................................................................ [ 29%]\n........................................................................ [ 59%]\n........................................................................ [ 88%]\n............................                                             [100%]\n244 passed in 17.02s\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "-m",
+        "benchmarks.verify_evidence"
+      ],
+      "exit_code": 0,
+      "stdout_tail": "{\n  \"status\": \"verified\",\n  \"experiments\": {\n    \"01\": {\n      \"status_counts\": {\n        \"success\": 36,\n        \"blocked\": 4\n      },\n      \"predictions_verified\": 36\n    },\n    \"03\": {\n      \"status_counts\": {\n        \"success\": 10\n      },\n      \"predictions_verified\": 10\n    },\n    \"04\": {\n      \"status_counts\": {\n        \"success\": 4\n      },\n      \"predictions_verified\": 4\n    },\n    \"02\": {\n      \"measurements_verified\": 50\n    }\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "report/build_tables.py"
+      ],
+      "exit_code": 0,
+      "stdout_tail": "{\n  \"status\": \"experiment_evidence_verified\",\n  \"prediction_sets\": 50,\n  \"runtime_rows\": 50,\n  \"tables\": 9,\n  \"files_hashed\": 19\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "tools/verify_notebook_execution.py"
+      ],
+      "exit_code": 0,
+      "stdout_tail": "01_clustering_performance.ipynb: archive Run All passed\n02_runtime_comparison.ipynb: archive Run All passed\n03_ablation_study.ipynb: archive Run All passed\n04_new_dataset.ipynb: archive Run All passed\n",
+      "stderr_tail": "D:\\Tienichcoding\\PYTHON\\Lib\\site-packages\\zmq\\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.\n  self._get_loop()\n"
+    }
+  ],
+  "private_env_present": false,
+  "raw_cache_present": false,
+  "additional_fresh_cell_check": "Iris measurement, validation, figures and disabled final save passed locally in a temporary output directory. Not a Colab measurement.",
+  "checked_snapshot": "isolated publishable files without .env or raw caches",
+  "final_source_and_document_checks": "No credential matches, prohibited caches or files above 100 MiB after final review."
+}

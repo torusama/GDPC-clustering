@@ -1,0 +1,24 @@
+\par\smallskip\noindent\begin{minipage}{\columnwidth}\centering\footnotesize
+\refstepcounter{table}
+\label{tab:machine-hypothesis}
+TABLE \Roman{table}\par
+Machine with source-defined PRP-range labels (historical Windows hypothesis archive). These labels are not verified as the paper's target.\par
+\small\setlength{\tabcolsep}{4pt}
+\begin{lrbox}{\reporttablebox}
+\begin{tabular}{rlrrrr}
+\toprule
+Features & Method & ACC & ARI & NMI & Homogeneity\\
+6 & Author GDPC & 0.632 & 0.128 & 0.214 & 0.133\\
+6 & DPC & 0.330 & 0.003 & 0.232 & 0.256\\
+6 & FCM & 0.407 & 0.210 & 0.381 & 0.462\\
+6 & GDPC & 0.617 & 0.239 & 0.312 & 0.222\\
+6 & K-Means & 0.632 & 0.396 & 0.502 & 0.525\\
+7 & Author GDPC & 0.632 & 0.128 & 0.214 & 0.133\\
+7 & DPC & 0.340 & -0.009 & 0.243 & 0.254\\
+7 & FCM & 0.426 & 0.220 & 0.422 & 0.502\\
+7 & GDPC & 0.617 & 0.239 & 0.312 & 0.222\\
+7 & K-Means & 0.569 & 0.338 & 0.482 & 0.503\\
+\bottomrule
+\end{tabular}\end{lrbox}
+\ifdim\wd\reporttablebox>\columnwidth\resizebox{\columnwidth}{!}{\usebox{\reporttablebox}}\else\usebox{\reporttablebox}\fi
+\end{minipage}\par\smallskip

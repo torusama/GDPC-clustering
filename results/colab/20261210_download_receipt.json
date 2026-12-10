@@ -1,0 +1,24 @@
+[
+  {
+    "experiment_id": "03",
+    "artifact": "datamining-gdpc/gdpc-reproduction/experiment-03-20261210T111721147512Z-complete:v0",
+    "run_id": "ysv6ckc4",
+    "run_url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/ysv6ckc4",
+    "run_state": "finished",
+    "local_directory": "results/colab/experiment03/experiment-03-20261210T111721147512Z-complete-v0",
+    "submitted_notebook": "results/colab/submitted_notebooks/20261210/03_ablation_study.ipynb",
+    "notebook_sha256": "8390d3936f17bccbdf91e3d9a3047f38d2ff9caa4512b727d1af55cf49c2c645",
+    "file_count": 48
+  },
+  {
+    "experiment_id": "04",
+    "artifact": "datamining-gdpc/gdpc-reproduction/experiment-04-20261210T111838668847Z-complete:v0",
+    "run_id": "fhwu0vjq",
+    "run_url": "https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/fhwu0vjq",
+    "run_state": "finished",
+    "local_directory": "results/colab/experiment04/experiment-04-20261210T111838668847Z-complete-v0",
+    "submitted_notebook": "results/colab/submitted_notebooks/20261210/04_new_dataset.ipynb",
+    "notebook_sha256": "efc62140a91249601407633992339cf9feaa3ea7baf34c459991f0d71b6cc926",
+    "file_count": 42
+  }
+]

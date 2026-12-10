@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "datasets": {
+    "zoo": {
+      "name": "Zoo",
+      "kind": "real",
+      "source_url": "https://archive.ics.uci.edu/dataset/111/zoo",
+      "paper_shape": {
+        "n_samples": 101,
+        "n_features": 16,
+        "n_classes": 7
+      },
+      "paper_gdpc_dc": 0.718,
+      "verification_status": "verified",
+      "notes": "Remove animal identifier; confirm scaling.",
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "shape_matched",
+      "observed_shape": {
+        "n_samples": 101,
+        "n_features": 16,
+        "n_classes": 7
+      }
+    },
+    "thyroid": {
+      "name": "New Thyroid",
+      "kind": "real",
+      "source_url": "https://archive.ics.uci.edu/dataset/102/thyroid+disease",
+      "paper_shape": {
+        "n_samples": 215,
+        "n_features": 5,
+        "n_classes": 3
+      },
+      "paper_gdpc_dc": 0.045,
+      "verification_status": "verified",
+      "notes": "Select new-thyroid.data; verify label column.",
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "shape_matched",
+      "observed_shape": {
+        "n_samples": 215,
+        "n_features": 5,
+        "n_classes": 3
+      }
+    },
+    "ecoli": {
+      "name": "Ecoli",
+      "kind": "real",
+      "source_url": "https://archive.ics.uci.edu/dataset/39/ecoli",
+      "paper_shape": {
+        "n_samples": 336,
+        "n_features": 8,
+        "n_classes": 8
+      },
+      "paper_gdpc_dc": 0.093,
+      "verification_status": "verified",
+      "notes": "Official UCI: 7 numeric features. Sequence Name excluded; paper lists 8 dimensions. Reference comparison only.",
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "reproduction_with_deviation",
+      "observed_shape": {
+        "n_samples": 336,
+        "n_features": 7,
+        "n_classes": 8
+      },
+      "expected_shape": {
+        "n_samples": 336,
+        "n_features": 7,
+        "n_classes": 8
+      }
+    },
+    "machine": {
+      "name": "Machine",
+      "kind": "real",
+      "source_url": "https://archive.ics.uci.edu/dataset/29/computer+hardware",
+      "paper_shape": {
+        "n_samples": 209,
+        "n_features": 7,
+        "n_classes": 8
+      },
+      "paper_gdpc_dc": 0.106,
+      "verification_status": "blocked",
+      "notes": "Regression dataset; original 8-class labeling is unknown.",
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "unresolved",
+      "observed_shape": {
+        "n_samples": 209,
+        "n_features": 8,
+        "n_classes": null
+      }
+    },
+    "hayes_roth": {
+      "name": "Hayes-Roth",
+      "kind": "real",
+      "source_url": "https://archive.ics.uci.edu/dataset/44/hayes+roth",
+      "paper_shape": {
+        "n_samples": 132,
+        "n_features": 4,
+        "n_classes": 3
+      },
+      "paper_gdpc_dc": 0.166,
+      "verification_status": "verified",
+      "notes": "Verify training partition and identifier exclusion.",
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "shape_matched",
+      "observed_shape": {
+        "n_samples": 132,
+        "n_features": 4,
+        "n_classes": 3
+      }
+    },
+    "sobar_72": {
+      "name": "Sobar-72",
+      "kind": "real",
+      "source_url": "https://archive.ics.uci.edu/dataset/537/cervical+cancer+behavior+risk",
+      "paper_shape": {
+        "n_samples": 72,
+        "n_features": 19,
+        "n_classes": 2
+      },
+      "paper_gdpc_dc": 0.629,
+      "verification_status": "verified",
+      "notes": "Verify sobar-72.csv target column and scaling.",
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "shape_matched",
+      "observed_shape": {
+        "n_samples": 72,
+        "n_features": 19,
+        "n_classes": 2
+      }
+    },
+    "segment": {
+      "name": "Segment",
+      "kind": "real",
+      "source_url": "https://archive.ics.uci.edu/dataset/50/image+segmentation",
+      "paper_shape": {
+        "n_samples": 2310,
+        "n_features": 18,
+        "n_classes": 7
+      },
+      "paper_gdpc_dc": 0.089,
+      "verification_status": "verified",
+      "notes": "Concatenate 210 train then 2100 test. Drop only verified constant region-pixel-count; author preprocessing not confirmed.",
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "shape_matched",
+      "observed_shape": null,
+      "expected_shape": {
+        "n_samples": 2310,
+        "n_features": 18,
+        "n_classes": 7
+      }
+    },
+    "pendigits": {
+      "name": "Pendigits",
+      "kind": "real",
+      "source_url": "https://archive.ics.uci.edu/dataset/81/pen+based+recognition+of+handwritten+digits",
+      "paper_shape": {
+        "n_samples": 20000,
+        "n_features": 16,
+        "n_classes": 26
+      },
+      "paper_gdpc_dc": 0.15,
+      "verification_status": "verified",
+      "notes": "Official train+test, 10992 rows and 10 classes. Paper 20000/26 remains unexplained; no substitution.",
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "reproduction_with_deviation",
+      "observed_shape": null,
+      "expected_shape": {
+        "n_samples": 10992,
+        "n_features": 16,
+        "n_classes": 10
+      }
+    },
+    "two_moons": {
+      "name": "Two Moons",
+      "kind": "synthetic",
+      "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html",
+      "paper_shape": {
+        "n_samples": null,
+        "n_features": 2,
+        "n_classes": 2
+      },
+      "verification_status": "verify",
+      "notes": "Exact generation parameters are not published. Record chosen noise, seed and shuffle.",
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "not_applicable",
+      "observed_shape": null
+    },
+    "iris": {
+      "name": "Iris",
+      "kind": "new",
+      "source_url": "https://archive.ics.uci.edu/dataset/53/iris",
+      "expected_shape": {
+        "n_samples": 150,
+        "n_features": 4,
+        "n_classes": 3
+      },
+      "verification_status": "verified",
+      "notes": "New dataset selected by the team.",
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "not_applicable",
+      "observed_shape": {
+        "n_samples": 150,
+        "n_features": 4,
+        "n_classes": 3
+      }
+    },
+    "segment19": {
+      "name": "Segment (19-feature sensitivity)",
+      "kind": "sensitivity",
+      "source_url": "https://archive.ics.uci.edu/dataset/50/image+segmentation",
+      "paper_shape": {
+        "n_samples": 2310,
+        "n_features": 18,
+        "n_classes": 7
+      },
+      "paper_gdpc_dc": 0.089,
+      "verification_status": "verified",
+      "notes": "Same train+test as Segment, retain constant feature for sensitivity analysis.",
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      },
+      "paper_match_status": "reproduction_with_deviation",
+      "observed_shape": null,
+      "expected_shape": {
+        "n_samples": 2310,
+        "n_features": 19,
+        "n_classes": 7
+      },
+      "reference_dataset": "segment"
+    },
+    "letter": {
+      "name": "Letter Recognition (hypothesis)",
+      "kind": "hypothesis",
+      "source_url": "https://archive.ics.uci.edu/dataset/59/letter+recognition",
+      "paper_gdpc_dc": 0.15,
+      "verification_status": "verified",
+      "paper_match_status": "hypothesis_validation",
+      "expected_shape": {
+        "n_samples": 20000,
+        "n_features": 16,
+        "n_classes": 26
+      },
+      "reference_dataset": "pendigits",
+      "notes": "Independent Letter Recognition hypothesis, never renamed to Pendigits. No proof authors used this dataset.",
+      "preprocessing": {
+        "method": "minmax",
+        "decision_source": "team"
+      }
+    }
+  }
+}

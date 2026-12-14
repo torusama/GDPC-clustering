@@ -1,40 +1,24 @@
-# Experiment results
+# Selected experiment results
 
-Updated 10 December 2026. `configs/report_evidence.json` owns the selected archives.
-Experiments 03/04 now use the finished online Colab runs downloaded and independently
-verified during the project audit. Historical files remain available for provenance.
+`configs/report_evidence.json` is the authoritative selection. All four active notebooks review saved evidence by default. Original executed 03/04 notebooks are preserved in `results/colab/submitted_notebooks/20261210/`.
 
-## Experiments
-
-| Experiment | Selected evidence | Result and limits |
+| Experiment | Selected archive / run | Observations |
 | --- | --- | --- |
-| 01 — quality / Table 6 | `results/experiment01_review/task06-kaggle-20261204-final/` | 28 successful main configurations, four Machine configurations blocked, and eight supplemental configurations. 36 prediction files and metrics were revalidated. Ecoli and Pendigits differ from the paper's stated data; Machine labels remain unverified. |
-| 02 — runtime / Figure 9 | `results/experiment02_colab/20261206T075218409055/` | Colab CPU run `20261206T075218409055`: 50/50 measurements and 10/10 complete aggregates. GDPC is faster at all sizes, but returns one cluster at 4k and 10k, where ARI/NMI are zero. Treat this as a speed/quality trade-off under the recorded Colab setup, not a general acceleration claim. |
-| 03 — core-ratio ablation | W&B run `ysv6ckc4`, downloaded under `results/colab/experiment03/` | Ten verified Colab configurations. ARI plateaus from ratio 0.7 in these inputs. This does not establish a global optimum. |
-| 04 — Iris | W&B run `fhwu0vjq`, downloaded under `results/colab/experiment04/` | Four verified Colab fits. GDPC forms four clusters and marks eight samples as noise. The baselines receive the known class count. |
+| 01 | `results/experiment01_review/task06-kaggle-20261204-final/` | 28 successful eligible main cases, four excluded Machine entries and eight separate supplemental cases. |
+| 02 | `results/experiment02_colab/20261206T075218409055/` | 50 timings. GDPC has lower mean fit time at all five sizes but returns one cluster at 4,000 and 10,000 samples, with zero ARI/NMI. |
+| 03 | `results/colab/experiment03/experiment-03-20261210T111721147512Z-complete-v0/` / `ysv6ckc4` | Ten configurations measured on Colab on 10 December. Zoo ARI rises from 0.761255 to 0.852476 at r=0.7; Two Moons rises from 0.504633 to 0.998000. Both plateau through r=1.0 in these runs. |
+| 04 | `results/colab/experiment04/experiment-04-20261210T111838668847Z-complete-v0/` / `fhwu0vjq` | Four Colab fits on 10 December. GDPC has ARI 0.525422, four clusters and eight noise points; FCM has the highest measured ARI, 0.728747. |
 
-Experiment 01 has 28/32 completed main cells; the four blocked cells belong to Machine. The separate eight-cell supplement contains Segment-19 and Letter Recognition checks; it does not replace the paper's Segment-18 or Pendigits rows.
+03/04 record Python 3.13.18, NumPy 2.4.6, SciPy 1.16.3 and scikit-learn 1.6.1. Saved exact NPZ inputs and prediction labels permit independent metric verification without regenerating data. Older Kaggle 03/04 archives are historical and are not the selected timings or figures.
 
-## Tracking and publication
+## Interpretation limits
 
-The shared project is [`datamining-gdpc/gdpc-reproduction`](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction).
-Selected archive publications are `sp9lco5c` for 01 and `1m49rggo` for 02.
-Fresh Colab runs [03](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/ysv6ckc4)
-and [04](https://forge.coreweave.com/wandb/datamining-gdpc/gdpc-reproduction/runs/fhwu0vjq)
-are finished and online. Authenticated artifact downloads succeeded. Project
-metadata confirms the team project is private, so anonymous access is unavailable.
+- Machine is excluded by the [core-scope decision](MACHINE_RECONSTRUCTION.md). Coverage is 28/32 planned main cases, all 28 eligible cases, and seven of eight datasets.
+- Ecoli and Pendigits differ from the paper's source shapes. Segment-19 and Letter are separate supplemental branches; they do not replace main datasets.
+- Pendigits/Letter author-code runs timed out within their recorded budgets. Missing reference scores remain unavailable.
+- 03/04 each use one seed. Baselines receive known k while GDPC chooses its cluster count. A plateau on two datasets does not establish a universal core ratio.
+- GDPC's speed advantage in Experiment 02 must be read with its quality loss. The current implementation has a cubic worst-case distance path.
 
-The downloaded complete 03/04 artifacts include labels, exact input matrices,
-figures, analysis, source/config and ZIP. The original executed notebooks remain in
-`results/colab/submitted_notebooks/20261210/`, with original measurements and images
-preserved. Active notebooks have English text and explicit review/measurement
-modes. All four default reviews passed local Jupyter execution with HTTP requests
-and estimator fitting blocked. These review outputs add no cloud measurements. See the
-[project audit](SUBMISSION_AUDIT.md) and [run details](EXPERIMENT03_04.md).
+## Tracking access
 
-## Reproduction notes
-
-- DPC is implemented and no longer blocks Experiments 01/02 with `NotImplementedError`; the selected 02 timing archive records its source commit in `colab_run.json`.
-- GDPC's 4k/10k one-cluster outcomes remain in the results. No threshold was retuned against labels to change them.
-- Experiments 03/04 use one seed each. Their differences are descriptive results for the selected configurations.
-- See [Experiment 01](EXPERIMENT01.md), [Experiments 03/04](EXPERIMENT03_04.md), and the [method protocol](experimental_protocol.md) for detailed provenance and configuration.
+Selected W&B links are in the [notebook index](../notebooks/README.md). The repeated anonymous check on 14 December verified the project and all four selected finished runs, including configurations, metrics and downloadable files. Checked-in artifacts remain inspectable without team credentials. The receipt is `results/maintenance/20261214/public-access.json`; no visibility change or new fit was performed.

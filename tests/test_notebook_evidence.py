@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.notebook_evidence import publish_notebook_evidence
+from src.notebook_evidence import capture_measurement_source, publish_notebook_evidence
 
 
 @pytest.fixture(params=['03', '04'])
@@ -21,9 +21,16 @@ def delivery(request, tmp_path, monkeypatch):
     (root / 'src').mkdir()
     (root / 'src/gdpc.py').write_text('# scientific source\n')
     (root / '.env').write_text('WANDB_API_KEY=never-upload-this-key\n')
+    (root / 'requirements-colab.txt').write_text('numpy\n')
+    (root / 'pyproject.toml').write_text('[project]\nname="fixture"\n')
+    (root / 'notebooks').mkdir()
+    notebook_name = '03_ablation_study.ipynb' if experiment == '03' else '04_new_dataset.ipynb'
+    (root / 'notebooks' / notebook_name).write_text('{"cells": []}')
+    hashes = capture_measurement_source(output, root, notebook_name=notebook_name, config={})
     (output / 'manifest.json').write_text(json.dumps({
         'status': 'complete', 'tracking_mode': 'online',
         'tracking_run_id': 'existing-run', 'experiment_id': experiment,
+        'source_sha256': hashes, 'config': {},
     }))
     names = (['ablation_study.csv', 'ablation_study.png', 'ablation_runtime.png', 'ablation_delta.png']
              if experiment == '03' else
@@ -97,3 +104,36 @@ def test_failed_upload_records_failure_and_can_be_retried_without_fitting(delive
     assert json.loads(output.with_suffix('.wandb-upload.json').read_text())['status'] == 'failed'
     monkeypatch.setattr(artifact, 'wait', original)
     assert publish_notebook_evidence(output, frame, **kwargs)['status'] == 'uploaded'
+
+
+def test_retry_preserves_measurement_source_after_checkout_changes(delivery):
+    output, frame, kwargs, events, _ = delivery
+    frozen = (output / 'source/src/gdpc.py').read_bytes()
+    evidence = {str(p): p.read_bytes() for p in output.rglob('*') if p.is_file()}
+    publish_notebook_evidence(output, frame, **kwargs)
+    (kwargs['project_root'] / 'src/gdpc.py').write_text('# changed after measurement\n')
+    publish_notebook_evidence(output, frame, **kwargs)
+    assert (output / 'source/src/gdpc.py').read_bytes() == frozen
+    assert all(Path(p).read_bytes() == content for p, content in evidence.items())
+
+
+@pytest.mark.parametrize('damage', ['changed', 'missing', 'index', 'config'])
+def test_invalid_snapshot_fails_before_network_or_overwrite(delivery, damage):
+    output, frame, kwargs, events, _ = delivery
+    source = output / 'source/src/gdpc.py'
+    if damage == 'changed':
+        source.write_text('# tampered\n')
+    elif damage == 'missing':
+        source.unlink()
+    elif damage == 'index':
+        (output / 'source/snapshot.json').unlink()
+    else:
+        path = output / 'manifest.json'
+        manifest = json.loads(path.read_text())
+        manifest['config'] = {'random_state': 999}
+        path.write_text(json.dumps(manifest))
+    before = {str(p): p.read_bytes() for p in output.rglob('*') if p.is_file()}
+    with pytest.raises(ValueError, match='snapshot'):
+        publish_notebook_evidence(output, frame, **kwargs)
+    assert events == []
+    assert all(Path(p).read_bytes() == content for p, content in before.items())

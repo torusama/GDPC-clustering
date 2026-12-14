@@ -53,3 +53,48 @@ def test_iris_measurement_cells_save_and_validate_fresh_disabled_results(tmp_pat
     assert (archive / 'notebook_run.json').is_file()
     assert (archive / 'analysis.md').is_file()
     assert not archive.with_suffix('.wandb-upload.json').exists()
+
+
+@pytest.mark.parametrize('name', ['03_ablation_study', '04_new_dataset'])
+def test_fresh_protocol_does_not_resolve_historical_archive(name, tmp_path, monkeypatch):
+    from IPython import display
+    from benchmarks import evidence_selection
+    root = Path(__file__).resolve().parents[1]
+    notebook = json.loads((root / 'notebooks' / (name + '.ipynb')).read_text())
+    def forbidden(*args, **kwargs):
+        raise AssertionError('Fresh mode attempted to read selected historical evidence')
+    monkeypatch.setattr(evidence_selection, 'selection', forbidden)
+    monkeypatch.setattr(display, 'display', lambda *args, **kw: None)
+    source = next(''.join(c['source']) for c in notebook['cells'] if 'source_archive = ' in ''.join(c['source']))
+    # The supplied project path contains no results or selection registry.
+    namespace = dict(project_root=tmp_path, RUN_MODE='run', TRACKING_MODE='disabled')
+    exec(compile(source, name, 'exec'), namespace)
+    assert 'saved_manifest' not in namespace
+    assert 'source_archive' not in namespace
+
+
+@pytest.mark.parametrize('name', ['03_ablation_study', '04_new_dataset'])
+@pytest.mark.parametrize('setting,value', [('RUN_MODE','invalid'),('TRACKING_MODE','invalid')])
+def test_invalid_settings_fail_in_first_cell(name, setting, value):
+    root = Path(__file__).resolve().parents[1]
+    notebook = json.loads((root / 'notebooks' / (name + '.ipynb')).read_text())
+    source = next(''.join(c['source']) for c in notebook['cells'] if c['cell_type'] == 'code')
+    tree = ast.parse(source)
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == setting for t in node.targets):
+            node.value = ast.copy_location(ast.Constant(value), node.value)
+    with pytest.raises(ValueError, match='MODE'):
+        exec(compile(tree, name, 'exec'), {})
+
+
+@pytest.mark.parametrize('name', ['03_ablation_study', '04_new_dataset'])
+def test_fresh_measurement_rejects_existing_output_before_fit(name, tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    notebook = json.loads((root / 'notebooks' / (name + '.ipynb')).read_text())
+    source = next(''.join(c['source']) for c in notebook['cells']
+                  if 'selected_archive.exists()' in ''.join(c['source']))
+    from datetime import datetime, timezone
+    namespace = dict(RUN_MODE='run', OUTPUT_DIR=str(tmp_path), Path=Path,
+                     datetime=datetime, timezone=timezone)
+    with pytest.raises(FileExistsError):
+        exec(compile(source, name, 'exec'), namespace)

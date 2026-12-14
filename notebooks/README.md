@@ -48,7 +48,7 @@ repeats the full configured timing benchmark. 03/04 retain the declared protocol
 
 ## Online W&B authentication
 
-The team's project is private. New runs can use your own account and project:
+Anonymous project and selected-run access was verified on 14 December 2026. New runs can use your own account and project:
 
 - **Colab web:** add a `WANDB_API_KEY` secret and enable notebook access. In
   03/04, set `WANDB_PROJECT` and optionally `WANDB_ENTITY` in the first cell.
@@ -67,7 +67,7 @@ explicit error before fitting, without an interactive W&B menu.
 The final cell of an online 03/04 run uploads validated metrics, single-fit
 runtimes, figures, findings, exact NPZ inputs, labels, source/configuration, and
 a ZIP to the same W&B run. If upload fails after fitting, retry that cell alone.
-Archive mode never uploads. Disabled/offline tracking does not claim an online
+New 03/04 measurements freeze source and configuration before fitting. Upload retries verify that snapshot and do not copy changed checkout source into the measured record. A missing or damaged snapshot stops publication before connecting to W&B. Archive mode never uploads. Disabled/offline tracking does not claim an online
 publication.
 
 See the [protocol](../docs/experimental_protocol.md), [results](../docs/EXPERIMENT_RESULTS.md),

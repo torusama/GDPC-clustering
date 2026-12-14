@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "platform": "win32",
-  "python": "3.11.9",
-  "timestamp": "2026-12-10T15:16:12.602616+00:00",
+  "platform": "darwin",
+  "python": "3.13.7",
+  "timestamp": "2026-12-14T13:51:05.731504+00:00",
   "scope": "Default archive review on local Jupyter. Not a new Colab measurement.",
   "credentials_required": false,
   "selected_evidence_unchanged": true,
@@ -27,7 +27,7 @@
     },
     {
       "notebook": "03_ablation_study.ipynb",
-      "source_sha256": "ee2eeec267462841e710b0dfa24e59a17a5a8a5986a2490a919de42f6a2aecd0",
+      "source_sha256": "0bdbc4b11cce0c273b83ca81fb3df5abd937ca7ddc5d398b87d9e2fa8f89b46e",
       "executed_code_cells": 9,
       "status": "passed",
       "mode": "archive",
@@ -36,7 +36,7 @@
     },
     {
       "notebook": "04_new_dataset.ipynb",
-      "source_sha256": "7282f6fbb6e01d56ba03572c2f4702a5b245bc84c2d060ea84290b2834202f65",
+      "source_sha256": "e5dfe4a17770577008d2a776a6542d93833fd544a2cedb5e6b9620102e07c712",
       "executed_code_cells": 9,
       "status": "passed",
       "mode": "archive",

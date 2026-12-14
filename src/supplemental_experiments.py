@@ -2,7 +2,6 @@
 
 import argparse
 from datetime import datetime, timezone
-import hashlib
 import json
 from pathlib import Path
 
@@ -58,15 +57,19 @@ def run_supplemental(experiment_id, output, mode='disabled'):
     output.mkdir(parents=True, exist_ok=False)
     config = get_experiment_config(experiment_id)
     root = Path(__file__).resolve().parents[1]
-    sources = ['src/supplemental_experiments.py', 'src/experiment_workflows.py',
-               'src/experiments.py', 'src/gdpc.py', 'src/dpc.py', 'src/kmeans.py',
-               'src/fcm.py', 'src/data.py', 'src/metrics.py', 'configs/experiments.json',
-               'configs/datasets.json', 'src/contracts.py', 'src/config.py']
+    from .notebook_evidence import capture_measurement_source
+    notebook_name = ('03_ablation_study.ipynb' if experiment_id == '03'
+                     else '04_new_dataset.ipynb')
+    source_hashes = capture_measurement_source(
+        output, root, notebook_name=notebook_name, config=config)
+    import subprocess
+    revision = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=root,
+                              capture_output=True, text=True)
     manifest = {'experiment_id': experiment_id, 'created_at': datetime.now(timezone.utc).isoformat(),
                 'status': 'running', 'config': config, 'environment': environment_info(),
                 'tracking_mode': mode, 'datasets': {},
-                'source_sha256': {name: hashlib.sha256((root/name).read_bytes()).hexdigest()
-                                  for name in sources}}
+                'source_sha256': source_hashes,
+                'git_commit': revision.stdout.strip() if revision.returncode == 0 else None}
     write_json(output/'manifest.json', manifest)
     records = []
     try:

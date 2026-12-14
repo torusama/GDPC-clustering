@@ -1,0 +1,21 @@
+{
+  "baseline": "baseline.json",
+  "immutable_files_verified": 85,
+  "changed_files": [],
+  "tests": {
+    "command": "python -m pytest -q",
+    "passed": 262
+  },
+  "archive_notebooks": "all four passed with HTTP and estimator fitting blocked",
+  "presentation": "all four passed, 03/04 scientific validators unchanged",
+  "selected_evidence": "50 prediction sets and 50 timing records verified",
+  "public_wandb": "Verified anonymous project, all four selected finished runs, config, summary metrics and downloadable files on repeated check.",
+  "report": {
+    "pages": 12,
+    "content_pages": 11,
+    "reference_pages": 1,
+    "title_authors": "Restored team-approved title and full author block including emails",
+    "render_review": "All pages rendered; contact sheet and full-size title/table/conclusion pages inspected without clipping or overlap",
+    "sha256": "bc925b075212bee978c43578cf87f38e7e1c625c2f495b203a08b648a4134b51"
+  }
+}

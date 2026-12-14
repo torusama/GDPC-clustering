@@ -1,9 +1,49 @@
 {
+  "checked_at": "2026-12-14T13:49:37.613880+00:00",
   "anonymous_request": true,
   "http_status": 200,
-  "project_visible": false,
-  "data": {
-    "project": null
+  "project_visible": true,
+  "runs": {
+    "01": {
+      "run_id": "sp9lco5c",
+      "state": "finished",
+      "config_visible": true,
+      "summary_metrics_visible": true,
+      "listed_files": 12,
+      "file_verified": "artifact/4751878134/wandb_manifest.json",
+      "file_http_status": 200,
+      "anonymous_access": "verified"
+    },
+    "02": {
+      "run_id": "1m49rggo",
+      "state": "finished",
+      "config_visible": true,
+      "summary_metrics_visible": true,
+      "listed_files": 11,
+      "file_verified": "artifact/4751878561/wandb_manifest.json",
+      "file_http_status": 200,
+      "anonymous_access": "verified"
+    },
+    "03": {
+      "run_id": "ysv6ckc4",
+      "state": "finished",
+      "config_visible": true,
+      "summary_metrics_visible": true,
+      "listed_files": 15,
+      "file_verified": "artifact/4760659748/wandb_manifest.json",
+      "file_http_status": 200,
+      "anonymous_access": "verified"
+    },
+    "04": {
+      "run_id": "fhwu0vjq",
+      "state": "finished",
+      "config_visible": true,
+      "summary_metrics_visible": true,
+      "listed_files": 16,
+      "file_verified": "artifact/4760662246/wandb_manifest.json",
+      "file_http_status": 200,
+      "anonymous_access": "verified"
+    }
   },
-  "errors": null
+  "note": "Anonymous project, selected-run configuration, summary metrics and file access verified. No credentials or visibility mutation used."
 }

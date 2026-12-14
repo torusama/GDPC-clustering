@@ -1,0 +1,2 @@
+\title{An Evidence-Based Reproduction of Group Density Peak Clustering}
+\author{\IEEEauthorblockN{Võ Tấn An (24127318) \and Trịnh Tấn Phát (24127485)}\IEEEauthorblockA{Data Mining Course}}

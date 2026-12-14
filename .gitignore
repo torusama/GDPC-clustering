@@ -74,3 +74,4 @@ htmlcov/
 *.snm
 *.vrb
 .playwright-cli/
+report/
